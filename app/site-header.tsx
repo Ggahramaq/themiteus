@@ -2,28 +2,51 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import { subjects } from "./subjects";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { examGroups, resourceHref, type ExamGroup } from "./exam-groups";
 import ThemeToggle from "./theme-toggle";
 
-function SubjectLinks({ onNavigate }: { onNavigate: () => void }) {
-  return <div className="subject-grid">
-    {subjects.map((subject) => <section className="subject-column" key={subject.slug}>
-      <h2>{subject.name}</h2>
-      <Link href={`/revision-notes/${subject.slug}`} onClick={onNavigate}>{subject.name} Revision Notes</Link>
-      <Link href={`/past-papers/${subject.slug}`} onClick={onNavigate}>{subject.name} Past Papers</Link>
-    </section>)}
+function SubjectLinks({ group, onNavigate }: { group: ExamGroup; onNavigate: () => void }) {
+  return <div className="exam-subjects">
+    {group.subjects.map((subject) => <ul className="exam-subject" aria-label={subject.name} key={subject.slug}>
+      <li><Link href={resourceHref("revision-notes", group, subject)} onClick={onNavigate}>{subject.resourceLabel} Revision Notes</Link></li>
+      <li><Link href={resourceHref("past-papers", group, subject)} onClick={onNavigate}>{subject.resourceLabel} Past Papers</Link></li>
+    </ul>)}
+    {group.additionalLinks && <ul className="exam-explore" aria-label="Explore all resources">
+      {group.additionalLinks.map((link) => <li key={link.href}><Link href={link.href} onClick={onNavigate}>{link.label}</Link></li>)}
+    </ul>}
   </div>;
 }
 
 export default function SiteHeader() {
+  return <Suspense fallback={<HeaderContent pathname={null} />}><HeaderWithPathname /></Suspense>;
+}
+
+function HeaderWithPathname() {
+  return <HeaderContent pathname={usePathname()} />;
+}
+
+function HeaderContent({ pathname }: { pathname: string | null }) {
   const [examsOpen, setExamsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const examsRef = useRef<HTMLButtonElement>(null);
   const mobileRef = useRef<HTMLButtonElement>(null);
   const reducedMotion = useReducedMotion();
+  const examPage = pathname === "/past-papers" || !!pathname?.startsWith("/past-papers/");
+  const revisionPage = pathname === "/revision-notes" || !!pathname?.startsWith("/revision-notes/");
+
+  useEffect(() => {
+    const mobileLayout = window.matchMedia("(max-width: 820px)");
+    function resetMenus() {
+      setExamsOpen(false);
+      setMobileOpen(false);
+    }
+    mobileLayout.addEventListener("change", resetMenus);
+    return () => mobileLayout.removeEventListener("change", resetMenus);
+  }, []);
 
   useEffect(() => {
     if (!examsOpen && !mobileOpen) return;
@@ -64,11 +87,12 @@ export default function SiteHeader() {
         <Image className="brand-logo-dark" src="/assets/themiteus-prep-logo-dark.png" alt="" width={2172} height={724} sizes="(max-width: 580px) 142px, 164px" suppressHydrationWarning />
       </Link>
       <nav className="desktop-nav" aria-label="Main navigation">
-        <Link href="/revision-notes" onClick={closeMenus}>Revision Notes</Link>
-        <Link href="/past-papers" onClick={closeMenus}>Past Papers</Link>
-        <button ref={examsRef} className="exams-trigger" type="button" aria-expanded={examsOpen} aria-controls="exams-menu" onClick={() => setExamsOpen((open) => !open)}>
+        <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={closeMenus}>Home</Link>
+        <Link href="/revision-notes" className={revisionPage ? "nav-active" : undefined} aria-current={pathname === "/revision-notes" ? "page" : undefined} onClick={closeMenus}>Revision Notes</Link>
+        <button ref={examsRef} className={`exams-trigger${examPage ? " nav-active" : ""}`} type="button" aria-expanded={examsOpen} aria-controls="exams-menu" onClick={() => setExamsOpen((open) => !open)}>
           Exams <ChevronDown size={14} aria-hidden="true" className={examsOpen ? "chevron-open" : ""} />
         </button>
+        <Link href="/about-us" aria-current={pathname === "/about-us" ? "page" : undefined} onClick={closeMenus}>About Us</Link>
       </nav>
       <AnimatePresence initial={false}>
         {examsOpen && <motion.nav id="exams-menu" className="exams-menu" aria-label="Exam subjects"
@@ -76,17 +100,28 @@ export default function SiteHeader() {
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           exit={reducedMotion ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: -6, filter: "blur(3px)", transition: { duration: 0.16 } }}
           transition={{ duration: reducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}>
-          <SubjectLinks onNavigate={closeMenus} />
+          <div className="shell exam-groups">
+            {examGroups.map((group) => <section className="exam-group" key={group.slug} aria-labelledby={`exam-${group.slug}`}>
+              <h2 id={`exam-${group.slug}`}>{group.name}</h2>
+              <SubjectLinks group={group} onNavigate={closeMenus} />
+            </section>)}
+          </div>
         </motion.nav>}
       </AnimatePresence>
-      <div className="header-controls"><ThemeToggle /><Link className="header-action" href="/#sample" onClick={closeMenus}>Try a question</Link><button ref={mobileRef} className="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}>{mobileOpen ? "Close" : "Menu"}</button></div>
+      <div className="header-controls"><ThemeToggle /><Link className="header-action" href="/dashboard" onClick={closeMenus}>Start now</Link><button ref={mobileRef} className="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}>{mobileOpen ? "Close" : "Menu"}</button></div>
     </div>
     <nav className="mobile-nav" id="mobile-nav" hidden={!mobileOpen} aria-label="Mobile navigation">
-      <Link href="/revision-notes" onClick={closeMenus}>Revision Notes</Link>
-      <Link href="/past-papers" onClick={closeMenus}>Past Papers</Link>
-      <div className="mobile-exams-label">Exams</div>
-      <SubjectLinks onNavigate={closeMenus} />
-      <Link className="mobile-sample-link" href="/#sample" onClick={closeMenus}>Try a question</Link>
+      <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={closeMenus}>Home</Link>
+      <Link href="/revision-notes" className={revisionPage ? "nav-active" : undefined} aria-current={pathname === "/revision-notes" ? "page" : undefined} onClick={closeMenus}>Revision Notes</Link>
+      <div className={`mobile-exams-label${examPage ? " nav-active" : ""}`}>Exams</div>
+      <div className="mobile-exam-groups">
+        {examGroups.map((group) => <details className="mobile-exam-group" key={group.slug}>
+          <summary>{group.name}<ChevronDown size={16} aria-hidden="true" /></summary>
+          <SubjectLinks group={group} onNavigate={closeMenus} />
+        </details>)}
+      </div>
+      <Link href="/about-us" aria-current={pathname === "/about-us" ? "page" : undefined} onClick={closeMenus}>About Us</Link>
+      <Link className="mobile-sample-link" href="/dashboard" onClick={closeMenus}>Start now</Link>
     </nav>
   </header>;
 }
