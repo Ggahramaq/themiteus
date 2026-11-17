@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build --webpack",
+    "build": "npm run pdf:check && next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "pdf:economics": "node scripts/generate-economics-pdfs.cjs",
+    "pdf:check": "node scripts/generate-economics-pdfs.cjs --check"
   },
   "dependencies": {
     "framer-motion": "^14.7.1",

@@ -3,11 +3,11 @@ import type { ReactNode } from "react";
 // The source includes some formulae flattened during transcription. These are
 // expanded only where the intended notation is clear from the surrounding text.
 const formulaCorrections: Record<string, string> = {
-  "PriceelasticityofDemand=PercentagechangeinquantitydemandedPercentagechangeinprice": "Price elasticity of demand = percentage change in quantity demanded / percentage change in price",
-  "PED=PercentagechangeinquantitydemandedPercentagechangeinprice": "PED = percentage change in quantity demanded / percentage change in price",
+  "PriceelasticityofDemand=PercentagechangeinquantitydemandedPercentagechangeinprice": "Price elasticity of demand = \\(\\frac{percentage change in quantity demanded}{percentage change in price}\\)",
+  "PED=PercentagechangeinquantitydemandedPercentagechangeinprice": "PED = \\(\\frac{percentage change in quantity demanded}{percentage change in price}\\)",
   "PercentagechangeinQD=ChangeindemandOld/Originaldemand100": "Percentage change in quantity demanded = (change in demand / original demand) × 100",
   "Percentagechangeinprice=ChangeinpriceOrig/Oldprice100": "Percentage change in price = (change in price / original price) × 100",
-  "PES=PercentagechangeinQSPercentagechangeinprice": "PES = percentage change in quantity supplied / percentage change in price",
+  "PES=PercentagechangeinQSPercentagechangeinprice": "PES = \\(\\frac{percentage change in quantity supplied}{percentage change in price}\\)",
   "Percentchange=Newvalue-OldvalueOldvalue": "Percentage change = (new value - old value) / old value",
   "AveragePropensitytoconsume=consumptiontotald.income or APC=CY": "Average propensity to consume = consumption / total disposable income, or APC = C / Y",
   "AveragePropensitytoSave=SavingIncome or APS=SY": "Average propensity to save = saving / income, or APS = S / Y",

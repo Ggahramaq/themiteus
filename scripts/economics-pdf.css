@@ -1,0 +1,39 @@
+/* Print-only design shared by every Economics booklet. */
+@page { size: A4; margin: 19mm 19mm 20mm; @top-left { content: 'THEMITEUS PREP  /  IGCSE ECONOMICS'; font: 600 8px Geist, sans-serif; letter-spacing: .12em; color: #667085; } @bottom-left { content: 'THEMITEUS PREP  ·  REVISION NOTES'; font: 600 8px Geist, sans-serif; letter-spacing: .08em; color: #667085; } @bottom-right { content: counter(page, decimal-leading-zero); font: 700 9px Geist, sans-serif; color: #3455e8; } }
+@page :first { margin: 0; @top-left { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: #182230; background: white; font: 10.5pt/1.57 Geist, Arial, sans-serif; }
+.cover { position: relative; height: 297mm; padding: 22mm 20mm; overflow: hidden; background: #182238; color: white; break-after: page; }
+.cover::before { content: ''; position: absolute; width: 180mm; height: 180mm; border: 1px solid rgba(145,166,255,.25); border-radius: 50%; top: -76mm; right: -80mm; box-shadow: 0 0 0 20mm rgba(93,122,245,.06), 0 0 0 43mm rgba(93,122,245,.04); }
+.cover-brand { position: relative; height: 7mm; }
+.cover-brand img { position: absolute; width: 52mm; height: auto; left: -1.6mm; top: -5mm; }
+.cover-rule { width: 18mm; border-top: 2px solid #708aff; margin-top: 49mm; }
+.cover-kicker { margin: 11mm 0 5mm; color: #aebeff; font-size: 9pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.cover h1 { position: relative; max-width: 155mm; margin: 0; font-size: 34pt; line-height: 1.08; letter-spacing: -.045em; font-weight: 750; }
+.cover-subtitle { margin: 8mm 0 0; color: #d4ddf7; font-size: 13pt; }
+.cover-bottom { position: absolute; left: 20mm; right: 20mm; bottom: 21mm; padding-top: 7mm; border-top: 1px solid rgba(220,230,255,.24); display: flex; justify-content: space-between; color: #b9c5e2; font-size: 9pt; }
+.cover-number { position: absolute; right: 20mm; bottom: 49mm; color: rgba(141,164,255,.19); font-size: 72pt; line-height: 1; font-weight: 700; letter-spacing: -.07em; }
+.article-header { border-bottom: 1px solid #e6eaf0; padding-bottom: 8mm; margin-bottom: 8mm; }
+.article-header .eyebrow { margin: 0 0 3mm; color: #3455e8; font-size: 8pt; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; }
+.article-header h1 { color: #172554; font-size: 25pt; line-height: 1.13; letter-spacing: -.04em; margin: 0; }
+.economics-content { color: #344054; overflow-wrap: break-word; }
+.economics-content h2, .economics-content h3 { color: #243b75; break-after: avoid; break-inside: avoid; line-height: 1.3; }
+.economics-content h2 { font-size: 12pt; margin: 7mm 0 3mm; padding: 2.8mm 3.5mm; border-left: 3px solid #3455e8; border-radius: 0 4px 4px 0; background: #f4f6ff; }
+.economics-content h3 { font-size: 11pt; margin: 6mm 0 2.5mm; }
+.economics-content p { margin: 2.5mm 0; orphans: 3; widows: 3; }
+.economics-content ul, .economics-content ol { padding-left: 6mm; margin: 2mm 0 4mm; }
+.economics-content li { padding-left: 1mm; margin: 1.4mm 0; break-inside: avoid; }
+.economics-content li::marker { color: #7183c9; }
+.economics-content strong { color: #172554; font-weight: 700; }
+.economics-lines > span { display: block; }
+.economics-key-point { margin: 3mm 0; border-left: 3px solid #11a38a; padding: 2.6mm 4mm; background: #f1fbf8; break-inside: avoid; }
+.economics-key-point > span { font-size: 7pt; font-weight: 700; color: #168674; letter-spacing: .11em; text-transform: uppercase; }
+.economics-key-point p { margin: .5mm 0 0; }
+.economics-content blockquote { border-left: 2px solid #cdd5e0; margin: 4mm 0; padding-left: 4mm; break-inside: avoid; }
+.economics-diagram-reference { border: 1px solid #e6eaf0; padding: 3mm 4mm; font-size: 9pt; background: #f8f9fc; break-inside: avoid; }
+.economics-figure { width: 120mm; max-width: 100%; margin: 6mm auto; padding: 4mm; border: 1px solid #e6eaf0; border-radius: 4px; break-inside: avoid; }
+.economics-figure svg { width: 100%; display: block; color: #344054; fill: currentColor; font-size: 14px; }
+.economics-figure figcaption { margin-top: 2mm; font-size: 8pt; color: #667085; }
+.economics-math { color: #182230; }.economics-fraction { display: inline-flex; vertical-align: middle; flex-direction: column; margin: 0 .2em; line-height: 1.2; text-align: center; }.economics-fraction > span { padding: .1em .25em; }.economics-fraction > span:first-child { border-bottom: 1px solid; }
+.closing { margin-top: 12mm; border-top: 1px solid #e6eaf0; padding: 6mm 0 0; break-inside: avoid; }.closing strong { display: block; color: #172554; font-size: 12pt; }.closing span { color: #667085; font-size: 9pt; }
