@@ -10,7 +10,7 @@ export const examGroups: readonly ExamGroup[] = [
     { name: "Azerbaijan Language", slug: "azerbaijan-language", resourceLabel: "Azerbaijan Language" },
     { name: "Math", slug: "math", resourceLabel: "DIM Math" },
   ] },
-  { name: "IGCSE", slug: "igcse", subjects: ["maths", "physics"].map((slug) => {
+  { name: "IGCSE", slug: "igcse", subjects: ["maths", "physics", "economics"].map((slug) => {
     const subject = subjects.find((item) => item.slug === slug)!;
     return { ...subject, resourceLabel: subject.name };
   }), additionalLinks: [
