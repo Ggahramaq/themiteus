@@ -10,7 +10,9 @@ const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 const root = path.resolve(__dirname, '..');
 const inputs = ['app/revision-notes/economics/notes.json', 'app/revision-notes/economics/topics.json', 'app/revision-notes/economics/notes-content.tsx', 'app/fonts/geist-latin.woff2', 'scripts/economics-pdf.css', 'scripts/generate-economics-pdfs.cjs', 'public/assets/themiteus-prep-logo-dark.png'];
-const digest = () => { const hash = crypto.createHash('sha256'); for (const file of inputs) hash.update(file).update(fs.readFileSync(path.join(root, file))); return hash.digest('hex'); };
+// Git may check out text with different line endings on Windows and Linux.
+// Normalize those inputs while hashing binary assets byte-for-byte.
+const digest = () => { const hash = crypto.createHash('sha256'); for (const file of inputs) { const content = fs.readFileSync(path.join(root, file)); hash.update(file).update(/\.(?:json|tsx|css|cjs)$/.test(file) ? content.toString('utf8').replace(/\r\n/g, '\n') : content); } return hash.digest('hex'); };
 const output = process.env.ECONOMICS_PDF_OUTPUT ? path.resolve(process.env.ECONOMICS_PDF_OUTPUT) : path.join(root, 'public/economics-pdfs');
 const topics = require(path.join(root, inputs[1]));
 const notes = require(path.join(root, inputs[0]));

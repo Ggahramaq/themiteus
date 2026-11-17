@@ -1,0 +1,157 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/past-papers/dim/[subject]",
+      "regex": "^/past\\-papers/dim/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPsubject": "nxtPsubject"
+      },
+      "namedRegex": "^/past\\-papers/dim/(?<nxtPsubject>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/past-papers/sat/[subject]",
+      "regex": "^/past\\-papers/sat/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPsubject": "nxtPsubject"
+      },
+      "namedRegex": "^/past\\-papers/sat/(?<nxtPsubject>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/past-papers/[slug]",
+      "regex": "^/past\\-papers/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/past\\-papers/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/revision-notes/dim/[subject]",
+      "regex": "^/revision\\-notes/dim/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPsubject": "nxtPsubject"
+      },
+      "namedRegex": "^/revision\\-notes/dim/(?<nxtPsubject>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/revision-notes/economics/[topic]",
+      "regex": "^/revision\\-notes/economics/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtopic": "nxtPtopic"
+      },
+      "namedRegex": "^/revision\\-notes/economics/(?<nxtPtopic>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/revision-notes/sat/[subject]",
+      "regex": "^/revision\\-notes/sat/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPsubject": "nxtPsubject"
+      },
+      "namedRegex": "^/revision\\-notes/sat/(?<nxtPsubject>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/revision-notes/[slug]",
+      "regex": "^/revision\\-notes/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/revision\\-notes/(?<nxtPslug>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/about-us",
+      "regex": "^/about\\-us(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/about\\-us(?:/)?$"
+    },
+    {
+      "page": "/dashboard",
+      "regex": "^/dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard(?:/)?$"
+    },
+    {
+      "page": "/past-papers",
+      "regex": "^/past\\-papers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/past\\-papers(?:/)?$"
+    },
+    {
+      "page": "/revision-notes",
+      "regex": "^/revision\\-notes(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/revision\\-notes(?:/)?$"
+    },
+    {
+      "page": "/revision-notes/economics",
+      "regex": "^/revision\\-notes/economics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/revision\\-notes/economics(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": true,
+    "dynamicRSCPrerender": true
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  },
+  "ppr": {
+    "chain": {
+      "headers": {
+        "next-resume": "1"
+      }
+    }
+  }
+}

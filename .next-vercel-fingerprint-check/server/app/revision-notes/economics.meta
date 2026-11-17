@@ -1,0 +1,41 @@
+{
+  "status": 307,
+  "headers": {
+    "location": "/revision-notes/economics/the-basic-economic-problem",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/revision-notes/layout,_N_T_/revision-notes/economics/layout,_N_T_/revision-notes/economics/page,_N_T_/revision-notes/economics"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/revision-notes/economics/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 49216,
+    "slots": {
+      "children": {
+        "hints": 49248,
+        "slots": {
+          "children": {
+            "hints": 49248,
+            "slots": {
+              "children": {
+                "hints": 49312,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/1c6f2607c8969949718698b69b691b8c0c59ee7285be4c3a4ee4f6f56450bab8/$/revision-notes/economics",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/revision-notes/economics/page"
+    },
+    "isFallback": false
+  }
+}
