@@ -1,0 +1,75 @@
+# Physics diagram source references
+
+The Markdown file describes the following original visuals, but does not contain the original images. These descriptions are retained for editorial review. The reader reconstructs reflection, refraction from air into glass, a converging lens, and an optical fibre schematically. The other references still need reconstruction or the original artwork. Line numbers refer to the supplied Markdown.
+
+- Line 99, Motion (Chapter 2\): 1. \[График: горизонтальная линия\]
+- Line 101, Motion (Chapter 2\): 2. \[График: прямая линия вверх\]
+- Line 103, Motion (Chapter 2\): 3. \[График: изгиб вверх, крутизна растет\]
+- Line 105, Motion (Chapter 2\): 4. \[График: изгиб замедляется, выполаживается\]
+- Line 110, Motion (Chapter 2\): 5. \[График: прямая линия вниз\]
+- Line 125, Motion (Chapter 2\): \[График с тремя участками: Constant acceleration / Constant velocity / Constant deceleration\]
+- Line 143, Motion (Chapter 2\): \[Графики: 1\) разбитая на фигуры трапеция с формулами $\frac{bh}{2}$ и $bh$; 2\) затухающий график с подписью: *The object is accelerating at a negative rate*\]
+- Line 159, Motion (Chapter 2\): ② \[График: Скорость от Времени со сглаженными участками A, B, C, D\]
+- Line 167, Motion (Chapter 2\): 1. \[График: прямая вверх\] $\rightarrow$ @ Constant acceleration
+- Line 168, Motion (Chapter 2\): 2. \[График: изгиб вверх\] $\rightarrow$ @ Increasing acceleration
+- Line 169, Motion (Chapter 2\): 3. \[График: изгиб к горизонтали\] $\rightarrow$ @ Decreasing acceleration
+- Line 170, Motion (Chapter 2\): 4. \[График: горизонтальная линия\] $\rightarrow$ @ No acceleration
+- Line 182, Motion (Chapter 2\): 1. \[График: прямая вниз\] $\rightarrow$ @ Constant deceleration
+- Line 183, Motion (Chapter 2\): 2. \[График: крутой изгиб вниз\] $\rightarrow$ @ Increasing deceleration
+- Line 184, Motion (Chapter 2\): 3. \[График: плавное выполаживание вниз\] $\rightarrow$ @ Decreasing deceleration
+- Line 185, Motion (Chapter 2\): 4. \[График: горизонтальная линия\] $\rightarrow$ @ No deceleration
+- Line 193, Motion (Chapter 2\): ④ **Slope / Gradient** – Rise over run, or change in X divide by change in Y axis. *(Прим.: на схеме написано change in X divide by change in Y, хотя математически это $\frac{\Delta Y}{\Delta X}$)*
+- Line 264, Terminal Velocity (Forces and Motion): \[График: Скорость от Времени с участками A, B, C, D, E\]
+- Line 636, Energy (Chapter 6\): \[Схема трансформации энергии\]:
+- Line 920, The kinetic particle model of matter (Chapter 9\): \[Схематичные рисунки кубика (Solid), стакана с водой (Liquid) и облака молекул (Gas)\]
+- Line 1225, Sound (Chapter 12\): \[Внизу нарисованы волны сжатия и разрежения\]
+- Line 1308, Properties of waves (chapter 14\): | Ripples on water | Sound waves | \[рисунок поперечной волны\] |
+- Line 1310, Properties of waves (chapter 14\): | Secondary seismic waves (S-waves) |  | \[рисунок продольной волны\] |
+- Line 1362, Light ${}$ (Chapter 13\): \[Справа от закона нарисован небольшой чертеж отражения с обозначением углов $i$ и $r$\]
+- Line 1366, Light ${}$ (Chapter 13\): \[Нарисован полноценный чертеж: зеркало (Mirror), падающий луч (Incident Ray), угол падения (angle of incidence), нормаль (Normal line), угол отражения (angle of reflection), отраженный луч (Reflected ray)\]
+- Line 1391, Light ${}$ (Chapter 13\): \[Построен чертеж мнимого изображения свечи в плоском зеркале с ходом лучей в глаз наблюдателя. Обозначены Object, Virtual image, Mirror, углы падения и отражения $9{0}^{\circ }$\]
+- Line 1411, Refraction of light ${}$ (Chapter 13.2): \[Чертеж перехода луча из воздуха (air) в стекло (glass). Обозначены incident ray, boundary, normal line (NL), угол $i$, угол $r$, refracted ray\]
+- Line 1417, Refraction of light ${}$ (Chapter 13.2): \[Чертеж выхода луча из воды/стекла в воздух. Позади зеркально достроено продолжение луча, обозначены: virtual image of light bulb, boundary, normal line, actual light bulb\]
+- Line 1451, Total internal reflection (Chapter 13.3): * a) \[Чертеж: луч выходит в воздух преломляясь, $i<c$\]
+- Line 1452, Total internal reflection (Chapter 13.3): * b) \[Чертеж: луч идет ровно по границе раздела сред, $i=c$\]
+- Line 1453, Total internal reflection (Chapter 13.3): * c) \[Чертеж: луч полностью отражается внутренее, $i>c$\]
+- Line 1489, Total internal reflection (Chapter 13.3): \[Чертеж оптического волокна, внутри которого луч света многократно отражается зигзагом\]
+- Line 1517, Diffraction ${}$ (Chapter 14\): ① \[Чертеж узкой щели, за которой волны сильно искривляются\]
+- Line 1523, Diffraction ${}$ (Chapter 14\): ② \[Чертеж более широкой щели, где волны искривляются только по краям\]
+- Line 1527, Diffraction ${}$ (Chapter 14\): ③ \[Чертеж очень широкой щели, где волны проходят почти без изменений\]
+- Line 1550, Lenses ${}$ (Chapter 13.4): \[Схематичные рисунки разных форм линз\]:
+- Line 1558, Lenses ${}$ (Chapter 13.4): \[Чертеж собирающей линзы с ходом параллельных лучей, сходящихся в фокусе\]
+- Line 1628, Lenses ${}$ (Chapter 13.4): \[Схема построения изображения предмета за двойным фокусом собирающей линзы\]
+- Line 1635, Lenses ${}$ (Chapter 13.4): \[Схема построения изображения предмета в точке 2f собирающей линзы\]
+- Line 1642, Lenses ${}$ (Chapter 13.4): \[Схема построения изображения предмета между f и 2f собирающей линзы\]
+- Line 1649, Lenses ${}$ (Chapter 13.4): \[Схема построения мнимого изображения, когда предмет ближе фокуса\]
+- Line 1811, Magnetism (Chapter 16\): * a) \[Чертеж полосового магнита N-S и силовых линий электрического поля/магнитного поля с направлением стрелок от N к S\]
+- Line 1869, Static electricity (Chapter 17\): \[Схемы радиальных полей\]:
+- Line 1871, Static electricity (Chapter 17\): * Negative charge: \[Окружность с минусом «-», стрелки поля направлены внутрь\]
+- Line 1872, Static electricity (Chapter 17\): * Positive charge: \[Окружность с плюсом «+», стрелки поля направлены наружу\]
+- Line 1980, Electrical quantities (Chapter 18\): * Graph a) \[Линейный график из начала координат\]: *Ohmic Resistor*
+- Line 1981, Electrical quantities (Chapter 18\): * Graph b) \[График с изгибом к оси напряжения\]: *Filament Lamp*
+- Line 2112, Electrical circuit (Chapter 19\): 1. \[Символ гальванического элемента\] – **cell**
+- Line 2113, Electrical circuit (Chapter 19\): 2. \[Символ батареи из нескольких элементов\] – **battery**
+- Line 2114, Electrical circuit (Chapter 19\): 3. \[Символ источника питания переменного/постоянного тока\] – **power supply**
+- Line 2115, Electrical circuit (Chapter 19\): 4. \[Символ разомкнутого ключа\] – **switch**
+- Line 2116, Electrical circuit (Chapter 19\): 5. ⑤ \[Символ круга с буквой А внутри\]
+- Line 2118, Electrical circuit (Chapter 19\): 7. ⑥ \[Символ круга с буквой V внутри\]
+- Line 2120, Electrical circuit (Chapter 19\): 9. ⑦ \[Символ круга с крестом внутри\]
+- Line 2122, Electrical circuit (Chapter 19\): 11. ⑧ \[Символ прямоугольника\]
+- Line 2124, Electrical circuit (Chapter 19\): 13. ⑨ \[Символ прямоугольника со стрелкой наискось\]
+- Line 2126, Electrical circuit (Chapter 19\): 15. ⑩ \[Символ прямоугольника со стрелкой, указывающей сверху в центр\]
+- Line 2128, Electrical circuit (Chapter 19\): 17. ⑪ \[Символ прямоугольника с двумя падающими стрелками слева сверху\]
+- Line 2130, Electrical circuit (Chapter 19\): 19. ⑫ \[Символ прямоугольника с наклонной линией и горизонтальной полкой снизу\]
+- Line 2132, Electrical circuit (Chapter 19\): 21. ⑬ \[Символ прямоугольника, пересеченного вертикальной линией по центру\]
+- Line 2134, Electrical circuit (Chapter 19\): 23. ⑭ \[Символ прямоугольника, внутри которого провод проходит насквозь\]
+- Line 2136, Electrical circuit (Chapter 19\): 25. ⑮ \[Символ прямоугольника со штриховкой внутри\]
+- Line 2138, Electrical circuit (Chapter 19\): 27. ⑯ \[Символ катушки/спирали\]
+- Line 2140, Electrical circuit (Chapter 19\): 29. ⑰ \[Символ прямоугольника/круга с буквой G внутри\]
+- Line 2142, Electrical circuit (Chapter 19\): 31. ⑱ \[Символ двух катушек индуктивности с вертикальными линиями сердечника между ними\]
+- Line 2144, Electrical circuit (Chapter 19\): 33. ⑲ \[Символ треугольника с вертикальной чертой у вершины\]
+- Line 2146, Electrical circuit (Chapter 19\): 35. ⑳ \[Символ диода с двумя исходящими стрелками справа сверху\]
+- Line 2149, Electrical circuit (Chapter 19\): 38. ㉑ \[Символ круга с буквой М внутри\] $\rightarrow$ **motor**
+- Line 2150, Electrical circuit (Chapter 19\): 39. ㉒ \[Символ клемм с полярностью \+ и \-\] $\rightarrow$ **d.c. power supply**
+- Line 2151, Electrical circuit (Chapter 19\): 40. ㉓ \[Символ клемм со знаками волны \~\]
+

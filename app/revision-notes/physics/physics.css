@@ -1,0 +1,7 @@
+.physics-table-wrap { overflow-x: auto; margin: 1.4rem 0; }
+.physics-table { border-collapse: collapse; width: 100%; font-size: .94em; }
+.physics-table th, .physics-table td { border: 1px solid #dce2ee; padding: .7rem; text-align: left; vertical-align: top; }
+.physics-table th { background: #f1f4fb; }
+.physics-formula { white-space: normal; }
+.physics-script { white-space: nowrap; }
+.physics-visual-note { color: #52617a; font-style: italic; }

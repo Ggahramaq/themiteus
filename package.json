@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "pdf:economics": "node scripts/generate-economics-pdfs.cjs",
-    "pdf:check": "node scripts/generate-economics-pdfs.cjs --check"
+    "pdf:physics": "node scripts/generate-physics-pdfs.cjs",
+    "pdf:check": "node scripts/generate-economics-pdfs.cjs --check && node scripts/generate-physics-pdfs.cjs --check"
   },
   "dependencies": {
     "framer-motion": "^14.7.1",

@@ -2,17 +2,17 @@
 import { Download, LoaderCircle } from "lucide-react";
 import { useState } from "react";
 
-export function DownloadPdf({ slug, title }: { slug: string; title: string }) {
+export function DownloadPdf({ slug, title, subject = "Economics", directory = "economics-pdfs" }: { slug: string; title: string; subject?: string; directory?: string }) {
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
   async function download() {
     setState("loading");
     try {
-      const response = await fetch(`/economics-pdfs/${slug}.pdf`);
+      const response = await fetch(`/${directory}/${slug}.pdf`);
       if (!response.ok || !(response.headers.get("content-type") || "").includes("application/pdf")) throw new Error("PDF unavailable");
       const url = URL.createObjectURL(await response.blob());
       const link = document.createElement("a");
       link.href = url;
-      link.download = `Themiteus-Prep-IGCSE-Economics-${title.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "")}.pdf`;
+      link.download = `Themiteus-Prep-IGCSE-${subject}-${title.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "")}.pdf`;
       document.body.appendChild(link); link.click(); link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
       setState("idle");
