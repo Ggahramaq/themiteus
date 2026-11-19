@@ -1,19 +1,20 @@
 import { subjects } from "./subjects";
 
 export type ResourceType = "revision-notes" | "past-papers";
-export type ExamSubject = { name: string; slug: string; resourceLabel: string };
+export type ExamSubject = { name: string; slug: string; resourceLabel: string; revisionNotesAvailable?: boolean };
 export type ExamGroup = { name: string; slug: "dim" | "igcse" | "sat"; subjects: readonly ExamSubject[]; additionalLinks?: readonly { label: string; href: string }[] };
 
 export const examGroups: readonly ExamGroup[] = [
   { name: "DIM", slug: "dim", subjects: [
     { name: "French", slug: "french", resourceLabel: "DIM French" },
-    { name: "Azerbaijan Language", slug: "azerbaijan-language", resourceLabel: "Azerbaijan Language" },
+    { name: "Azerbaijani Language", slug: "azerbaijan-language", resourceLabel: "Azerbaijani Language" },
     { name: "Math", slug: "math", resourceLabel: "DIM Math" },
   ] },
-  { name: "IGCSE", slug: "igcse", subjects: ["maths", "physics", "economics"].map((slug) => {
-    const subject = subjects.find((item) => item.slug === slug)!;
-    return { ...subject, resourceLabel: subject.name };
-  }), additionalLinks: [
+  { name: "IGCSE", slug: "igcse", subjects: subjects.map((subject) => ({
+    ...subject,
+    resourceLabel: subject.name,
+    revisionNotesAvailable: subject.slug === "physics" || subject.slug === "economics",
+  })), additionalLinks: [
     { label: "Explore all revision notes", href: "/revision-notes" },
     { label: "Explore all past papers", href: "/past-papers" },
   ] },
