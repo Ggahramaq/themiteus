@@ -1,0 +1,12 @@
+.cs-code, .cs-diagram { max-width: 100%; margin: 1.2rem 0; overflow-x: auto; border: 1px solid var(--border); border-radius: 9px; padding: 1rem 1.2rem; background: var(--surface-subtle); color: var(--ink); font: 0.9em/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre; tab-size: 4; }
+.cs-contents { padding: 1rem 1.2rem; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-subtle); }
+.cs-contents strong { font-size: .9em; }.cs-contents ul { columns: 2; margin-bottom: 0; }.cs-contents li { break-inside: avoid; }.cs-contents a { color: var(--brand); }
+@media (max-width: 600px) { .cs-contents ul { columns: 1; } }
+@media print {
+  .cs-code, .cs-diagram { color: #182230; background: #f5f7fb; border: 1px solid #dce2ee; font: 8.5pt/1.4 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
+  .cs-contents { display: none; }
+  .physics-table { font-size: 8pt; table-layout: fixed; overflow-wrap: anywhere; }
+  .physics-table th, .physics-table td { padding: 2mm; }
+  .physics-table tr { break-inside: avoid; }
+}
+

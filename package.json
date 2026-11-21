@@ -9,7 +9,11 @@
     "lint": "eslint",
     "pdf:economics": "node scripts/generate-economics-pdfs.cjs",
     "pdf:physics": "node scripts/generate-physics-pdfs.cjs",
-    "pdf:check": "node scripts/generate-economics-pdfs.cjs --check && node scripts/generate-physics-pdfs.cjs --check"
+    "pdf:biology": "node scripts/generate-biology-pdfs.cjs",
+    "pdf:biology:check": "node scripts/generate-biology-pdfs.cjs --check",
+    "pdf:computer-science": "node scripts/generate-computer-science-pdfs.cjs",
+    "pdf:computer-science:check": "node scripts/generate-computer-science-pdfs.cjs --check",
+    "pdf:check": "node scripts/generate-economics-pdfs.cjs --check && node scripts/generate-physics-pdfs.cjs --check && npm run pdf:computer-science:check && npm run pdf:biology:check"
   },
   "dependencies": {
     "framer-motion": "^14.7.1",

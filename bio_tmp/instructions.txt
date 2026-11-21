@@ -1,0 +1,968 @@
+# Task: Implement Complete IGCSE Biology Revision Notes and Premium Downloadable PDFs for Themiteus Prep
+
+You are a senior full-stack engineer, frontend architect, UI/UX designer, educational content specialist, and PDF generation engineer working on **Themiteus Prep**.
+
+Your task is to implement a complete, production-ready **IGCSE Biology Revision Notes** experience, using our existing IGCSE Economics revision notes system as the primary architectural, functional, and visual reference.
+
+Additionally, generate a professionally designed, downloadable PDF for every Biology revision note, using the same premium PDF generation system already established for Economics.
+
+I have attached the file:
+
+`Biology notes for themiteus prep.md`
+
+This file contains our Biology revision notes and must be used as the authoritative content source.
+
+**The most important instruction: Reuse everything we have already built for Economics. Do not reinvent the revision notes system or create a different design for Biology.**
+
+The final experience should feel like a natural extension of the existing Themiteus Prep website.
+
+---
+
+## 1. First, Study Our Existing Implementation
+
+Before writing any code, carefully inspect the existing project.
+
+Pay particular attention to:
+
+1. The IGCSE Economics revision notes pages.
+2. The IGCSE Physics revision notes system, if implemented.
+3. The IGCSE Computer Science revision notes system, if implemented.
+4. The shared sidebar and topic navigation components.
+5. The existing Markdown content renderer.
+6. Typography, colors, spacing, borders, and design tokens.
+7. The existing navbar and Revision Notes subject directory.
+8. Previous and Next Topic navigation.
+9. The Download PDF button and its functionality.
+10. The premium PDF generation architecture.
+11. Existing PDF cover pages, interior layouts, and closing treatments.
+12. PDF validation scripts, fingerprints, and Vercel deployment configuration.
+
+Understand how our existing system works before making changes.
+
+**Do not create a separate Biology application or duplicate the Economics implementation unnecessarily.**
+
+Instead, reuse and extend existing components wherever possible.
+
+The objective is to make Biology behave exactly like Economics, using the same established design and functionality.
+
+---
+
+# 2. Understand and Import the Complete Biology Source File
+
+Read the entire attached Markdown file carefully.
+
+The file contains approximately 1,070 lines of Biology content, with multiple chapters, subsections, definitions, scientific processes, tables, chemical equations, and diagram descriptions.
+
+Its content includes the following major areas:
+
+### Biological Organisation and Classification
+
+- Characteristics of living organisms.
+- Classification and species.
+- The binomial naming system.
+- Dichotomous keys.
+- Animal and plant kingdoms.
+- Vertebrates, invertebrates, fungi, and microorganisms.
+
+### Cells and Movement of Substances
+
+- Animal and plant cells.
+- Cell structures and functions.
+- Bacterial cells.
+- Levels of biological organisation.
+- Magnification.
+- Diffusion.
+- Osmosis.
+- Active transport.
+
+### Biological Molecules and Enzymes
+
+- Carbohydrates, proteins, and lipids.
+- Food tests.
+- DNA structure.
+- Enzyme activity.
+- The lock-and-key mechanism.
+- Effects of temperature and pH.
+
+### Plant Biology
+
+- Photosynthesis.
+- Leaf structure and adaptations.
+- Limiting factors.
+- Transport in plants.
+- Xylem and phloem.
+- Transpiration and translocation.
+
+### Human Biology
+
+- Human nutrition.
+- The digestive system.
+- Digestion and absorption.
+- The circulatory system.
+- The heart and blood vessels.
+- Blood cells and clotting.
+- Disease and immunity.
+- Respiration and gas exchange.
+- The nervous system.
+- The eye.
+- Hormones and the endocrine system.
+- Excretion and homeostasis.
+
+### Reproduction and Genetics
+
+- Sexual and asexual reproduction.
+- Reproduction in plants.
+- Reproduction in humans.
+- Fertilisation.
+- The menstrual cycle.
+- Cell division.
+- Mitosis and meiosis.
+- Genes, chromosomes, and alleles.
+- Inheritance.
+- Codominance and blood groups.
+- Sex-linked inheritance.
+- Protein synthesis.
+
+### Variation and Selection
+
+- Continuous and discontinuous variation.
+- Mutation.
+- Natural selection.
+- Adaptations.
+- Xerophytes and hydrophytes.
+- Artificial selection.
+
+The file also contains information about drugs, antibiotics, antibiotic resistance, and other supporting topics.
+
+**Use the actual uploaded file, not this summary, to implement all the content.**
+
+Do not skip sections simply because they appear between chapters or do not have clearly formatted headings.
+
+## Important: Chapter Structure
+
+The source explicitly identifies Chapters 1 through 14 and Chapter 17, but some later material is organised by lesson headings and dates rather than consistent chapter labels.
+
+You must:
+
+- Identify every major revision topic.
+- Preserve the original chapter associations where explicitly supplied.
+- Group related content logically.
+- Preserve all meaningful subsections.
+- Avoid inventing chapter numbers 15 or 16 without evidence.
+- Avoid splitting one chapter into unnecessary tiny notes.
+- Avoid merging unrelated topics into the wrong chapter.
+
+Create a structured topic manifest before generating the pages, then use it to ensure all meaningful source sections are included.
+
+**Do not assume the file covers the entire IGCSE Biology syllabus. Only publish the material actually supplied.**
+
+Every completed top-level revision note should have its own functional URL and downloadable PDF.
+
+---
+
+# 3. Replicate the Economics Revision Notes Page
+
+The layout, navigation, and visual styling must match the existing Economics implementation.
+
+## A. Navbar
+
+Reuse our existing navbar.
+
+Do not modify its appearance or introduce a Biology-specific navbar.
+
+## B. Sidebar
+
+Reuse the existing revision notes sidebar component.
+
+At the top, display:
+
+**Biology**
+
+IGCSE Revision Notes
+
+Below it, display the complete Biology topic directory.
+
+Include:
+
+- Topic and chapter numbering.
+- A working search field.
+- A scrollable list of revision notes.
+- Clear active-topic highlighting.
+- Collapsible topic navigation.
+- Smooth hover and focus states.
+- Responsive mobile sidebar behaviour.
+
+Use exactly the same design conventions as Economics.
+
+Do not introduce a separate sidebar width, typography system, accent color, or interaction pattern.
+
+## C. Main Reading Area
+
+Use the same main content structure:
+
+**Breadcrumbs**
+
+Home / IGCSE / Biology / Revision Notes / [Current Topic]
+
+**Article Header**
+
+IGCSE Biology · Chapter [Number]
+
+# [Revision Note Title]
+
+Below the heading, include our existing Download PDF button.
+
+Then display the complete revision note.
+
+Maintain the existing:
+
+- Reading width.
+- Typography hierarchy.
+- Background colors.
+- Heading styles.
+- Spacing system.
+- Section separators.
+- Article navigation.
+- Responsive behaviour.
+
+## D. Previous and Next Topic Navigation
+
+Reuse the existing navigation components.
+
+Students must be able to move sequentially between Biology notes.
+
+The first and final topics must be handled correctly.
+
+All navigation links must work through direct URLs as well as normal clicks.
+
+---
+
+# 4. Preserve and Interpret the Markdown Formatting
+
+The attached file includes deliberate Markdown formatting.
+
+Interpret it correctly.
+
+### Headings
+
+Preserve the intended hierarchy between:
+
+- Topic titles.
+- Chapter headings.
+- Major sections.
+- Subsections.
+- Smaller explanatory headings.
+
+Do not display raw Markdown symbols.
+
+### Bold Text
+
+Text marked with `**double asterisks**` must appear bold.
+
+Biology contains many definitions, and the defined terms must be visually distinguishable from their explanations.
+
+### Lists
+
+Correctly render:
+
+- Bullet points.
+- Numbered lists.
+- Nested lists.
+- Steps in biological processes.
+- Comparison lists.
+
+Preserve their semantic structure.
+
+### Important Statements
+
+Use the existing Key Point component where appropriate.
+
+However, do not turn every definition or paragraph into a large highlighted box.
+
+One weakness we previously identified in the Economics PDFs was excessive use of highlighted Key Point blocks.
+
+Avoid repeating that issue.
+
+Use a careful balance of normal paragraphs, bold definitions, highlighted concepts, tables, and diagrams.
+
+### Source Annotations
+
+The Biology file contains Russian descriptions of illustrations, handwritten page references, dates, and classroom annotations.
+
+Distinguish between:
+
+1. Actual educational content.
+2. Diagram reconstruction instructions.
+3. Editorial comments.
+4. Irrelevant notebook metadata.
+
+Do not expose raw labels such as "Фото 3", "Разворот 5", or handwritten transcription instructions as part of student-facing revision notes.
+
+Preserve their relevant educational meaning, especially diagram labels and descriptions.
+
+---
+
+# 5. Biology-Specific Content Components
+
+Biology requires specialised presentation beyond ordinary paragraphs.
+
+Create or reuse reusable components for:
+
+- Definitions.
+- Biological processes.
+- Comparison tables.
+- Chemical equations.
+- Scientific diagrams.
+- Labelled anatomical structures.
+- Important exam statements.
+- Step-by-step explanations.
+
+For example, a biological process should be presented as an understandable sequence, rather than a giant paragraph.
+
+Where the source describes steps such as:
+
+Glucose → Respiration → Energy Transfer
+
+Use a clear, accurate and visually appealing representation.
+
+Do not invent additional scientific information merely to make a diagram look more complete.
+
+### Biological Process Sequences
+
+Pay particular attention to:
+
+- Digestion.
+- Photosynthesis.
+- Gas exchange.
+- Blood clotting.
+- Transpiration.
+- Reflex arcs.
+- Fertilisation.
+- Protein synthesis.
+- Mitosis and meiosis.
+- Natural selection.
+
+These should have clear visual hierarchies.
+
+Where meaningful, use subtle arrows, steps, or structured layouts.
+
+**The purpose is to improve understanding, not merely decorate the page.**
+
+---
+
+# 6. Scientific Diagrams - Extremely Important
+
+Biology is a highly visual subject.
+
+I want the diagrams to be among the strongest parts of this implementation.
+
+The supplied notes describe many biological structures and processes.
+
+Where sufficient information exists, reconstruct the diagrams as beautiful, scientifically accurate educational illustrations.
+
+Important examples include:
+
+### Cells and Microscopy
+
+- Animal and plant cells.
+- Bacterial cells.
+- Cell structures.
+- Cell magnification.
+- Osmosis in plant and animal cells.
+
+### Plant Biology
+
+- Leaf cross-sections.
+- Chloroplasts.
+- Root and stem structures.
+- Xylem and phloem.
+- Stomata and guard cells.
+- Transpiration.
+- Flower structure.
+- Pollination and fertilisation.
+
+### Human Biology
+
+- Digestive system.
+- Structure of a tooth.
+- Small intestine and villi.
+- Heart anatomy.
+- Arteries, veins, and capillaries.
+- Blood circulation.
+- Respiratory system.
+- Alveoli.
+- Reflex arcs and neurones.
+- Human eye.
+- Kidneys and nephrons.
+- Male and female reproductive systems.
+
+### Genetics and Cell Division
+
+- Chromosomes and genes.
+- DNA.
+- Mitosis and meiosis.
+- Inheritance diagrams.
+- Punnett squares where supported by source data.
+- Sex-linked inheritance.
+- Variation and selection.
+
+### Diagram Quality Requirements
+
+Every diagram must be:
+
+- Scientifically accurate.
+- Clean and professional.
+- Easy to understand.
+- Properly labelled.
+- Visually consistent with Themiteus Prep.
+- Responsive.
+- Readable in downloaded PDFs.
+- Accessible with meaningful descriptions.
+
+Use SVG or another appropriate vector-based solution where possible.
+
+Prefer original, accurately reconstructed educational illustrations rather than screenshots or copied third-party images.
+
+Use restrained colors consistent with our design system.
+
+For anatomical diagrams, biological correctness takes priority over decorative styling.
+
+Labels must not overlap, and arrows must point to the correct structures.
+
+**Never invent biological structures or relationships to fill missing diagram information.**
+
+If the supplied file does not contain enough information to recreate an accurate diagram, record that limitation for editorial review rather than presenting an incorrect illustration.
+
+Do not publish unfinished diagram placeholders in student-facing PDFs.
+
+---
+
+# 7. Chemical Equations and Scientific Notation
+
+The Biology notes contain chemical equations, formulas, and scientific symbols.
+
+These must be professionally typeset.
+
+For example:
+
+### Photosynthesis
+
+\[
+6CO_2+6H_2O\rightarrow C_6H_{12}O_6+6O_2
+\]
+
+### Aerobic Respiration
+
+\[
+C_6H_{12}O_6+6O_2\rightarrow 6CO_2+6H_2O
+\]
+
+### Magnification
+
+\[
+\text{Magnification}=\frac{\text{Image size}}{\text{Actual size}}
+\]
+
+Use the existing mathematical rendering infrastructure wherever possible.
+
+Ensure proper rendering of:
+
+- Subscripts.
+- Superscripts.
+- Chemical formulas.
+- Reaction arrows.
+- Greek letters.
+- Fractions.
+- Units.
+- Scientific notation.
+- Genetic notation.
+
+For example, inheritance expressions involving alleles and sex chromosomes must use appropriate superscripts.
+
+Do not display raw LaTeX or broken Markdown.
+
+Ensure equations remain readable on mobile devices and printed PDF pages.
+
+---
+
+# 8. Tables and Biological Comparisons
+
+The source contains many comparisons.
+
+These should be displayed as well-designed, accessible tables.
+
+Examples include:
+
+- Animal and plant cells.
+- Types of organisms.
+- Food groups and nutrients.
+- Enzymes and their functions.
+- Arteries, veins, and capillaries.
+- Blood components.
+- Aerobic and anaerobic respiration.
+- Inhalation and exhalation.
+- Hormones and their functions.
+- Sexual and asexual reproduction.
+- Mitosis and meiosis.
+- Genotypes and phenotypes.
+- Continuous and discontinuous variation.
+
+Preserve the actual comparisons from the source.
+
+Do not invent new data or extend incomplete tables without verification.
+
+Tables must have consistent spacing, subtle separators, readable typography, and responsive behaviour.
+
+In downloaded PDFs, avoid splitting table headers from their corresponding rows.
+
+---
+
+# 9. Source Accuracy and Scientific Review
+
+This is particularly important for Biology.
+
+Some statements in the supplied notes contain potential scientific errors or ambiguous descriptions.
+
+For example, there are annotations identifying issues with:
+
+- The function of phagocytes.
+- Antibiotics being listed as an example of passive immunity.
+- Products of anaerobic respiration in yeast.
+- Certain inheritance examples and terminology.
+
+There may be additional issues elsewhere.
+
+**Do not publish known scientifically incorrect statements without appropriate correction or review.**
+
+Create a Biology-specific content review file.
+
+For each issue, document:
+
+- The chapter or topic.
+- The original source statement.
+- Why the statement may be incorrect.
+- A proposed scientifically accurate correction.
+- Whether the correction has been verified.
+- Whether the issue is resolved or still requires review.
+
+When a correction is confidently established, make it transparently and retain a record of the original wording.
+
+For uncertain cases, flag the issue rather than inventing an answer.
+
+Do not use this as an excuse to rewrite the entire source or replace our notes with generic AI-generated explanations.
+
+Preserve the original educational material as faithfully as possible.
+
+---
+
+# 10. Generate Premium Downloadable Biology PDFs
+
+The Economics implementation already includes a premium PDF generation system.
+
+**Reuse that exact system for Biology.**
+
+Every published Biology revision note must have its own downloadable PDF.
+
+### Download PDF Button
+
+Use the same component and placement as Economics.
+
+It must:
+
+- Appear near the revision note heading.
+- Use the existing Lucide download icon.
+- Match existing button styling.
+- Download the correct current revision note.
+- Work on desktop and mobile.
+- Display appropriate loading and error states where relevant.
+
+Use descriptive filenames such as:
+
+`Themiteus-Prep-IGCSE-Biology-Characteristics-of-Living-Organisms.pdf`
+
+`Themiteus-Prep-IGCSE-Biology-Cells.pdf`
+
+`Themiteus-Prep-IGCSE-Biology-Photosynthesis.pdf`
+
+Use the actual verified topic titles and slugs produced by the content manifest.
+
+Do not combine all Biology revision notes into a single PDF when a student clicks the individual topic's Download PDF button.
+
+---
+
+# 11. Preserve Our Existing Premium PDF Design
+
+I already like the design of our IGCSE Economics PDFs.
+
+The Biology PDFs must follow the same design language.
+
+**Do not redesign the PDF system from scratch.**
+
+### Cover Page
+
+Reuse the same premium cover template.
+
+Use:
+
+- Deep navy background.
+- Themiteus Prep branding.
+- Signature blue accent colors.
+- Large, beautifully positioned typography.
+- Existing abstract graphic elements.
+- Refined spacing.
+
+Example cover content:
+
+**Themiteus Prep**
+
+IGCSE BIOLOGY
+
+# Characteristics of Living Organisms
+
+Revision Notes
+
+Chapter 1
+
+Use the actual topic and chapter metadata.
+
+The cover should look like another publication from the same Themiteus Prep study guide collection.
+
+### Interior Pages
+
+Reuse the established Economics PDF interior layout.
+
+Maintain:
+
+- A4 portrait dimensions.
+- Predominantly white content pages.
+- Premium typography.
+- Navy text and blue accents.
+- Comfortable margins.
+- Clean heading hierarchy.
+- Subtle section separators.
+- Selective Key Point callouts.
+- Page numbers.
+- Running headers and footers.
+
+### Biology-Specific PDF Requirements
+
+Biology diagrams must render sharply.
+
+Labels must remain legible.
+
+Avoid:
+
+- Cropped anatomical illustrations.
+- Overlapping labels.
+- Broken chemical equations.
+- Diagrams split across pages.
+- Tables with missing rows.
+- Unreadably small text.
+
+Keep figures and their captions together whenever possible.
+
+### Closing Treatment
+
+Reuse the existing closing-page design.
+
+Adapt it to Biology.
+
+Do not add unnecessary blank pages or large decorative sections at the expense of usability.
+
+---
+
+# 12. Improve PDF Content Presentation Where Appropriate
+
+While preserving the established design, make small improvements that increase educational readability.
+
+In particular:
+
+**Definitions**
+
+Use a clear distinction between the defined term and its explanation.
+
+**Key Points**
+
+Do not highlight every single statement.
+
+Reserve special callouts for significant biological principles, essential definitions, and important exam information.
+
+**Biological Processes**
+
+Use structured steps or sequences where appropriate.
+
+**Scientific Diagrams**
+
+Give important diagrams enough space to remain readable.
+
+**Comparison Tables**
+
+Keep formatting consistent across chapters.
+
+**Typography**
+
+Maintain comfortable body text sizes and appropriate line heights.
+
+The goal is a beautiful, readable educational document, not an overly decorated one.
+
+---
+
+# 13. Shared Architecture
+
+Economics, Physics, Computer Science, and Biology should use the same reusable revision notes infrastructure wherever possible.
+
+Ideally, support:
+
+- Subject-specific configuration.
+- Topic metadata.
+- Source chapter numbering.
+- Shared revision notes layout.
+- Shared sidebar.
+- Shared article renderer.
+- Shared navigation.
+- Shared Markdown processor.
+- Shared PDF generation.
+- Shared PDF templates.
+- Shared validation logic.
+
+Only create Biology-specific components when they are genuinely necessary, such as specialised scientific illustration components.
+
+Avoid duplicating entire directories of code for each subject.
+
+However, do not undertake an unnecessary large-scale refactor that risks breaking the working subjects.
+
+Prefer the smallest safe and maintainable implementation.
+
+---
+
+# 14. Integrate Biology Into the Website
+
+Biology already appears in the IGCSE subject directory.
+
+Connect it to the newly implemented revision notes.
+
+Follow the existing route conventions used for Economics.
+
+Ensure:
+
+- Biology is accessible through Revision Notes -> IGCSE -> Biology.
+- Every Biology revision note has its own working URL.
+- Sidebar topic selection works.
+- The active topic is correctly highlighted.
+- Search works.
+- Previous and Next Topic navigation works.
+- Browser refreshes preserve the correct page.
+- Mobile navigation works.
+- Existing navbar functionality remains intact.
+
+Do not create duplicate navigation items or placeholder routes.
+
+The Biology section should feel identical to Economics in terms of navigation and interactions.
+
+---
+
+# 15. PDF Validation and Vercel Deployment
+
+We previously experienced a Vercel deployment failure because the Economics PDFs were out of date.
+
+The build error was:
+
+`Economics PDFs are out of date. Run npm run pdf:economics and include the regenerated files.`
+
+I do not want this problem repeated for Biology.
+
+Inspect the existing PDF generation and validation workflow.
+
+Extend it to support Biology.
+
+Use consistent script names, such as:
+
+`npm run pdf:biology`
+
+`npm run pdf:biology:check`
+
+Only introduce these names if they fit the existing architecture.
+
+### Requirements
+
+1. Generate a PDF for every Biology revision note.
+2. Validate that the PDFs exist.
+3. Ensure the PDFs correspond to the correct source content.
+4. Keep fingerprints or metadata consistent.
+5. Ensure generated assets are included in the repository when required.
+6. Integrate Biology validation into the appropriate build workflow.
+7. Preserve Economics PDF validation.
+8. Preserve Physics and Computer Science PDF validation, if already implemented.
+9. Ensure Vercel can serve the generated PDFs correctly.
+10. Do not bypass PDF checks just to obtain a successful build.
+
+If Windows filesystem permissions prevent writing into `.next`, investigate that as a separate environment issue.
+
+Do not allow the existing permissions issue to prevent implementation of Biology content, pages, and PDFs.
+
+---
+
+# 16. Testing and Quality Assurance
+
+Do not stop after implementing the first Biology chapter.
+
+Verify the complete feature.
+
+### Content Validation
+
+- Every identified major Biology topic has a revision note.
+- All meaningful source content is accounted for.
+- Chapter associations are correct.
+- Definitions are properly formatted.
+- Markdown renders correctly.
+- Chemical equations are readable.
+- Tables are complete.
+- Biological processes are correctly structured.
+- Diagrams are scientifically accurate where implemented.
+- Missing or uncertain source information is documented.
+- No editorial extraction artifacts appear in published content.
+
+### Website Validation
+
+- Biology routes work.
+- Sidebar search works.
+- Active states work.
+- Previous and Next Topic navigation works.
+- Direct URLs work.
+- Mobile layouts work.
+- Styling matches Economics.
+- Existing subjects remain functional.
+
+### PDF Validation
+
+- Every Biology revision note has its own generated PDF.
+- Every Download PDF button points to the correct file.
+- Cover pages have the correct topic titles.
+- All source content is included.
+- Mathematical notation renders correctly.
+- Diagrams are sharp and properly labelled.
+- Tables do not overflow.
+- Headers and footers work.
+- Pagination is professional.
+- No unexpected blank pages appear.
+- PDF validation passes.
+
+### Build Validation
+
+Run the relevant project commands for:
+
+- Linting.
+- TypeScript.
+- PDF generation.
+- PDF validation.
+- Production build.
+
+Where browser access is available, test actual PDF downloads.
+
+Do not claim functionality has been tested unless the test was actually performed.
+
+---
+
+# 17. Important: Complete the Actual Implementation
+
+In previous tasks, Codex sometimes stopped after performing analysis, creating review documents, or making minor shared-component changes.
+
+**Do not repeat that behaviour.**
+
+I want a fully implemented Biology revision notes system.
+
+Follow this workflow:
+
+### Phase 1 - Inspect
+
+Study the existing Economics implementation and read the entire Biology Markdown source.
+
+### Phase 2 - Structure
+
+Create an accurate topic manifest, identify major chapters and subsections, and establish a source-to-topic mapping.
+
+### Phase 3 - Implement Content
+
+Import all Biology revision notes into the existing content architecture.
+
+Preserve their complete educational content.
+
+### Phase 4 - Website Integration
+
+Create functional Biology routes, sidebar navigation, search, and article rendering.
+
+### Phase 5 - Biology Diagrams
+
+Implement accurate diagrams wherever sufficient source information is available.
+
+Track missing or uncertain diagrams separately.
+
+### Phase 6 - PDF Generation
+
+Generate a premium PDF for every Biology revision note using our existing PDF design system.
+
+### Phase 7 - Testing
+
+Test navigation, downloads, content rendering, responsive behaviour, and PDF formatting.
+
+### Phase 8 - Deployment Validation
+
+Run PDF checks, lint, TypeScript, and production build validation.
+
+**Do not spend the entire execution on analysis.**
+
+Start making actual code changes after understanding the required architecture.
+
+If the task exceeds one execution, preserve completed work and report exactly which topics are implemented and which remain.
+
+Do not restart completed work unnecessarily.
+
+Do not claim a topic is finished unless its complete content and functional route exist.
+
+Do not claim a PDF is finished unless it has actually been generated and validated.
+
+Do not claim the production build passed unless it was successfully executed.
+
+---
+
+# 18. Final Expected Result
+
+A student should be able to:
+
+1. Open Themiteus Prep.
+2. Navigate to Revision Notes.
+3. Select IGCSE.
+4. Choose Biology.
+5. Browse the available Biology topics.
+6. Read beautifully formatted educational revision notes.
+7. Study diagrams, biological processes, formulas, and comparison tables.
+8. Download a premium, professionally designed PDF for each revision note.
+
+The result must match our existing Economics implementation in design, navigation, quality, and functionality.
+
+**Same design. Same architecture. Same sidebar. Same navigation. Same premium PDF templates. New subject: Biology.**
+
+Preserve the existing website and all previously implemented subjects.
+
+At completion, provide a concise implementation report including:
+
+- Number of Biology revision notes identified, imported, and verified.
+- Number of PDFs generated and validated.
+- Routes added.
+- Shared components reused.
+- Biology-specific diagrams and components implemented.
+- Content issues requiring scientific review.
+- PDF validation results.
+- Lint and TypeScript results.
+- Production build status.
+- Any remaining limitations.
+
+**Do not deliver a prototype, a partially implemented system, or an analysis-only response.**
+
+Deliver the complete Biology experience to the extent supported by the attached source.
+
+The attached Biology Markdown file is your content source. The existing Economics implementation is your architectural and visual reference.
+
+If the attachment is not accessible inside your coding workspace, report that specific blocker rather than inventing source content.
+
+Start by inspecting the existing system, reading the complete Biology source, and then proceeding with the implementation.

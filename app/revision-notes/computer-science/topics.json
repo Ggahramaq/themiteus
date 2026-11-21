@@ -1,0 +1,44 @@
+[
+  {
+    "number": 1,
+    "chapter": "1",
+    "title": "Data Representation",
+    "slug": "data-representation"
+  },
+  {
+    "number": 2,
+    "chapter": "2",
+    "title": "Data Transmission",
+    "slug": "data-transmission"
+  },
+  {
+    "number": 3,
+    "chapter": "3",
+    "title": "Hardware",
+    "slug": "hardware"
+  },
+  {
+    "number": 4,
+    "chapter": "4",
+    "title": "Software",
+    "slug": "software"
+  },
+  {
+    "number": 5,
+    "chapter": "5",
+    "title": "The Internet and Its Uses",
+    "slug": "the-internet-and-its-uses"
+  },
+  {
+    "number": 6,
+    "chapter": "6",
+    "title": "Automated and Emerging Technologies",
+    "slug": "automated-and-emerging-technologies"
+  },
+  {
+    "number": 7,
+    "chapter": "7",
+    "title": "Algorithm Design and Problem Solving",
+    "slug": "algorithm-design-and-problem-solving"
+  }
+]

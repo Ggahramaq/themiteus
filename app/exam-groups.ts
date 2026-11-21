@@ -13,7 +13,7 @@ export const examGroups: readonly ExamGroup[] = [
   { name: "IGCSE", slug: "igcse", subjects: subjects.map((subject) => ({
     ...subject,
     resourceLabel: subject.name,
-    revisionNotesAvailable: subject.slug === "physics" || subject.slug === "economics",
+    revisionNotesAvailable: subject.slug === "physics" || subject.slug === "economics" || subject.slug === "computer-science" || subject.slug === "biology",
   })), additionalLinks: [
     { label: "Explore all revision notes", href: "/revision-notes" },
     { label: "Explore all past papers", href: "/past-papers" },

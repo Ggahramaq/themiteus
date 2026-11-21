@@ -1,0 +1,38 @@
+[
+  {
+    "number": 1,
+    "chapter": 1,
+    "title": "Characteristics and Classification of Living Organisms",
+    "slug": "characteristics-and-classification-of-living-organisms"
+  },
+  {
+    "number": 2,
+    "chapter": 2,
+    "title": "Cells and Organisation",
+    "slug": "cells-and-organisation"
+  },
+  {
+    "number": 3,
+    "chapter": 3,
+    "title": "Movement into and out of Cells",
+    "slug": "movement-into-and-out-of-cells"
+  },
+  {
+    "number": 4,
+    "chapter": 4,
+    "title": "Biological Molecules",
+    "slug": "biological-molecules"
+  },
+  {
+    "number": 5,
+    "chapter": 5,
+    "title": "Enzymes",
+    "slug": "enzymes"
+  },
+  {
+    "number": 6,
+    "chapter": 6,
+    "title": "Plant Nutrition and Photosynthesis",
+    "slug": "plant-nutrition-and-photosynthesis"
+  }
+]
