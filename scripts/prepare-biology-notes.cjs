@@ -18,9 +18,9 @@ const entries = [
   [11, 'Respiration and Gas Exchange', [[549,609]]],
   [12, 'Coordination and Response', [[610,694]]],
   [13, 'Excretion and Homeostasis', [[695,748]]],
-  [14, 'Reproduction', [[749,781],[808,880],[960,980]]],
+  [14, 'Reproduction', [[749,781],[808,880],[960,981]]],
   [null, 'Drugs and Antibiotics', [[782,807]]],
-  [null, 'Cell Division and Inheritance', [[881,959],[981,988]]],
+  [null, 'Cell Division and Inheritance', [[881,959],[982,988]]],
   [null, 'Protein Synthesis', [[989,999]]],
   [17, 'Variation and Selection', [[1000,1069]]],
 ];

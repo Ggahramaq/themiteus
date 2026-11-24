@@ -1,5 +1,25 @@
 # Biology source and illustration review
 
+## Verification update — 24 November 2026
+
+The earlier status column below predates publication of the additional notes.
+Corrections described for chapters 7, 9–13, reproduction, drugs, inheritance,
+and variation have since been applied to the published text. This is not an
+exhaustive independent scientific review.
+
+The source labels chapter 17, but does not explicitly number the material on
+cell division, inheritance, protein synthesis or drugs as chapters 15 or 16.
+It does not identify chapter 18. These sections remain standalone topics; their
+chapter mapping requires the intended syllabus or further source material.
+
+Outstanding publication issues: several pages display lists labelled as source
+diagram labels without an illustration; anatomical diagrams need reliable image
+references and review. Protein synthesis has only a short source extract. The
+source says an embedded menstrual-cycle hormone table was illegible. The notes
+also contain abbreviated classroom answer lists and other wording that should be
+reviewed for accuracy and teaching quality. The diagrams and a complete
+independent line-by-line scientific audit remain unfinished.
+
 The source transcription is mapped in `source-manifest.json`. Line ranges refer
 to the supplied 1,069-line Markdown transcription; `source-notes.json` preserves
 the source text and its annotations for review. These are editorial inputs, not
