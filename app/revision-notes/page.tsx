@@ -30,11 +30,11 @@ export default function Page() {
             {!group.subjects.some((subject) => subject.revisionNotesAvailable) && <span className="revision-directory-status">Notes in preparation</span>}
           </div>
           <ul className={`revision-directory-subjects${group.slug === "sat" ? " revision-directory-subjects-short" : ""}`}>
-            {group.subjects.map((subject) => <li key={subject.slug}>
+            {group.subjects.filter((subject) => group.slug !== "igcse" || subject.slug !== "geography").map((subject) => <li key={subject.slug}>
               {subject.revisionNotesAvailable ? <Link className="revision-directory-link" href={resourceHref("revision-notes", group, subject)}>
                 <span>{subject.name}</span><ArrowRight size={16} aria-hidden="true" />
               </Link> : <span className="revision-directory-unavailable">
-                {subject.name}<span className="revision-directory-sr-only"> - notes not yet available</span>
+                {group.slug === "igcse" && subject.slug === "english" ? "French Language" : subject.name}<span className="revision-directory-sr-only"> - notes not yet available</span>
               </span>}
             </li>)}
           </ul>

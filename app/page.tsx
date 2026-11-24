@@ -407,7 +407,8 @@ function Faqs() {
 }
 
 export default function Home() {
-  return <div id="top">
+  return <div id="top" className="landing-page">
+    <div className="landing-video-background" aria-hidden="true"><video autoPlay muted loop playsInline preload="metadata"><source src="/background.mp4" type="video/mp4" /></video></div>
     <a className="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
     <main id="main">

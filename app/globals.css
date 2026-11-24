@@ -1,3 +1,39 @@
+.landing-page { position: relative; isolation: isolate; }
+.landing-video-background { display: none; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #0b111d; }
+.landing-video-background video { width: 100%; height: 100%; object-fit: cover; }
+.landing-video-background::after { content: ""; position: absolute; inset: 0; background: rgba(9, 15, 27, .78); }
+:root[data-theme="dark"] .landing-video-background { display: block; }
+:root[data-theme="dark"] .landing-page .hero,
+:root[data-theme="dark"] .landing-page .principles,
+:root[data-theme="dark"] .landing-page .feature-section,
+:root[data-theme="dark"] .landing-page .exam-section,
+:root[data-theme="dark"] .landing-page .mission-section,
+:root[data-theme="dark"] .landing-page .journey-track,
+:root[data-theme="dark"] .landing-page .faq-section,
+:root[data-theme="dark"] .landing-page .final-cta,
+:root[data-theme="dark"] .landing-page .site-footer { background: transparent; }
+
+:root[data-theme="dark"] .landing-page main > section + section,
+:root[data-theme="dark"] .landing-page .site-footer { position: relative; }
+:root[data-theme="dark"] .landing-page main > section + section::before,
+:root[data-theme="dark"] .landing-page .site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: clamp(20px, 4.5vw, 90px);
+  right: clamp(20px, 4.5vw, 90px);
+  height: 1px;
+  background: rgba(174, 190, 224, .24);
+  pointer-events: none;
+}
+:root[data-theme="dark"] .landing-page main > .faq-section::before {
+  left: calc((100% - 100vw) / 2 + clamp(20px, 4.5vw, 90px));
+  right: calc((100% - 100vw) / 2 + clamp(20px, 4.5vw, 90px));
+}
+:root[data-theme="dark"] .landing-page .hero,
+:root[data-theme="dark"] .landing-page .principles { border-bottom: 0; }
+:root[data-theme="dark"] .landing-page .final-cta { border-top: 0; }
+
 :root {
   color-scheme: light;
   --background: #f6f8fc;
