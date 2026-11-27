@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
+import { useLanguage } from "./i18n/language";
 
 const themeEvent = "themiteus-theme-change";
 
@@ -25,6 +26,7 @@ function isDark() {
 }
 
 export default function ThemeToggle() {
+  const { t } = useLanguage();
   const dark = useSyncExternalStore(subscribe, isDark, () => false);
 
   function toggleTheme() {
@@ -37,7 +39,7 @@ export default function ThemeToggle() {
     window.setTimeout(() => root.classList.remove("theme-switching"), 300);
   }
 
-  return <button className="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked={dark} onClick={toggleTheme}>
+  return <button className="theme-toggle" type="button" role="switch" aria-label={t("Dark mode")} aria-checked={dark} onClick={toggleTheme}>
     <span className="theme-toggle-track" aria-hidden="true"><span className="theme-toggle-thumb" /><Sun className="theme-toggle-sun" size={15} strokeWidth={1.8} /><Moon className="theme-toggle-moon" size={15} strokeWidth={1.8} /></span>
   </button>;
 }

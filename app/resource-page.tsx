@@ -1,3 +1,4 @@
+import { Translate } from "./i18n/language";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -13,12 +14,12 @@ function ResourceContent({ type, slug }: { type: ResourceType; slug?: string }) 
 
   return <>
       <p className="section-label">Themiteus prep</p>
-      <h1>{subject ? `${subject.name} ${label}` : label}</h1>
-      <p>These resources are not available yet.</p>
+      <h1>{subject && <><Translate text={subject.name} /> · </>}<Translate text={label} /></h1>
+      <p><Translate text={"These resources are not available yet."} /></p>
       {!subject && <nav className="resource-subjects" aria-label={`${label} by subject`}>
-        {subjects.map((item) => <Link key={item.slug} href={`/${type}/${item.slug}`}>{item.name}</Link>)}
+        {subjects.map((item) => <Link key={item.slug} href={`/${type}/${item.slug}`}><Translate text={item.name} /></Link>)}
       </nav>}
-      {subject && <Link className="resource-back" href={`/${type}`}>← All {label}</Link>}
+      {subject && <Link className="resource-back" href={`/${type}`}>← <Translate text="All" /> <Translate text={label} /></Link>}
   </>;
 }
 
@@ -30,10 +31,10 @@ async function SubjectContent({ type, params }: { type: ResourceType; params: Pr
 export default function ResourcePage({ type, params }: { type: ResourceType; params?: Promise<{ slug: string }> }) {
   const label = type === "revision-notes" ? "Revision Notes" : "Past Papers";
   return <>
-    <a className="skip-link" href="#main">Skip to content</a>
+    <a className="skip-link" href="#main"><Translate text={"Skip to content"} /></a>
     <SiteHeader />
     <main id="main" className="resource-page shell">
-      {params ? <Suspense fallback={<><p className="section-label">Themiteus prep</p><h1>{label}</h1><p role="status">Loading subject…</p></>}>
+      {params ? <Suspense fallback={<><p className="section-label">Themiteus prep</p><h1>{label}</h1><p role="status"><Translate text={"Loading subject…"} /></p></>}>
         <SubjectContent type={type} params={params} />
       </Suspense> : <ResourceContent type={type} />}
     </main>

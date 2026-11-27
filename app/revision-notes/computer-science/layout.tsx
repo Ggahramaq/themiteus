@@ -4,7 +4,8 @@ import { basePath, topics } from "./data";
 import "../economics/reader.css";
 import "../physics/physics.css";
 import "./computer-science.css";
+import { Translate } from "../../i18n/language";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <><a className="skip-link" href="#main">Skip to content</a><SiteHeader /><ReaderShell subject="Computer Science" subjectBasePath={basePath} subjectTopics={topics}>{children}</ReaderShell></>;
+  return <><a className="skip-link" href="#main"><Translate text="Skip to content" /></a><SiteHeader /><ReaderShell subject="Computer Science" subjectBasePath={basePath} subjectTopics={topics}>{children}</ReaderShell></>;
 }

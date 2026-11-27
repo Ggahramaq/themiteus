@@ -1,3 +1,4 @@
+import { Translate } from "../../../i18n/language";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
@@ -18,11 +19,11 @@ export default async function Page({ params }: { params: Promise<{ topic: string
   if (index < 0) notFound();
   const note = topics[index], previous = topics[index - 1], next = topics[index + 1];
   return <main id="main" className="economics-main">
-    <nav className="economics-breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight aria-hidden="true" /><Link href="/revision-notes">IGCSE</Link><ChevronRight aria-hidden="true" /><Link href={basePath}>Physics</Link><ChevronRight aria-hidden="true" /><Link href={basePath}>Revision Notes</Link><ChevronRight aria-hidden="true" /><span aria-current="page">{note.title}</span></nav>
+    <nav className="economics-breadcrumbs" aria-label="Breadcrumb"><Link href="/"><Translate text={"Home"} /></Link><ChevronRight aria-hidden="true" /><Link href="/revision-notes">IGCSE</Link><ChevronRight aria-hidden="true" /><Link href={basePath}><Translate text={"Physics"} /></Link><ChevronRight aria-hidden="true" /><Link href={basePath}><Translate text={"Revision Notes"} /></Link><ChevronRight aria-hidden="true" /><span aria-current="page">{note.title}</span></nav>
     <article className="economics-article">
-      <header className="economics-article-header"><p className="economics-eyebrow">IGCSE Physics {note.chapter && <> · Chapter {note.chapter}</>}</p><h1>{note.title}</h1><p>Revision notes <span aria-hidden="true">·</span> Topic {note.number} of {topics.length}</p><DownloadPdf slug={note.slug} title={note.title} subject="Physics" directory="physics-pdfs" /></header>
+      <header className="economics-article-header"><p className="economics-eyebrow">IGCSE <Translate text="Physics" /> {note.chapter && <> · <Translate text="Chapter" /> {note.chapter}</>}</p><h1>{note.title}</h1><p><Translate text={"Revision notes"} />{" "}<span aria-hidden="true">·</span> <Translate text={"Topic"} />{" "}{note.number} <Translate text={"of"} />{" "}{topics.length}</p><DownloadPdf slug={note.slug} title={note.title} subject="Physics" directory="physics-pdfs" /></header>
       <NotesContent content={notes[index].content} />
-      <nav className="economics-next" aria-label="Topic navigation">{previous ? <Link href={`${basePath}/${previous.slug}`}><span><ArrowLeft size={16} aria-hidden="true" /> Previous topic</span><strong>{previous.title}</strong></Link> : <div />}{next ? <Link href={`${basePath}/${next.slug}`}><span>Next topic <ArrowRight size={16} aria-hidden="true" /></span><strong>{next.title}</strong></Link> : <div />}</nav>
+      <nav className="economics-next" aria-label="Topic navigation">{previous ? <Link href={`${basePath}/${previous.slug}`}><span><ArrowLeft size={16} aria-hidden="true" /> <Translate text={"Previous topic"} /></span><strong>{previous.title}</strong></Link> : <div />}{next ? <Link href={`${basePath}/${next.slug}`}><span><Translate text={"Next topic"} />{" "}<ArrowRight size={16} aria-hidden="true" /></span><strong>{next.title}</strong></Link> : <div />}</nav>
     </article>
   </main>;
 }
