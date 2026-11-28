@@ -1,8 +1,18 @@
 .landing-page { position: relative; isolation: isolate; }
-.landing-video-background { display: none; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #0b111d; }
+.landing-video-background { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #f6f8fc; }
 .landing-video-background video { width: 100%; height: 100%; object-fit: cover; }
-.landing-video-background::after { content: ""; position: absolute; inset: 0; background: rgba(9, 15, 27, .78); }
-:root[data-theme="dark"] .landing-video-background { display: block; }
+.landing-video-background::after { content: ""; position: absolute; inset: 0; background: rgba(246, 248, 252, .75); }
+:root[data-theme="dark"] .landing-video-background { background: #0b111d; }
+:root[data-theme="dark"] .landing-video-background::after { background: rgba(9, 15, 27, .78); }
+:root:not([data-theme="dark"]) .landing-page .hero,
+:root:not([data-theme="dark"]) .landing-page .principles,
+:root:not([data-theme="dark"]) .landing-page .feature-section,
+:root:not([data-theme="dark"]) .landing-page .exam-section,
+:root:not([data-theme="dark"]) .landing-page .mission-section,
+:root:not([data-theme="dark"]) .landing-page .journey-track,
+:root:not([data-theme="dark"]) .landing-page .faq-section,
+:root:not([data-theme="dark"]) .landing-page .final-cta,
+:root:not([data-theme="dark"]) .landing-page .site-footer { background: transparent; }
 :root[data-theme="dark"] .landing-page .hero,
 :root[data-theme="dark"] .landing-page .principles,
 :root[data-theme="dark"] .landing-page .feature-section,
@@ -12,6 +22,27 @@
 :root[data-theme="dark"] .landing-page .faq-section,
 :root[data-theme="dark"] .landing-page .final-cta,
 :root[data-theme="dark"] .landing-page .site-footer { background: transparent; }
+
+:root:not([data-theme="dark"]) .landing-page main > section + section,
+:root:not([data-theme="dark"]) .landing-page .site-footer { position: relative; }
+:root:not([data-theme="dark"]) .landing-page main > section + section::before,
+:root:not([data-theme="dark"]) .landing-page .site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: clamp(20px, 4.5vw, 90px);
+  right: clamp(20px, 4.5vw, 90px);
+  height: 1px;
+  background: rgba(77, 96, 135, .25);
+  pointer-events: none;
+}
+:root:not([data-theme="dark"]) .landing-page main > .faq-section::before {
+  left: calc((100% - 100vw) / 2 + clamp(20px, 4.5vw, 90px));
+  right: calc((100% - 100vw) / 2 + clamp(20px, 4.5vw, 90px));
+}
+:root:not([data-theme="dark"]) .landing-page .hero,
+:root:not([data-theme="dark"]) .landing-page .principles { border-bottom: 0; }
+:root:not([data-theme="dark"]) .landing-page .final-cta { border-top: 0; }
 
 :root[data-theme="dark"] .landing-page main > section + section,
 :root[data-theme="dark"] .landing-page .site-footer { position: relative; }
@@ -937,7 +968,7 @@ html.theme-switching .brand-logo-themed .brand-logo-light, html.theme-switching 
 .exams-trigger svg { transition: transform .2s cubic-bezier(.22, 1, .36, 1); }
 .exams-trigger .chevron-open { transform: rotate(180deg); }
 .exams-menu { position: absolute; top: 100%; left: 0; width: 100%; max-height: calc(100dvh - 70px); overflow-y: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--border); background: var(--surface); box-shadow: 0 12px 24px rgba(30, 45, 75, .07); }
-.exam-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 7vw, 100px); align-items: start; padding-top: 32px; padding-bottom: 36px; }
+.exam-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 42px); align-items: start; padding-top: 32px; padding-bottom: 36px; }
 .exam-group { min-width: 0; }
 .exam-group h2 { margin: 0 0 20px; color: var(--ink); font-size: 13px; font-weight: 650; line-height: 1.4; }
 .exam-subjects { display: grid; gap: 13px; }

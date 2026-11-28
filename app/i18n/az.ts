@@ -1,4 +1,9 @@
 const az: Record<string, string> = {
+  "DIM Year 9 Graduation Subjects": "DİM 9-cu sinif buraxılış imtahanı fənləri",
+  "DIM Year 11 Graduation Subjects": "DİM 11-ci sinif buraxılış imtahanı fənləri",
+  "Revision materials to support your DIM Year 9 graduation exam preparation.": "DİM 9-cu sinif buraxılış imtahanına hazırlıq üçün təkrar materialları.",
+  "Revision materials to support your DIM Year 11 graduation exam preparation.": "DİM 11-ci sinif buraxılış imtahanına hazırlıq üçün təkrar materialları.",
+  "4 exam pathways": "4 imtahan istiqaməti",
   "DIM exam preparation": "DİM imtahanlarına hazırlıq",
   "Explore preparation resources for DIM subjects.": "DİM fənləri üzrə hazırlıq materiallarını araşdırın.",
   "Home": "Ana səhifə", "Revision Notes": "Təkrar qeydləri", "Past Papers": "İmtahan sualları", "Exams": "İmtahanlar", "About Us": "Haqqımızda", "Support": "Dəstək", "Start now": "Başla", "Menu": "Menyu", "Close": "Bağla", "Main navigation": "Əsas naviqasiya", "Mobile navigation": "Mobil naviqasiya", "Exam subjects": "İmtahan fənləri", "Explore all revision notes": "Bütün təkrar qeydləri", "Explore all past papers": "Bütün imtahan sualları", "Skip to content": "Məzmuna keç", "Dark mode": "Qaranlıq rejim", "Language": "Dil",

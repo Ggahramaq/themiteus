@@ -109,7 +109,7 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
           transition={{ duration: reducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}>
           <div className="shell exam-groups">
             {examGroups.map((group) => <section className="exam-group" key={group.slug} aria-labelledby={`exam-${group.slug}`}>
-              <h2 id={`exam-${group.slug}`}>{group.name}</h2>
+              <h2 id={`exam-${group.slug}`}>{t(group.name)}</h2>
               <SubjectLinks group={group} onNavigate={closeMenus} />
             </section>)}
           </div>
@@ -123,7 +123,7 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
       <div className={`mobile-exams-label${examPage ? " nav-active" : ""}`}><Translate text={"Exams"} /></div>
       <div className="mobile-exam-groups">
         {examGroups.map((group) => <details className="mobile-exam-group" key={group.slug}>
-          <summary>{group.name}<ChevronDown size={16} aria-hidden="true" /></summary>
+          <summary>{t(group.name)}<ChevronDown size={16} aria-hidden="true" /></summary>
           <SubjectLinks group={group} onNavigate={closeMenus} />
         </details>)}
       </div>

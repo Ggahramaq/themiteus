@@ -1,4 +1,9 @@
 const ru: Record<string, string> = {
+  "DIM Year 9 Graduation Subjects": "Предметы выпускного экзамена DIM за 9 класс",
+  "DIM Year 11 Graduation Subjects": "Предметы выпускного экзамена DIM за 11 класс",
+  "Revision materials to support your DIM Year 9 graduation exam preparation.": "Материалы для подготовки к выпускному экзамену DIM за 9 класс.",
+  "Revision materials to support your DIM Year 11 graduation exam preparation.": "Материалы для подготовки к выпускному экзамену DIM за 11 класс.",
+  "4 exam pathways": "4 направления подготовки",
   "DIM exam preparation": "Подготовка к экзаменам DIM",
   "Explore preparation resources for DIM subjects.": "Изучайте материалы для подготовки по предметам DIM.",
   "Home": "Главная", "Revision Notes": "Конспекты", "Past Papers": "Экзаменационные работы", "Exams": "Экзамены", "About Us": "О нас", "Support": "Поддержка", "Start now": "Начать", "Menu": "Меню", "Close": "Закрыть", "Main navigation": "Основная навигация", "Mobile navigation": "Мобильная навигация", "Exam subjects": "Предметы экзаменов", "Explore all revision notes": "Все конспекты", "Explore all past papers": "Все экзаменационные работы", "Skip to content": "Перейти к содержимому", "Dark mode": "Тёмная тема", "Language": "Язык",

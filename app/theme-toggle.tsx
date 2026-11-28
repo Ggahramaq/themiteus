@@ -25,9 +25,13 @@ function isDark() {
   return document.documentElement.dataset.theme === "dark";
 }
 
+export function useIsDarkTheme() {
+  return useSyncExternalStore(subscribe, isDark, () => false);
+}
+
 export default function ThemeToggle() {
   const { t } = useLanguage();
-  const dark = useSyncExternalStore(subscribe, isDark, () => false);
+  const dark = useIsDarkTheme();
 
   function toggleTheme() {
     const root = document.documentElement;

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Fragment, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, type Variants } from "framer-motion";
 import SiteHeader from "./site-header";
+import { useIsDarkTheme } from "./theme-toggle";
 
 const heroEase = [0.22, 1, 0.36, 1] as const;
 const heroSummary = "A more deliberate way to prepare for the exams ahead, starting with a question you can try right now.";
@@ -411,14 +412,13 @@ function Faqs() {
 
 export default function Home() {
   const { language, t } = useLanguage();
+  const dark = useIsDarkTheme();
   const headingWords = t("Exam practice. Made clear.").split(" ");
   const summaryWords = t(heroSummary).split(" ");
   return <div id="top" className="landing-page">
     <div className="landing-video-background" aria-hidden="true">
       {/* Browser extensions may add attributes to videos before hydration. */}
-      <video autoPlay muted loop playsInline preload="metadata" suppressHydrationWarning>
-        <source src="/background.mp4" type="video/mp4" />
-      </video>
+      <video key={dark ? "dark" : "light"} src={dark ? "/background.mp4" : "/background-light.mp4"} autoPlay muted loop playsInline preload="metadata" suppressHydrationWarning />
     </div>
     <a className="skip-link" href="#main"><Translate text={"Skip to content"} /></a>
     <SiteHeader />

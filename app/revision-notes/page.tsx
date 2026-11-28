@@ -1,11 +1,11 @@
 import { Translate } from "../i18n/language";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { examGroups, resourceHref } from "../exam-groups";
+import { examGroups } from "../exam-groups";
+import ExamDirectorySection from "../exam-directory-section";
 import SiteHeader from "../site-header";
 
 const descriptions = {
-  dim: "Revision materials to support your DIM exam preparation.",
+  dim: "Revision materials to support your DIM Year 9 graduation exam preparation.",
+  "dim-year-11": "Revision materials to support your DIM Year 11 graduation exam preparation.",
   igcse: "Explore subject-specific revision notes for your IGCSE studies.",
   sat: "Build your knowledge for the Digital SAT.",
 } as const;
@@ -22,24 +22,7 @@ export default function Page() {
       </header>
 
       <div className="revision-directory-sections">
-        {examGroups.map((group) => <section className="revision-directory-section" key={group.slug} aria-labelledby={`directory-${group.slug}`}>
-          <div className="revision-directory-section-heading">
-            <div>
-            <h2 id={`directory-${group.slug}`}>{group.name}</h2>
-            <p><Translate text={descriptions[group.slug]} /></p>
-            </div>
-            {!group.subjects.some((subject) => subject.revisionNotesAvailable) && <span className="revision-directory-status"><Translate text={"Notes in preparation"} /></span>}
-          </div>
-          <ul className={`revision-directory-subjects${group.slug === "sat" ? " revision-directory-subjects-short" : ""}`}>
-            {group.subjects.filter((subject) => group.slug !== "igcse" || subject.slug !== "geography").map((subject) => <li key={subject.slug}>
-              {subject.revisionNotesAvailable ? <Link className="revision-directory-link" href={resourceHref("revision-notes", group, subject)}>
-                <span><Translate text={subject.name} /></span><ArrowRight size={16} aria-hidden="true" />
-              </Link> : <span className="revision-directory-unavailable">
-                <Translate text={group.slug === "igcse" && subject.slug === "english" ? "French Language" : subject.name} /><span className="revision-directory-sr-only"><Translate text=" - notes not yet available" /></span>
-              </span>}
-            </li>)}
-          </ul>
-        </section>)}
+        {examGroups.map((group) => <ExamDirectorySection key={group.slug} group={group} type="revision-notes" description={descriptions[group.slug]} />)}
       </div>
     </main>
   </>;

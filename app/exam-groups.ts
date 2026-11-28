@@ -2,14 +2,18 @@ import { subjects } from "./subjects";
 
 export type ResourceType = "revision-notes" | "past-papers";
 export type ExamSubject = { name: string; slug: string; resourceLabel: string; revisionNotesAvailable?: boolean };
-export type ExamGroup = { name: string; slug: "dim" | "igcse" | "sat"; subjects: readonly ExamSubject[]; additionalLinks?: readonly { label: string; href: string }[] };
+export type Qualification = "dim" | "dim-year-11" | "sat";
+export type ExamGroup = { name: string; slug: Qualification | "igcse"; subjects: readonly ExamSubject[]; additionalLinks?: readonly { label: string; href: string }[] };
+
+const dimSubjects: readonly ExamSubject[] = [
+  { name: "French", slug: "french", resourceLabel: "DIM French" },
+  { name: "Azerbaijani Language", slug: "azerbaijan-language", resourceLabel: "Azerbaijani Language" },
+  { name: "Math", slug: "math", resourceLabel: "DIM Math" },
+];
 
 export const examGroups: readonly ExamGroup[] = [
-  { name: "DIM", slug: "dim", subjects: [
-    { name: "French", slug: "french", resourceLabel: "DIM French" },
-    { name: "Azerbaijani Language", slug: "azerbaijan-language", resourceLabel: "Azerbaijani Language" },
-    { name: "Math", slug: "math", resourceLabel: "DIM Math" },
-  ] },
+  { name: "DIM Year 9 Graduation Subjects", slug: "dim", subjects: dimSubjects },
+  { name: "DIM Year 11 Graduation Subjects", slug: "dim-year-11", subjects: dimSubjects.map(({ name, slug, resourceLabel }) => ({ name, slug, resourceLabel })) },
   { name: "IGCSE", slug: "igcse", subjects: subjects.map((subject) => ({
     ...subject,
     resourceLabel: subject.name,
@@ -29,6 +33,6 @@ export function resourceHref(type: ResourceType, group: ExamGroup, subject: Exam
   return `/${type}/${qualification}${subject.slug}`;
 }
 
-export function qualificationSubjects(qualification: "dim" | "sat") {
+export function qualificationSubjects(qualification: Qualification) {
   return examGroups.find((group) => group.slug === qualification)!.subjects;
 }
