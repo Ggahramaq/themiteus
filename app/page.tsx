@@ -427,7 +427,7 @@ export default function Home() {
         <div className="shell hero-intro">
           <p className="hero-context">DIM, IGCSE, Digital SAT</p>
           <motion.h1 aria-label={t("Exam practice. Made clear.")} initial="hidden" animate="visible" variants={heroHeadingContainerVariants}>
-            {headingWords.map((word, index) => <Fragment key={`${word}-${index}`}>{language === "en" && index === 2 && <br />}<motion.span className="hero-heading-word" aria-hidden="true" variants={heroHeadingWordVariants}>{word}{index < headingWords.length - 1 && !(language === "en" && index === 1) ? (language === "en" ? "\u00a0" : " ") : ""}</motion.span></Fragment>)}
+            {headingWords.map((word, index) => <Fragment key={`${word}-${index}`}>{language === "en" && index === 2 && <br />}<motion.span className="hero-heading-word" aria-hidden="true" variants={heroHeadingWordVariants}>{word}{index < headingWords.length - 1 && !(language === "en" && index === 1) ? "\u00a0" : ""}</motion.span></Fragment>)}
           </motion.h1>
           <motion.p className="hero-summary" aria-label={t(heroSummary)} initial="hidden" animate="visible" variants={heroSummaryContainerVariants}>
             {summaryWords.map((word, index) => <motion.span className="hero-summary-word" aria-hidden="true" key={`${word}-${index}`} variants={heroSummaryWordVariants}>{word}{index < summaryWords.length - 1 ? "\u00a0" : ""}</motion.span>)}
