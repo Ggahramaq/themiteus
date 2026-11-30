@@ -7,7 +7,7 @@ export type ExamGroup = { name: string; slug: Qualification | "igcse"; subjects:
 
 const dimSubjects: readonly ExamSubject[] = [
   { name: "French", slug: "french", resourceLabel: "DIM French" },
-  { name: "Azerbaijani Language", slug: "azerbaijan-language", resourceLabel: "Azerbaijani Language" },
+  { name: "Azerbaijani Language", slug: "azerbaijan-language", resourceLabel: "Azerbaijani Language", revisionNotesAvailable: true },
   { name: "Math", slug: "math", resourceLabel: "DIM Math" },
 ];
 

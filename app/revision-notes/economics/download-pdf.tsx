@@ -3,7 +3,7 @@ import { Download, LoaderCircle } from "lucide-react";
 import { useState } from "react";
 import { useLanguage } from "../../i18n/language";
 
-export function DownloadPdf({ slug, title, subject = "Economics", directory = "economics-pdfs" }: { slug: string; title: string; subject?: string; directory?: string }) {
+export function DownloadPdf({ slug, title, subject = "Economics", directory = "economics-pdfs", qualification = "IGCSE" }: { slug: string; title: string; subject?: string; directory?: string; qualification?: string }) {
   const { t } = useLanguage();
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
   async function download() {
@@ -14,7 +14,7 @@ export function DownloadPdf({ slug, title, subject = "Economics", directory = "e
       const url = URL.createObjectURL(await response.blob());
       const link = document.createElement("a");
       link.href = url;
-      link.download = `Themiteus-Prep-IGCSE-${subject}-${title.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "")}.pdf`;
+      link.download = qualification === "IGCSE" ? `Themiteus-Prep-IGCSE-${subject}-${title.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "")}.pdf` : `Themiteus-Prep-${qualification}-${subject}-${slug}.pdf`;
       document.body.appendChild(link); link.click(); link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
       setState("idle");

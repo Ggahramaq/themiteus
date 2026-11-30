@@ -1,0 +1,11 @@
+.dim-azerbaijani-content h1 { color: var(--ink); font-size: 1.6rem; margin: 30px 0 14px; }
+.dim-azerbaijani-content a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+:root[data-theme="dark"] .dim-azerbaijani-content a { color: #a8baff; }
+:root[data-theme="dark"] .economics-layout:has(.dim-azerbaijani-content) .economics-topic-list a[aria-current="page"] { color: #a8baff; }
+.dim-azerbaijani-content .note-anchor { display: block; scroll-margin-top: 24px; }
+.dim-azerbaijani-content .note-table-wrap { max-width: 100%; overflow-x: auto; margin: 20px 0; border: 1px solid var(--border); border-radius: 8px; }
+.dim-azerbaijani-content table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+.dim-azerbaijani-content th, .dim-azerbaijani-content td { min-width: 120px; padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.dim-azerbaijani-content th { color: var(--ink); background: var(--surface-subtle); font-weight: 650; }
+.dim-azerbaijani-content tr:last-child td { border-bottom: 0; }
+.dim-translation-notice { margin: 24px 0 0; border-left: 3px solid var(--brand); padding: 10px 14px; background: var(--surface-accent); color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
