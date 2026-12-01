@@ -1,4 +1,11 @@
 const az: Record<string, string> = {
+  "Practise with past exam papers, build confidence, and prepare for your exams.": "Əvvəlki imtahan sualları ilə məşq edin, özünüzə inamınızı artırın və imtahanlara hazırlaşın.",
+  "Past papers to support your DIM Year 9 graduation exam preparation.": "DİM 9-cu sinif buraxılış imtahanına hazırlıq üçün əvvəlki imtahan sualları.",
+  "Past papers to support your DIM Year 11 graduation exam preparation.": "DİM 11-ci sinif buraxılış imtahanına hazırlıq üçün əvvəlki imtahan sualları.",
+  "Explore subject-specific past papers for your IGCSE examinations.": "IGCSE imtahanları üçün fənlər üzrə əvvəlki imtahan suallarına baxın.",
+  "Practise and prepare for the Digital SAT.": "Digital SAT üçün məşq edin və hazırlaşın.",
+  "Past papers in preparation": "İmtahan sualları hazırlanır",
+  " - past papers not yet available": " - imtahan sualları hələ əlçatan deyil",
   "Three people. One shared vision.": "Üç insan. Bir ortaq məqsəd.",
   "We are a team of three people building Themiteus, a nonprofit startup founded on a simple belief: everyone deserves access to quality education, regardless of their background or circumstances.": "Biz Themiteus-u yaradan üç nəfərlik komandayıq. Bu qeyri-kommersiya startapı sadə bir inanca əsaslanır: hər kəs mənşəyindən və şəraitindən asılı olmayaraq keyfiyyətli təhsil almağa layiqdir.",
   "Through Themiteus Prep, we want to make learning more accessible, help students prepare for their examinations, and give them the opportunity to reach their full potential.": "Themiteus Prep vasitəsilə öyrənməyi daha əlçatan etmək, şagirdlərə imtahanlarına hazırlaşmaqda kömək etmək və onlara öz potensiallarını tam reallaşdırmaq imkanı vermək istəyirik.",

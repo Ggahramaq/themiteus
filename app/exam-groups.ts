@@ -1,7 +1,8 @@
 import { subjects } from "./subjects";
+import { isPaperSubject } from "./past-papers/paper-data";
 
 export type ResourceType = "revision-notes" | "past-papers";
-export type ExamSubject = { name: string; slug: string; resourceLabel: string; revisionNotesAvailable?: boolean };
+export type ExamSubject = { name: string; slug: string; resourceLabel: string; revisionNotesAvailable?: boolean; pastPapersAvailable?: boolean };
 export type Qualification = "dim" | "dim-year-11" | "sat";
 export type ExamGroup = { name: string; slug: Qualification | "igcse"; subjects: readonly ExamSubject[]; additionalLinks?: readonly { label: string; href: string }[] };
 
@@ -18,6 +19,7 @@ export const examGroups: readonly ExamGroup[] = [
     ...subject,
     resourceLabel: subject.name,
     revisionNotesAvailable: subject.slug === "physics" || subject.slug === "economics" || subject.slug === "computer-science" || subject.slug === "biology",
+    pastPapersAvailable: isPaperSubject(subject.slug),
   })), additionalLinks: [
     { label: "Explore all revision notes", href: "/revision-notes" },
     { label: "Explore all past papers", href: "/past-papers" },

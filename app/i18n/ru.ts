@@ -1,4 +1,11 @@
 const ru: Record<string, string> = {
+  "Practise with past exam papers, build confidence, and prepare for your exams.": "Практикуйтесь на экзаменационных работах прошлых лет, обретайте уверенность и готовьтесь к экзаменам.",
+  "Past papers to support your DIM Year 9 graduation exam preparation.": "Экзаменационные работы для подготовки к выпускному экзамену DIM за 9 класс.",
+  "Past papers to support your DIM Year 11 graduation exam preparation.": "Экзаменационные работы для подготовки к выпускному экзамену DIM за 11 класс.",
+  "Explore subject-specific past papers for your IGCSE examinations.": "Изучайте экзаменационные работы IGCSE по отдельным предметам.",
+  "Practise and prepare for the Digital SAT.": "Практикуйтесь и готовьтесь к Digital SAT.",
+  "Past papers in preparation": "Экзаменационные работы готовятся",
+  " - past papers not yet available": " - экзаменационные работы пока недоступны",
   "Three people. One shared vision.": "Три человека. Одна общая цель.",
   "We are a team of three people building Themiteus, a nonprofit startup founded on a simple belief: everyone deserves access to quality education, regardless of their background or circumstances.": "Мы команда из трёх человек, создающая Themiteus. Наш некоммерческий стартап основан на простом убеждении: каждый заслуживает доступа к качественному образованию независимо от своего происхождения и жизненных обстоятельств.",
   "Through Themiteus Prep, we want to make learning more accessible, help students prepare for their examinations, and give them the opportunity to reach their full potential.": "С помощью Themiteus Prep мы хотим сделать обучение доступнее, помочь ученикам подготовиться к экзаменам и дать им возможность полностью раскрыть свой потенциал.",

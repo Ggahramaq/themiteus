@@ -1,5 +1,5 @@
-import ResourcePage from "../resource-page";
+import ResourceDirectory from "../resource-directory";
 
 export default function Page() {
-  return <ResourcePage type="past-papers" />;
+  return <ResourceDirectory type="past-papers" />;
 }
