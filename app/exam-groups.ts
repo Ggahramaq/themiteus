@@ -1,5 +1,6 @@
 import { subjects } from "./subjects";
 import { isPaperSubject } from "./past-papers/paper-data";
+import { isSyllabusSubject } from "./past-papers/syllabus-config";
 
 export type ResourceType = "revision-notes" | "past-papers";
 export type ExamSubject = { name: string; slug: string; resourceLabel: string; revisionNotesAvailable?: boolean; pastPapersAvailable?: boolean };
@@ -31,6 +32,7 @@ export const examGroups: readonly ExamGroup[] = [
 ];
 
 export function resourceHref(type: ResourceType, group: ExamGroup, subject: ExamSubject) {
+  if (type === "past-papers" && group.slug === "igcse" && isSyllabusSubject(subject.slug)) return `/past-papers/igcse/${subject.slug}`;
   const qualification = group.slug === "igcse" ? "" : `${group.slug}/`;
   return `/${type}/${qualification}${subject.slug}`;
 }
