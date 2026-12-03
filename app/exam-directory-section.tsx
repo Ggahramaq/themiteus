@@ -17,7 +17,7 @@ export default function ExamDirectorySection({ group, type, description }: { gro
         {isAvailable(subject) ? <Link className="revision-directory-link" href={resourceHref(type, group, subject)}>
           <span><Translate text={subject.name} /></span><ArrowRight size={16} aria-hidden="true" />
         </Link> : <span className="revision-directory-unavailable">
-          <Translate text={group.slug === "igcse" && subject.slug === "english" ? "French Language" : subject.name} /><span className="revision-directory-sr-only"><Translate text={type === "revision-notes" ? " - notes not yet available" : " - past papers not yet available"} /></span>
+          <Translate text={subject.name} /><span className="revision-directory-sr-only"><Translate text={type === "revision-notes" ? " - notes not yet available" : " - past papers not yet available"} /></span>
         </span>}
       </li>)}
     </ul>

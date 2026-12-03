@@ -14,7 +14,9 @@
     "pdf:computer-science": "node scripts/generate-computer-science-pdfs.cjs",
     "pdf:computer-science:check": "node scripts/generate-computer-science-pdfs.cjs --check",
     "pdf:dim-azerbaijani": "node scripts/prepare-leksika-translation.cjs && node scripts/build-dim-azerbaijani-notes.cjs && node scripts/generate-dim-azerbaijani-pdfs.cjs",
-    "pdf:check": "node scripts/generate-economics-pdfs.cjs --check && node scripts/generate-physics-pdfs.cjs --check && npm run pdf:computer-science:check && npm run pdf:biology:check && node scripts/generate-dim-azerbaijani-pdfs.cjs --check"
+    "pdf:dim-french": "node scripts/build-dim-french-notes.cjs && node scripts/generate-dim-french-pdf.cjs",
+    "pdf:dim-mathematics": "node scripts/build-dim-mathematics-notes.cjs --from-chapters && node scripts/generate-dim-mathematics-pdfs.cjs",
+    "pdf:check": "node scripts/generate-economics-pdfs.cjs --check && node scripts/generate-physics-pdfs.cjs --check && npm run pdf:computer-science:check && npm run pdf:biology:check && node scripts/generate-dim-azerbaijani-pdfs.cjs --check && node scripts/generate-dim-french-pdf.cjs --check && node scripts/generate-dim-mathematics-pdfs.cjs --check"
   },
   "dependencies": {
     "framer-motion": "^14.7.1",

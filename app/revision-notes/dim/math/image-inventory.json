@@ -1,0 +1,324 @@
+[
+  {
+    "chapter": "real-numbers",
+    "alt": "The real-number sets",
+    "asset": "images/revision-notes/dim/year-9/mathematics/real-numbers/01-the-real-number-sets.jpg",
+    "sha256": "92f2feb17ca19f0412c5f0aa399837ff29548f1c40dc173eed0f431c6c922a3b",
+    "bytes": 23160
+  },
+  {
+    "chapter": "real-numbers",
+    "alt": "Positive and negative numbers on a number line",
+    "asset": "images/revision-notes/dim/year-9/mathematics/real-numbers/02-positive-and-negative-numbers-on-a-number-line.jpg",
+    "sha256": "589799c17b29b92a884aecccacf5ac5a83f95a847f659ecc0d165aff8615571c",
+    "bytes": 13085
+  },
+  {
+    "chapter": "sets",
+    "alt": "Venn diagrams of intersection and union",
+    "asset": "images/revision-notes/dim/year-9/mathematics/sets/01-venn-diagrams-of-intersection-and-union.jpg",
+    "sha256": "bb6ffc77675423407c16195053266e851d1207557683abbde6eb9132eb656002",
+    "bytes": 12548
+  },
+  {
+    "chapter": "sets",
+    "alt": "Set difference, complement, disjoint sets and a subset",
+    "asset": "images/revision-notes/dim/year-9/mathematics/sets/02-set-difference-complement-disjoint-sets-and-a-subset.jpg",
+    "sha256": "48fcd7e6049ca9ff527a5f22b6ac1f95ef1cc67cc25d2e24031e10e7f754f590",
+    "bytes": 18379
+  },
+  {
+    "chapter": "functions",
+    "alt": "Input-to-output mapping sketches from the notebook",
+    "asset": "images/revision-notes/dim/year-9/mathematics/functions/01-input-to-output-mapping-sketches-from-the-notebook.jpg",
+    "sha256": "126fee54ea05b7853538af0244ee82eedda6c159c9e6392f828aa28f18c6fbf5",
+    "bytes": 6088
+  },
+  {
+    "chapter": "functions",
+    "alt": "Parabola with intercepts, vertex and axis of symmetry",
+    "asset": "images/revision-notes/dim/year-9/mathematics/functions/02-parabola-with-intercepts-vertex-and-axis-of-symmetry.jpg",
+    "sha256": "44368766e9dee83ff07c37108eb6125f7a441bc2be7b761383499b08a4e1f444",
+    "bytes": 20444
+  },
+  {
+    "chapter": "functions",
+    "alt": "Upward- and downward-opening parabolas",
+    "asset": "images/revision-notes/dim/year-9/mathematics/functions/03-upward-and-downward-opening-parabolas.jpg",
+    "sha256": "e65c17d42e499cc6fbe0d995a75b3bdc58c6292018bd9184d3ea859c9e3fed1f",
+    "bytes": 10521
+  },
+  {
+    "chapter": "circles",
+    "alt": "Radius, sector and circular segment",
+    "asset": "images/revision-notes/dim/year-9/mathematics/circles/01-radius-sector-and-circular-segment.jpg",
+    "sha256": "c191cf88c61b823225ef98618001b51eba747a2ac57c5ad6121ad092a10ac142",
+    "bytes": 10806
+  },
+  {
+    "chapter": "circles",
+    "alt": "Arc, tangent, chord, circumference, diameter and disk",
+    "asset": "images/revision-notes/dim/year-9/mathematics/circles/02-arc-tangent-chord-circumference-diameter-and-disk.jpg",
+    "sha256": "f433317c141ff1a5d2bc2f6f858a9a9491838e72672866df12a0aa704077eb87",
+    "bytes": 19290
+  },
+  {
+    "chapter": "circles",
+    "alt": "Major and minor arcs with a central angle",
+    "asset": "images/revision-notes/dim/year-9/mathematics/circles/03-major-and-minor-arcs-with-a-central-angle.jpg",
+    "sha256": "ffba1101d2475e6a6e93e5e45b890b7ce86f4f2e030c1ea9624a4ff855276116",
+    "bytes": 11789
+  },
+  {
+    "chapter": "circles",
+    "alt": "Sector angle and arc length",
+    "asset": "images/revision-notes/dim/year-9/mathematics/circles/04-sector-angle-and-arc-length.jpg",
+    "sha256": "e9a2593e550a21da2a224ec11c0ffe1b814c3c3035c25af13aa05d99c6d5de37",
+    "bytes": 6636
+  },
+  {
+    "chapter": "circles",
+    "alt": "Tangent and secant from the same external point",
+    "asset": "images/revision-notes/dim/year-9/mathematics/circles/05-tangent-and-secant-from-the-same-external-point.jpg",
+    "sha256": "f160c30c716bc2b445f732ff22bdea96a49a9db77e84fdae714b3604090a7f46",
+    "bytes": 5691
+  },
+  {
+    "chapter": "circles",
+    "alt": "Two secants from the same external point",
+    "asset": "images/revision-notes/dim/year-9/mathematics/circles/06-two-secants-from-the-same-external-point.jpg",
+    "sha256": "8405c00e920805a7a9814cab9edc5c64a85684a51f3b0660e6abd925d8718ada",
+    "bytes": 5381
+  },
+  {
+    "chapter": "circles",
+    "alt": "Intersecting chords and perpendicular chord bisector",
+    "asset": "images/revision-notes/dim/year-9/mathematics/circles/07-intersecting-chords-and-perpendicular-chord-bisector.jpg",
+    "sha256": "89bb5d293bddeadb43ccb72f8d298ebcdff965a4718de1c44fd4d62ca4c5385d",
+    "bytes": 9862
+  },
+  {
+    "chapter": "circles",
+    "alt": "Inscribed angles on the same arc and on a diameter",
+    "asset": "images/revision-notes/dim/year-9/mathematics/circles/08-inscribed-angles-on-the-same-arc-and-on-a-diameter.jpg",
+    "sha256": "d982f93646ffcba164acd60c59be557e9648e18e1c57afde7347e2d71acee27a",
+    "bytes": 12314
+  },
+  {
+    "chapter": "circles",
+    "alt": "Central and inscribed angles subtending the same arc",
+    "asset": "images/revision-notes/dim/year-9/mathematics/circles/09-central-and-inscribed-angles-subtending-the-same-arc.jpg",
+    "sha256": "1e7b686cc1579b5061e83349540962019cb45064a30e3146e545d75cf88e6fb5",
+    "bytes": 6745
+  },
+  {
+    "chapter": "circles",
+    "alt": "Relative positions of two circles",
+    "asset": "images/revision-notes/dim/year-9/mathematics/circles/10-relative-positions-of-two-circles.jpg",
+    "sha256": "0db90546c9c9814427d43919238ed9c9d3b9805bac4b668b07962d77f7f31808",
+    "bytes": 18673
+  },
+  {
+    "chapter": "circles",
+    "alt": "Triangle incircle and angle bisectors",
+    "asset": "images/revision-notes/dim/year-9/mathematics/circles/11-triangle-incircle-and-angle-bisectors.jpg",
+    "sha256": "cf04e137147b52915889a28f13b84deec2c6014b7b8798af6c6c1ec2643584c6",
+    "bytes": 18268
+  },
+  {
+    "chapter": "circles",
+    "alt": "Triangle inscribed in its circumcircle",
+    "asset": "images/revision-notes/dim/year-9/mathematics/circles/12-triangle-inscribed-in-its-circumcircle.jpg",
+    "sha256": "35f770d2420b072c8edecf8dc7a8ad8cc9c63b2897816299660dee9a113f71b3",
+    "bytes": 4959
+  },
+  {
+    "chapter": "triangles",
+    "alt": "Exterior angle and the two non-adjacent interior angles",
+    "asset": "images/revision-notes/dim/year-9/mathematics/triangles/01-exterior-angle-and-the-two-non-adjacent-interior-angles.jpg",
+    "sha256": "5a4f72a12707149620e2f3a8816c478b45b515c4252f82afba957b2c10ed6fce",
+    "bytes": 10482
+  },
+  {
+    "chapter": "triangles",
+    "alt": "Exterior angles at the three vertices of a triangle",
+    "asset": "images/revision-notes/dim/year-9/mathematics/triangles/02-exterior-angles-at-the-three-vertices-of-a-triangle.jpg",
+    "sha256": "67dbf910ae17527b3075eaf4e2926c3471e54865110c422a917dfc6d93bf2837",
+    "bytes": 9769
+  },
+  {
+    "chapter": "triangles",
+    "alt": "Altitude drawn from a vertex",
+    "asset": "images/revision-notes/dim/year-9/mathematics/triangles/03-altitude-drawn-from-a-vertex.jpg",
+    "sha256": "87b37e1bee9c7d3f347cdd8438dfd4104033bfba1b9301cd4fba3fdfc7fff595",
+    "bytes": 4150
+  },
+  {
+    "chapter": "triangles",
+    "alt": "Angle bisector dividing the opposite side",
+    "asset": "images/revision-notes/dim/year-9/mathematics/triangles/04-angle-bisector-dividing-the-opposite-side.jpg",
+    "sha256": "2c9e47d980eab6d731c5d71e242e5a03a92ed436d3714f35b47d016fab77ad46",
+    "bytes": 8589
+  },
+  {
+    "chapter": "triangles",
+    "alt": "Triangle midsegment and third side",
+    "asset": "images/revision-notes/dim/year-9/mathematics/triangles/05-triangle-midsegment-and-third-side.jpg",
+    "sha256": "eeafc2d8335d22e06d4e420d5a705960a3e37f2e1b20ba88aa17dc3bcc69839c",
+    "bytes": 6191
+  },
+  {
+    "chapter": "triangles",
+    "alt": "Triangle sides used in the triangle inequality",
+    "asset": "images/revision-notes/dim/year-9/mathematics/triangles/06-triangle-sides-used-in-the-triangle-inequality.jpg",
+    "sha256": "c8f26c908d706049156c0ae7a0f193a87419ee141de211a8fbeea018d75bde26",
+    "bytes": 2626
+  },
+  {
+    "chapter": "triangles",
+    "alt": "Legs and hypotenuse in Pythagoras’ theorem",
+    "asset": "images/revision-notes/dim/year-9/mathematics/triangles/07-legs-and-hypotenuse-in-pythagoras-theorem.jpg",
+    "sha256": "7d3a91d1eff8bc340292538832d99e665e47bffd0142d5ad208dced7fde8c5e3",
+    "bytes": 2948
+  },
+  {
+    "chapter": "triangles",
+    "alt": "Opposite, adjacent and hypotenuse",
+    "asset": "images/revision-notes/dim/year-9/mathematics/triangles/08-opposite-adjacent-and-hypotenuse.jpg",
+    "sha256": "647789c97208cfeba840f50d4c1dfcc5b82add163752a9b2d6fc02513798a037",
+    "bytes": 4411
+  },
+  {
+    "chapter": "triangles",
+    "alt": "The 30–60–90 and 45–45–90 triangles",
+    "asset": "images/revision-notes/dim/year-9/mathematics/triangles/09-the-30-60-90-and-45-45-90-triangles.jpg",
+    "sha256": "188c35d8f6787601a76972c8dcaf5edf67351c4a9dc27a047611ab91143de645",
+    "bytes": 19981
+  },
+  {
+    "chapter": "triangles",
+    "alt": "Altitude to the hypotenuse and the two projections",
+    "asset": "images/revision-notes/dim/year-9/mathematics/triangles/10-altitude-to-the-hypotenuse-and-the-two-projections.jpg",
+    "sha256": "5256b914183518caf1d6a009c5a05d493f4502c9097577d69c122590e3c2f53e",
+    "bytes": 7631
+  },
+  {
+    "chapter": "quadrilaterals",
+    "alt": "Short and long bases, legs and midline of a trapezium",
+    "asset": "images/revision-notes/dim/year-9/mathematics/quadrilaterals/01-short-and-long-bases-legs-and-midline-of-a-trapezium.jpg",
+    "sha256": "a5c8f44af2a49093683d261821c3c066163672338ad766bc06003970ce13d79e",
+    "bytes": 11389
+  },
+  {
+    "chapter": "quadrilaterals",
+    "alt": "Isosceles trapezium with equal legs",
+    "asset": "images/revision-notes/dim/year-9/mathematics/quadrilaterals/02-isosceles-trapezium-with-equal-legs.jpg",
+    "sha256": "a370ce4a8b4a3177896eede6c611367841e01ba04f6f705fd37a0dea02409f39",
+    "bytes": 7158
+  },
+  {
+    "chapter": "quadrilaterals",
+    "alt": "Trapezium midline between the two bases",
+    "asset": "images/revision-notes/dim/year-9/mathematics/quadrilaterals/03-trapezium-midline-between-the-two-bases.jpg",
+    "sha256": "7740adfec7f1d8614381dff1912c69c3871517c310f441e1cf6bfc084f461815",
+    "bytes": 8956
+  },
+  {
+    "chapter": "quadrilaterals",
+    "alt": "Right trapezium with a perpendicular leg",
+    "asset": "images/revision-notes/dim/year-9/mathematics/quadrilaterals/04-right-trapezium-with-a-perpendicular-leg.jpg",
+    "sha256": "9df48490e74c8cb1afae6aee8e05634dea028d6a5804e28c68254d23b965c104",
+    "bytes": 4759
+  },
+  {
+    "chapter": "quadrilaterals",
+    "alt": "Supplementary angles along the legs of a trapezium",
+    "asset": "images/revision-notes/dim/year-9/mathematics/quadrilaterals/05-supplementary-angles-along-the-legs-of-a-trapezium.jpg",
+    "sha256": "37136a4856f1c90aa5dca99a8e5bc68a655900299bb689cca95bfbf56b57b0ea",
+    "bytes": 8394
+  },
+  {
+    "chapter": "quadrilaterals",
+    "alt": "Long and short diagonals of a regular hexagon",
+    "asset": "images/revision-notes/dim/year-9/mathematics/quadrilaterals/06-long-and-short-diagonals-of-a-regular-hexagon.jpg",
+    "sha256": "63b60e919347fe370b2c1d1fbad8fbccba81eab61d18d4b25c31b7a572777d29",
+    "bytes": 6222
+  },
+  {
+    "chapter": "areas",
+    "alt": "Triangle base and perpendicular height",
+    "asset": "images/revision-notes/dim/year-9/mathematics/areas/01-triangle-base-and-perpendicular-height.jpg",
+    "sha256": "7b7b583369be96d0de196d12285cc8001ae8d6da5826b9ee6f7fadba8fab3d72",
+    "bytes": 4885
+  },
+  {
+    "chapter": "areas",
+    "alt": "Triangle sides and included angles",
+    "asset": "images/revision-notes/dim/year-9/mathematics/areas/02-triangle-sides-and-included-angles.jpg",
+    "sha256": "7df75d77604b25dd12b4077ec9314ab92b849f63d6a45608063395a442441f73",
+    "bytes": 7968
+  },
+  {
+    "chapter": "areas",
+    "alt": "Three side lengths in Heron’s formula",
+    "asset": "images/revision-notes/dim/year-9/mathematics/areas/03-three-side-lengths-in-heron-s-formula.jpg",
+    "sha256": "ca50645385fa0b433ff65cfe59f6ac1a3bce6a65435d300e499e864124730fbb",
+    "bytes": 5107
+  },
+  {
+    "chapter": "areas",
+    "alt": "Side lengths and angles of an equilateral triangle",
+    "asset": "images/revision-notes/dim/year-9/mathematics/areas/04-side-lengths-and-angles-of-an-equilateral-triangle.jpg",
+    "sha256": "299e8c127ab3a1f2b1b9b3e19522b41f527064b7cb62b2bc004e0e1df720ae72",
+    "bytes": 7253
+  },
+  {
+    "chapter": "areas",
+    "alt": "Parallelogram with included angle and perpendicular height",
+    "asset": "images/revision-notes/dim/year-9/mathematics/areas/05-parallelogram-with-included-angle-and-perpendicular-height.jpg",
+    "sha256": "9dd660be05f668d07a14622240d24a3ea6035c670b43b38565fd6ca0e7ca18c8",
+    "bytes": 9255
+  },
+  {
+    "chapter": "areas",
+    "alt": "Rhombus diagonals, base and height",
+    "asset": "images/revision-notes/dim/year-9/mathematics/areas/06-rhombus-diagonals-base-and-height.jpg",
+    "sha256": "20debbb25578d51605540738d619976fe71439b0ae4dd6291e7d322b8ac9b65d",
+    "bytes": 7410
+  },
+  {
+    "chapter": "areas",
+    "alt": "Adjacent angles in the rhombus area formula",
+    "asset": "images/revision-notes/dim/year-9/mathematics/areas/07-adjacent-angles-in-the-rhombus-area-formula.jpg",
+    "sha256": "e6522b5a49c5b06b84b7d25383f6e33ab9642d703b30f50b61a406bd5b426b0e",
+    "bytes": 4279
+  },
+  {
+    "chapter": "areas",
+    "alt": "Trapezium bases and perpendicular height",
+    "asset": "images/revision-notes/dim/year-9/mathematics/areas/08-trapezium-bases-and-perpendicular-height.jpg",
+    "sha256": "27add42912c93c1aa205b7b4765f774c3ff3dbb87f62f729acedf10f7d3db800",
+    "bytes": 5317
+  },
+  {
+    "chapter": "areas",
+    "alt": "Apothem and triangular sectors of a regular polygon",
+    "asset": "images/revision-notes/dim/year-9/mathematics/areas/09-apothem-and-triangular-sectors-of-a-regular-polygon.jpg",
+    "sha256": "ca7c86504ba203517b83c9aed62827d4f207d5feb9fd81741a8775b9c9d2d5f0",
+    "bytes": 4866
+  },
+  {
+    "chapter": "solids",
+    "alt": "Cube with equal edges",
+    "asset": "images/revision-notes/dim/year-9/mathematics/solids/01-cube-with-equal-edges.jpg",
+    "sha256": "dff02aa932ca5eb867457349cbf142679067db15fd3836b0341acc89f1fb4836",
+    "bytes": 4364
+  },
+  {
+    "chapter": "solids",
+    "alt": "Cuboid with length, width and height",
+    "asset": "images/revision-notes/dim/year-9/mathematics/solids/02-cuboid-with-length-width-and-height.jpg",
+    "sha256": "64984d55385e5daa8db5b281a0df6f075c3c9da38eb2f9153e990d10d4ccc749",
+    "bytes": 17137
+  }
+]

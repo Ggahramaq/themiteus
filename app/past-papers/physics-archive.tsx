@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Headphones } from "lucide-react";
 import { useMemo, useState } from "react";
 import SiteHeader from "../site-header";
 import { useLanguage } from "../i18n/language";
@@ -9,6 +9,10 @@ import { physicsText } from "./physics-translations";
 import { filterPhysicsPapers, sessionOrder, type PhysicsPaper } from "./physics-data";
 import { syllabusLabels, syllabusSubjects, type SyllabusSubject } from "./syllabus-config";
 import "./papers.css";
+
+function validAudioUrl(value?: string | null) {
+  try { return !!value && new URL(value).protocol === "https:"; } catch { return false; }
+}
 
 const initial = { year: "", session: "", paper: "", variant: "" };
 
@@ -44,7 +48,7 @@ export default function PhysicsArchive({ subject = "physics", code, papers }: { 
         {field("paper", t.paper, t.allPapers, unique(papers.map(p => p.paper)).map(v => ({ value: String(v), label: `${t.paperLabel} ${v}` })))}
         {field("variant", t.variant, t.allVariants, unique(papers.map(p => p.variant)).map(v => ({ value: String(v), label: `${t.variant} ${v}` })))}
       </div><div className="paper-filter-footer"><span aria-live="polite">{shown.length} {t.papers}</span><button type="button" disabled={!Object.values(filters).some(Boolean)} onClick={() => setFilters(initial)}>{t.reset}</button></div></div>
-      {groups.length === 0 ? <p className="paper-empty">{t.noResults}</p> : <div className="paper-groups">{groups.map(([year, sessions], index) => <details key={`${year}-${JSON.stringify(filters)}`} open={index === 0 || Object.values(filters).some(Boolean)}><summary>{year}<span className="physics-year-count">{[...sessions.values()].reduce((count, entries) => count + entries.length, 0)} {t.papers}</span></summary><div className="paper-year">{[...sessions].map(([session, entries]) => <section className="paper-session" key={session}><h2>{sessionName(session)}</h2>{entries.map((paper, entryIndex) => <div className="paper-row" key={`${paper.pdfUrl}-${entryIndex}`}><div><strong>{t.paperLabel} {paper.paper}</strong><span>{code}{paper.variant !== null && ` · ${t.variant} ${paper.variant}`}</span></div><div className="paper-links"><a href={paper.pdfUrl} target="_blank" rel="noopener noreferrer" title={paper.title}>{t.questionPaper} <ExternalLink size={13} aria-hidden="true" /></a></div></div>)}</section>)}</div></details>)}</div>}
+      {groups.length === 0 ? <p className="paper-empty">{t.noResults}</p> : <div className="paper-groups">{groups.map(([year, sessions], index) => <details key={`${year}-${JSON.stringify(filters)}`} open={index === 0 || Object.values(filters).some(Boolean)}><summary>{year}<span className="physics-year-count">{[...sessions.values()].reduce((count, entries) => count + entries.length, 0)} {t.papers}</span></summary><div className="paper-year">{[...sessions].map(([session, entries]) => <section className="paper-session" key={session}><h2>{sessionName(session)}</h2>{entries.map((paper, entryIndex) => <div className="paper-row" key={`${paper.pdfUrl}-${entryIndex}`}><div><strong>{t.paperLabel} {paper.paper}</strong><span>{code}{paper.variant !== null && ` · ${t.variant} ${paper.variant}`}</span></div><div className="paper-links"><a href={paper.pdfUrl} target="_blank" rel="noopener noreferrer" title={paper.title}>{t.questionPaper} <ExternalLink size={13} aria-hidden="true" /></a>{validAudioUrl(paper.audioUrl) && <a href={paper.audioUrl!} target="_blank" rel="noopener noreferrer"><Headphones size={13} aria-hidden="true" /> {translate("Listen to audio")}</a>}</div></div>)}</section>)}</div></details>)}</div>}
     </main>
   </>;
 }

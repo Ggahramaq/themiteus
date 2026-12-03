@@ -8,9 +8,9 @@ export type Qualification = "dim" | "dim-year-11" | "sat";
 export type ExamGroup = { name: string; slug: Qualification | "igcse"; subjects: readonly ExamSubject[]; additionalLinks?: readonly { label: string; href: string }[] };
 
 const dimSubjects: readonly ExamSubject[] = [
-  { name: "French", slug: "french", resourceLabel: "DIM French" },
+  { name: "French", slug: "french", resourceLabel: "DIM French", revisionNotesAvailable: true },
   { name: "Azerbaijani Language", slug: "azerbaijan-language", resourceLabel: "Azerbaijani Language", revisionNotesAvailable: true },
-  { name: "Math", slug: "math", resourceLabel: "DIM Math" },
+  { name: "Math", slug: "math", resourceLabel: "DIM Math", revisionNotesAvailable: true },
 ];
 
 export const examGroups: readonly ExamGroup[] = [
@@ -20,7 +20,7 @@ export const examGroups: readonly ExamGroup[] = [
     ...subject,
     resourceLabel: subject.name,
     revisionNotesAvailable: subject.slug === "physics" || subject.slug === "economics" || subject.slug === "computer-science" || subject.slug === "biology",
-    pastPapersAvailable: isPaperSubject(subject.slug),
+    pastPapersAvailable: isPaperSubject(subject.slug) || isSyllabusSubject(subject.slug),
   })), additionalLinks: [
     { label: "Explore all revision notes", href: "/revision-notes" },
     { label: "Explore all past papers", href: "/past-papers" },

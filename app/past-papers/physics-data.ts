@@ -1,4 +1,4 @@
-export type PhysicsPaper = { year: number; session: string; paper: number; variant: number | null; paperCode: string; title: string; pdfUrl: string };
+export type PhysicsPaper = { year: number; session: string; paper: number; variant: number | null; paperCode: string; title: string; pdfUrl: string; audioUrl?: string | null };
 export type PhysicsFilters = { year: string; session: string; paper: string; variant: string };
 
 export const sessionOrder: Record<string, number> = { "Oct/Nov": 0, "May/June": 1, March: 2, "Feb/March": 2 };

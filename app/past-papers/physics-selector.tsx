@@ -24,7 +24,7 @@ export default function PhysicsSelector({ subject = "physics" }: { subject?: Syl
           <h2>{titles[index]}</h2>
           <div className="physics-syllabus-details">
             <div className="physics-syllabus-code"><span>{t.syllabusCode}</span><strong>{code}</strong></div>
-            <div className="physics-syllabus-grading"><span>{t.grading}</span><strong>{index === 0 ? "A*–G" : "9–1"}</strong></div>
+            <div className="physics-syllabus-grading"><span>{t.grading}</span><strong>{index === 0 || subject === "french" ? "A*-G" : "9-1"}</strong></div>
           </div>
           <span className="physics-syllabus-button">{t.explore} <ArrowRight size={16} aria-hidden="true" /></span>
         </Link>)}
