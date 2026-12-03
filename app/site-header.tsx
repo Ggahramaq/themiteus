@@ -89,8 +89,8 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
   return <header className="site-header">
     <div className="shell header-inner">
       <Link className="brand-logo brand-logo-themed" href="/" aria-label="Themiteus prep home" onClick={closeMenus}>
-        <Image className="brand-logo-light" src="/assets/themiteus-prep-logo.png" alt="" width={2172} height={724} sizes="(max-width: 580px) 142px, 164px" preload suppressHydrationWarning />
-        <Image className="brand-logo-dark" src="/assets/themiteus-prep-logo-dark.png" alt="" width={2172} height={724} sizes="(max-width: 580px) 142px, 164px" suppressHydrationWarning />
+        <Image className="brand-logo-light" src="/assets/themiteus-prep-logo.png" alt="" width={2172} height={724} sizes="(max-width: 580px) 142px, (max-width: 1100px) 164px, 192px" preload suppressHydrationWarning />
+        <Image className="brand-logo-dark" src="/assets/themiteus-prep-logo-dark.png" alt="" width={2172} height={724} sizes="(max-width: 580px) 142px, (max-width: 1100px) 164px, 192px" suppressHydrationWarning />
       </Link>
       <nav className="desktop-nav" aria-label={t("Main navigation")}>
         <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={closeMenus}><Translate text={"Home"} /></Link>

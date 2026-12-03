@@ -4,9 +4,10 @@ import { Translate, useLanguage } from "./i18n/language";
 
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, type Variants } from "framer-motion";
+import { createElement, Fragment, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, type Variants } from "framer-motion";
 import SiteHeader from "./site-header";
+import JourneyVisual, { type JourneyStage } from "./journey-visual";
 import { useIsDarkTheme } from "./theme-toggle";
 
 const heroEase = [0.22, 1, 0.36, 1] as const;
@@ -153,41 +154,79 @@ function ExamActions() {
 type Question = {
   topic: string;
   prompt: string;
+  expression: string;
   options: string[];
   answer: number;
-  equation: string;
-  steps: string[];
-  explanation: string;
+  steps: { title: string; text?: string; after?: string; expressions: string[]; notes?: string[] }[];
 };
-
-type JourneyStage = "practice" | "understand" | "review" | "improve";
 
 const questions: Question[] = [
   {
-    topic: "Algebra foundations",
-    prompt: "If 3(2x - 1) = 15, what is the value of x?",
-    options: ["2", "3", "4", "6"],
+    topic: "Fractions and telescoping sums",
+    prompt: "Calculate the following expression:",
+    expression: "[1/2 × 5] + [1/5 × 8] + [1/8 × 11] + [1/11 × 14] + [1/14 × 17]",
+    options: ["[1/34]", "[5/34]", "[3/34]", "[7/34]", "[9/34]"],
     answer: 1,
-    equation: "6x - 3 = 15",
-    steps: ["Expand the bracket.", "Add 3 to both sides.", "Divide both sides by 6."],
-    explanation: "The value of x is 3. Each step keeps the equation balanced.",
+    steps: [
+      {
+        title: "Recognise the pattern",
+        text: "The difference between the two factors in each denominator is always 3. We can therefore use this identity:",
+        expressions: ["[1/n(n + 3)] = [1/3] × ([1/n] − [1/n + 3])"],
+      },
+      {
+        title: "Rewrite the fractions",
+        text: "Apply this identity to each term:",
+        expressions: ["[1/3] × [ ([1/2] − [1/5]) + ([1/5] − [1/8]) + ([1/8] − [1/11]) + ([1/11] − [1/14]) + ([1/14] − [1/17]) ]"],
+      },
+      {
+        title: "Cancel the intermediate terms",
+        text: "The positive and negative intermediate fractions cancel. This is known as a telescoping sum. Only the first and last fractions remain:",
+        expressions: ["[1/3] × ([1/2] − [1/17])"],
+      },
+      {
+        title: "Simplify the remaining expression",
+        expressions: ["[1/3] × ([17/34] − [2/34])", "[1/3] × [15/34]", "box:[5/34]"],
+        notes: ["Find a common denominator:", "Subtract the fractions:", "Simplify:"],
+      },
+    ],
   },
   {
-    topic: "Percentages",
-    prompt: "25% of a number is 20. What is the number?",
-    options: ["60", "80", "100", "125"],
-    answer: 1,
-    equation: "0.25 × n = 20",
-    steps: ["Recognise 25% as one quarter.", "Multiply 20 by 4.", "Check that one quarter of 80 is 20."],
-    explanation: "The number is 80. Working backward turns the percentage into a familiar fraction.",
+    topic: "Remainders and divisibility",
+    prompt: "Find the remainder when a is divided by 20:",
+    expression: "a = 7 × 8 × 9 × 10 + 3 × 4 × 5 × 6 + 59",
+    options: ["9", "11", "19", "15"],
+    answer: 2,
+    steps: [
+      {
+        title: "Check the first product",
+        text: "The first product is divisible by 20, so its remainder is 0.",
+        expressions: ["7 × 8 × 9 × 10 = 5040 = 20 × 252"],
+      },
+      {
+        title: "Check the second product",
+        text: "The second product is also divisible by 20, so its remainder is 0.",
+        expressions: ["3 × 4 × 5 × 6 = 360 = 20 × 18"],
+      },
+      {
+        title: "Find the remainder of 59",
+        expressions: ["59 = 20 × 2 + 19"],
+        after: "The remainder is 19.",
+      },
+      {
+        title: "Combine the remainders",
+        text: "The two products add no remainder, so the remainder of a is 19.",
+        expressions: ["box:a ≡ 19 (mod 20)"],
+      },
+    ],
   },
 ];
 
 const journey = [
-  { id: "practice" as const, number: "01", title: "Practise", description: "Make your own call first." },
-  { id: "understand" as const, number: "02", title: "Understand", description: "See the reasoning, step by step." },
-  { id: "review" as const, number: "03", title: "Review", description: "Notice the idea worth returning to." },
-  { id: "improve" as const, number: "04", title: "Improve", description: "Take a clearer next attempt." },
+  { id: "learn" as const, number: "01", title: "Learn", description: "Build your knowledge with clear revision notes." },
+  { id: "understand" as const, number: "02", title: "Understand", description: "Explore the concepts and reasoning behind what you learn." },
+  { id: "practice" as const, number: "03", title: "Practise", description: "Apply your knowledge to exam questions and check your answers against the marking scheme." },
+  { id: "review" as const, number: "04", title: "Correct your errors", description: "Identify your mistakes, understand why they happened, and learn how to avoid them." },
+  { id: "improve" as const, number: "05", title: "Improve", description: "Turn every attempt into better understanding and stronger exam performance." },
 ];
 
 const faqs = [
@@ -245,6 +284,36 @@ function BrandLogo({ className = "", preload = false, darkVariant = false, light
   </a>;
 }
 
+function formulaLabel(expression: string) {
+  return expression.replace(/^box:/, "").replace(/\[([^\[\]/]+)\/([^\[\]/]+)\]/g, "$1 over $2");
+}
+
+function Formula({ expression }: { expression: string }) {
+  const boxed = expression.startsWith("box:");
+  const value = expression.replace(/^box:/, "");
+  const segments = [""];
+  for (const part of value.split(/(\[[^\[\]/]+\/[^\[\]/]+\])/g)) {
+    if (boxed || /^\[[^\[\]/]+\/[^\[\]/]+\]$/.test(part)) {
+      segments[segments.length - 1] += part;
+    } else {
+      const chunks = part.split(" + ");
+      segments[segments.length - 1] += chunks[0];
+      segments.push(...chunks.slice(1));
+    }
+  }
+  return <>{segments.map((segment, segmentIndex) => {
+    const text = segmentIndex ? `+ ${segment}` : segment;
+    const parts = text.split(/(\[[^\[\]/]+\/[^\[\]/]+\]|√\d+)/).filter(Boolean).map((part, index) => {
+      const fraction = part.match(/^\[([^/]+)\/([^\]]+)\]$/);
+      if (fraction) return createElement("mfrac", { key: index }, createElement("mtext", null, fraction[1]), createElement("mtext", null, fraction[2]));
+      if (part.startsWith("√")) return createElement("msqrt", { key: index }, createElement("mn", null, part.slice(1)));
+      return createElement("mtext", { key: index }, part);
+    });
+    const row = createElement("mrow", null, parts);
+    return <Fragment key={segmentIndex}>{segmentIndex > 0 && " "}{createElement("math", { className: `sample-formula${boxed ? " sample-formula-boxed" : ""}`, "aria-label": formulaLabel(text) }, row)}</Fragment>;
+  })}</>;
+}
+
 function Workspace() {
   const { t } = useLanguage();
   const [questionIndex, setQuestionIndex] = useState(0);
@@ -259,7 +328,7 @@ function Workspace() {
     setChecked(false);
   }
 
-  return <section className="workspace" id="sample" aria-label="Interactive Digital SAT practice sample">
+  return <section className="workspace" id="sample" aria-label={t("Interactive DIM mathematics practice sample")}>
     <aside className="workspace-sidebar" aria-label="Sample workspace navigation">
       <BrandLogo className="brand-logo-sidebar" lightOnDark />
       <div className="workspace-section-label"><Translate text={"Your preparation"} /></div>
@@ -272,15 +341,15 @@ function Workspace() {
     </aside>
     <div className="workspace-content">
       <div className="workspace-topbar">
-        <div><span>Digital SAT</span><b><Translate text={"Mathematics"} /></b></div>
+        <div><span>DIM</span><b><Translate text={"Mathematics"} /></b></div>
         <span><Translate text={"Interactive sample"} /></span>
       </div>
       <div className="workspace-heading">
         <div>
-          <p>{question.topic}</p>
+          <p>{t(question.topic)}</p>
           <h2><Translate text={"One question, fully understood."} /></h2>
         </div>
-        <div className="workspace-progress" aria-label={`Question ${questionIndex + 1} of ${questions.length}`}>
+        <div className="workspace-progress" aria-label={`${t("Question")} ${questionIndex + 1} ${t("of")} ${questions.length}`}>
           <span>{questionIndex + 1} <Translate text={"of"} />{" "}{questions.length}</span>
           <i><b style={{ width: `${((questionIndex + 1) / questions.length) * 100}%` }} /></i>
         </div>
@@ -289,13 +358,13 @@ function Workspace() {
         <div className="question-panel">
           <p className="ui-kicker"><Translate text={"Multiple choice"} /></p>
           <fieldset disabled={checked}>
-            <legend>{question.prompt}</legend>
+            <legend>{t(question.prompt)} <span className="sample-question-expression"><Formula expression={question.expression} /></span></legend>
             <p className="question-instruction"><Translate text={"Choose the answer that best completes the question."} /></p>
-            <div className="answer-grid">
+            <div className={`answer-grid${question.options.length % 2 ? " has-odd-count" : ""}`}>
               {question.options.map((option, optionIndex) => <label className={`answer-choice ${selected === optionIndex ? "answer-choice-selected" : ""} ${checked && optionIndex === question.answer ? "answer-choice-correct" : ""} ${checked && selected === optionIndex && optionIndex !== question.answer ? "answer-choice-incorrect" : ""}`} key={option}>
-                <input type="radio" name="sample-answer" checked={selected === optionIndex} onChange={() => setSelected(optionIndex)} aria-label={`${String.fromCharCode(65 + optionIndex)} ${option}${checked && optionIndex === question.answer ? ", correct answer" : checked && selected === optionIndex ? ", incorrect answer" : ""}`} />
+                <input type="radio" name="sample-answer" checked={selected === optionIndex} onChange={() => setSelected(optionIndex)} aria-label={`${String.fromCharCode(65 + optionIndex)} ${formulaLabel(option)}${checked && optionIndex === question.answer ? `, ${t("correct answer")}` : checked && selected === optionIndex ? `, ${t("incorrect answer")}` : ""}`} />
                 <span>{String.fromCharCode(65 + optionIndex)}</span>
-                {option}
+                <Formula expression={option} />
               </label>)}
             </div>
           </fieldset>
@@ -305,9 +374,14 @@ function Workspace() {
           <p className="ui-kicker">{t(checked ? "Your review" : "After you answer")}</p>
           {checked ? <>
             <h3>{t(correct ? "You found it." : "Here is the reasoning.")}</h3>
-            <div className="equation">{question.equation}</div>
-            <ol>{question.steps.map((step) => <li key={step}>{step}</li>)}</ol>
-            <p className="explanation-copy">{question.explanation}</p>
+            <div className="equation"><Formula expression={question.expression} /></div>
+            <ol>{question.steps.map((step) => <li key={step.title}>
+              <strong>{t(step.title)}</strong>
+              {step.text && <p className="sample-step-text">{t(step.text)}</p>}
+              <div className="sample-step-expressions">{step.expressions.map((expression, index) => <div key={expression}>{step.notes?.[index] && <p className="sample-step-text">{t(step.notes[index])}</p>}<Formula expression={expression} /></div>)}</div>
+              {step.after && <p className="sample-step-text">{t(step.after)}</p>}
+            </li>)}</ol>
+            <p className="explanation-copy"><strong>{t("Final answer:")} {String.fromCharCode(65 + question.answer)}</strong></p>
           </> : <>
             <h3><Translate text={"Make the connection."} /></h3>
             <p className="explanation-copy"><Translate text={"Check your answer to reveal the method in clear, manageable steps."} /></p>
@@ -318,45 +392,20 @@ function Workspace() {
   </section>;
 }
 
-function JourneyVisual({ active }: { active: JourneyStage }) {
-  if (active === "understand") {
-    return <div className="journey-screen explanation-screen">
-      <div className="journey-screen-top"><span>Digital SAT · Mathematics</span><span><Translate text={"Worked explanation"} /></span></div>
-      <div className="explanation-layout">
-        <div><p className="ui-kicker">Linear equations</p><h3>Why does x equal 3?</h3><p>Start with the same expression from the question, then change only one thing at a time.</p></div>
-        <ol className="worked-steps"><li><span>1</span><div><b>Expand the bracket</b><small>3(2x - 1) becomes 6x - 3.</small></div></li><li><span>2</span><div><b>Keep the equation balanced</b><small>Add 3 to both sides.</small></div></li><li><span>3</span><div><b>Isolate x</b><small>Divide both sides by 6.</small></div></li></ol>
-      </div>
-    </div>;
-  }
-
-  if (active === "review") {
-    return <div className="journey-screen review-screen">
-      <div className="journey-screen-top"><span><Translate text={"Sample reflection"} /></span><span><Translate text={"One question"} /></span></div>
-      <div className="review-layout"><div><p className="ui-kicker"><Translate text={"Return to the idea"} /></p><h3>Linear equations</h3><p>When an equation has brackets, begin by expanding before moving terms across the equals sign.</p></div><div className="review-note"><span><Translate text={"Remember"} /></span><b>Do the same operation on both sides.</b><small>This keeps the equation balanced.</small></div></div>
-    </div>;
-  }
-
-  if (active === "improve") {
-    return <div className="journey-screen improve-screen">
-      <div className="journey-screen-top"><span><Translate text={"Next practice"} /></span><span><Translate text={"Original sample"} /></span></div>
-      <div className="improve-layout"><div><p className="ui-kicker"><Translate text={"Take another look"} /></p><h3>Percentages</h3><p>25% of a number is 20. What is the number?</p></div><div className="improve-options"><span><b>A</b> 60</span><span className="improve-selected"><b>B</b> 80</span><span><b>C</b> 100</span><span><b>D</b> 125</span></div></div>
-    </div>;
-  }
-
-  return <div className="journey-screen practice-screen">
-    <div className="journey-screen-top"><span>Digital SAT · Mathematics</span><span><Translate text={"Question 1 of 2"} /></span></div>
-    <div className="practice-layout"><div><p className="ui-kicker">Algebra foundations</p><h3>If 3(2x - 1) = 15, what is x?</h3><p><Translate text={"Choose the answer that best completes the question."} /></p></div><div className="practice-options"><span><b>A</b> 2</span><span><b>B</b> 3</span><span><b>C</b> 4</span><span><b>D</b> 6</span></div></div>
-  </div>;
+function JourneyHeading() {
+  return <div className="section-heading journey-heading"><div><p className="section-label"><Translate text={"A clearer practice loop"} /></p><h2><Translate text={"Build understanding into every attempt."} /></h2></div><p><Translate text={"Effective preparation starts with learning. Understand the concepts, practise with real exam questions, check your answers against marking schemes, and turn your mistakes into progress."} /></p></div>;
 }
 
 function LearningJourney() {
   const { t } = useLanguage();
-  const [active, setActive] = useState<JourneyStage>("practice");
+  const [active, setActive] = useState<JourneyStage>("learn");
+  const reducedMotion = useReducedMotion();
   const trackRef = useRef<HTMLElement>(null);
   const activeIndexRef = useRef(0);
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
 
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
+    if (!window.matchMedia("(max-width: 1200px), (pointer: coarse), (min-width: 1201px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)").matches) return;
     const nextIndex = Math.min(journey.length - 1, Math.max(0, Math.floor(progress * journey.length)));
     if (nextIndex !== activeIndexRef.current) {
       activeIndexRef.current = nextIndex;
@@ -364,19 +413,34 @@ function LearningJourney() {
     }
   });
 
+  function selectStage(index: number) {
+    activeIndexRef.current = index;
+    setActive(journey[index].id);
+    if (trackRef.current && window.matchMedia("(max-width: 1200px), (pointer: coarse), (min-width: 1201px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)").matches) {
+      const track = trackRef.current;
+      const start = track.getBoundingClientRect().top + window.scrollY;
+      const distance = Math.max(0, track.offsetHeight - window.innerHeight);
+      window.scrollTo({ top: start + distance * (index + .5) / journey.length, behavior: "instant" });
+    }
+  }
+
   return <section className="journey-track" id="journey" ref={trackRef}>
-    <noscript><style>{`.journey-track { height: auto !important; } .journey-sticky { position: static !important; min-height: 0 !important; } .journey-scroll-layout { display: none !important; } .journey-static-list { position: static !important; width: auto !important; height: auto !important; overflow: visible !important; clip-path: none !important; white-space: normal !important; }`}</style></noscript>
+    <noscript><style>{`.journey-track { height: auto !important; } .journey-sticky { position: static !important; min-height: 0 !important; } .journey-scroll-layout { display: none !important; } .journey-static-list { display: grid !important; position: static !important; width: auto !important; height: auto !important; overflow: visible !important; clip-path: none !important; white-space: normal !important; }`}</style></noscript>
+    <div className="journey-mobile-intro shell"><JourneyHeading /></div>
     <div className="journey-section shell journey-sticky">
-    <div className="section-heading journey-heading"><div><p className="section-label"><Translate text={"A clearer practice loop"} /></p><h2><Translate text={"Build understanding into every attempt."} /></h2></div><p><Translate text={"Good preparation has a rhythm. Try the question, see the method, return to the idea, then carry it into the next attempt."} /></p></div>
-    <div className="journey-layout journey-scroll-layout" aria-hidden="true">
-      <div className="journey-steps" style={{ "--journey-active": journey.findIndex((stage) => stage.id === active) } as React.CSSProperties}>
-        {journey.map((stage) => <div key={stage.id} className={active === stage.id ? "journey-step journey-step-active" : "journey-step"}>
+    <JourneyHeading />
+    <div className="journey-layout journey-scroll-layout">
+      <div className="journey-steps" role="group" aria-label={t("Learning stages")} style={{ "--journey-active": journey.findIndex((stage) => stage.id === active) } as React.CSSProperties}>
+        {journey.map((stage, index) => <button type="button" key={stage.id} aria-pressed={active === stage.id} aria-controls="journey-preview" onClick={() => selectStage(index)} className={active === stage.id ? "journey-step journey-step-active" : "journey-step"}>
           <span className="journey-number">{stage.number}</span><span><b>{t(stage.title)}</b><small>{t(stage.description)}</small></span>
-        </div>)}
+        </button>)}
       </div>
-      <div className="journey-product journey-product-animated">
+      <div className="journey-product journey-product-animated" id="journey-preview" aria-live="polite">
+        <div className="journey-preview-sizers" aria-hidden="true">
+          {journey.map((stage) => <JourneyVisual key={stage.id} active={stage.id} />)}
+        </div>
         <AnimatePresence initial={false} mode="sync">
-          <motion.div className="journey-preview-layer" key={active} initial={{ opacity: 0, filter: "blur(5px)", y: 10 }} animate={{ opacity: 1, filter: "blur(0px)", y: 0 }} exit={{ opacity: 0, filter: "blur(5px)", y: -10 }} transition={{ duration: 0.4, ease: heroEase }}>
+          <motion.div className="journey-preview-layer" key={active} initial={reducedMotion ? false : { opacity: 0, filter: "blur(5px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} exit={reducedMotion ? { opacity: 0 } : { opacity: 0, filter: "blur(5px)" }} transition={{ duration: reducedMotion ? 0 : 0.4, ease: heroEase }}>
             <JourneyVisual active={active} />
           </motion.div>
         </AnimatePresence>
