@@ -34,13 +34,13 @@ export default function JourneyVisual({ active }: { active: JourneyStage }) {
 
   if (active === "improve") {
     return <div className="journey-screen improve-screen">
-      <div className="journey-screen-top"><span><Translate text="Next practice" /></span><span><Translate text="Original sample" /></span></div>
+      <div className="journey-screen-top"><span><Translate text="Next practice" /></span><span><Translate text="Practice sample" /></span></div>
       <div className="improve-layout"><div><p className="ui-kicker"><Translate text="Take another look" /></p><h3><Translate text="Remainders" /></h3><p><Translate text="What is the remainder when 43 is divided by 20?" /></p></div><div className="improve-options"><span><b>A</b> 1</span><span className="improve-selected"><b>B</b> 3</span><span><b>C</b> 13</span><span><b>D</b> 23</span></div></div>
     </div>;
   }
 
   return <div className="journey-screen practice-screen">
-    <div className="journey-screen-top"><span>DIM · <Translate text="Mathematics" /></span><span><Translate text="Original practice sample" /></span></div>
+    <div className="journey-screen-top"><span>DIM · <Translate text="Mathematics" /></span><span><Translate text="Practice sample" /></span></div>
     <div className="practice-layout"><div><p className="ui-kicker"><Translate text="Remainders" /></p><h3><Translate text="Find the remainder when a is divided by 20:" /></h3><p>a = 7 × 8 × 9 × 10 + 3 × 4 × 5 × 6 + 59</p></div><div className="practice-options"><span><b>A</b> 9</span><span><b>B</b> 11</span><span className="improve-selected"><b>C</b> 19</span><span><b>D</b> 15</span><div className="journey-solution"><strong><Translate text="Illustrative worked solution" /></strong><p><Translate text="Both products are multiples of 20; 59 leaves a remainder of 19." /></p></div></div></div>
   </div>;
 }

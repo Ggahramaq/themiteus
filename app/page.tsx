@@ -4,15 +4,17 @@ import { Translate, useLanguage } from "./i18n/language";
 
 import Image from "next/image";
 import Link from "next/link";
-import { createElement, Fragment, useRef, useState } from "react";
+import { createElement, Fragment, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, type Variants } from "framer-motion";
 import SiteHeader from "./site-header";
 import JourneyVisual, { type JourneyStage } from "./journey-visual";
 import { useIsDarkTheme } from "./theme-toggle";
 
+const MotionLink = motion.create(Link);
 const heroEase = [0.22, 1, 0.36, 1] as const;
 const heroSummary = "A more deliberate way to prepare for the exams ahead, starting with a question you can try right now.";
-const principlePhrases = ["Original practice sample", "Step-by-step reasoning", "Preparation with purpose"];
+const principlePhrases = ["Practice sample", "Step-by-step reasoning", "Preparation with purpose"];
+const telescopingExpression = "[1/2 × 5] + [1/5 × 8] + [1/8 × 11] + [1/11 × 14] + [1/14 × 17]";
 const principlePhraseWordOffsets = principlePhrases.map((_, index) => principlePhrases.slice(0, index).join(" ").split(" ").filter(Boolean).length);
 const heroSummaryStartDelay = 0.8 / 1.7;
 const sectionSummaryStartDelay = 0.1;
@@ -20,23 +22,25 @@ const heroActionsStartDelay = heroSummaryStartDelay * 2;
 const principleStartDelay = heroActionsStartDelay + 0.1;
 const paragraphWordStagger = 0.035;
 const paragraphWordDuration = 0.4;
-const featureLabel = "The explanation is part of the practice";
-const featureHeading = "Know the step, not only the answer.";
-const featureSummary = "When you are finished with a question, the useful part is often the reasoning that stays with you. Themiteus prep keeps that reasoning close and readable.";
-const featureLink = "Try the explanation";
+const featureLabel = "A smarter approach to exam preparation";
+const featureHeadingFirst = "Practise with purpose.";
+const featureHeadingSecond = "Improve with every attempt.";
+const featureHeading = "Practise with purpose. Improve with every attempt.";
+const featureSummary = "Once you understand a topic, put your knowledge into practice with past paper questions. Compare your answers with official marking schemes where available, understand the reasoning behind each solution, and learn from your mistakes. Revisit challenging questions to reinforce your knowledge and build exam confidence.";
+const featureLink = "Explore past papers";
 const featureSummaryWords = featureSummary.split(" ");
-const examLabel = "Built around what comes next";
-const examHeading = "Choose the exam you are working towards.";
-const examSummary = "Themiteus prep is being shaped around internationally recognised qualifications, beginning with a focused sample of the learning experience.";
-const missionLabel = "Why Themiteus prep exists";
-const missionHeading = "Good preparation should be within reach.";
-const missionSummary = "We believe that the quality of a student's preparation should not depend on what they can afford. Themiteus prep is being built to make serious, thoughtful study more accessible.";
-const missionLink = "Start with revision notes";
+const examLabel = "Your journey to higher education";
+const examHeading = "From Grade 8 to university.";
+const examSummary = "University preparation begins long before the final exam. Themiteus Prep is designed to guide students from Grade 8 through Grade 11 with structured learning, examination practice, and a clear path towards higher education.";
+const missionLabel = "Why Themiteus Prep exists";
+const missionHeading = "Your future should not depend on what you can afford.";
+const missionSummary = "We believe every student in Azerbaijan deserves the opportunity to pursue higher education, regardless of their financial circumstances or where they live. Themiteus Prep is being built to make quality exam preparation more accessible and give students a clearer, more structured path from school to university.";
+const missionLink = "Discover our mission";
 const faqLabel = "Questions, answered";
-const faqHeading = "Questions about Themiteus prep.";
-const finalLabel = "Your next step";
-const finalHeading = "Better revision starts here.";
-const finalSummary = "Explore carefully structured revision notes designed to make complex topics easier to understand, remember, and apply.";
+const faqHeading = "Get to know Themiteus Prep.";
+const finalLabel = "Your future starts with a plan";
+const finalHeading = "Your journey to university starts here.";
+const finalSummary = "Whether you are in Grade 8 or preparing for your final examinations, take the next step with structured revision notes, past papers, and a clearer approach to exam preparation. Build your knowledge today and prepare for the opportunities ahead.";
 const finalHeadingStagger = 0.075;
 const finalHeadingDuration = 0.55;
 const finalSummaryDelay = ((finalHeading.split(" ").length - 1) * finalHeadingStagger + finalHeadingDuration) / 2;
@@ -164,7 +168,7 @@ const questions: Question[] = [
   {
     topic: "Fractions and telescoping sums",
     prompt: "Calculate the following expression:",
-    expression: "[1/2 × 5] + [1/5 × 8] + [1/8 × 11] + [1/11 × 14] + [1/14 × 17]",
+    expression: telescopingExpression,
     options: ["[1/34]", "[5/34]", "[3/34]", "[7/34]", "[9/34]"],
     answer: 1,
     steps: [
@@ -231,24 +235,44 @@ const journey = [
 
 const faqs = [
   {
-    question: "What is Themiteus prep?",
-    answer: "Themiteus prep is an exam-preparation project built around clear practice and understandable reasoning. This site currently includes a Digital SAT-style sample question.",
+    question: "What is Themiteus Prep?",
+    answer: "Themiteus Prep is an educational initiative designed to help students in Azerbaijan prepare for important examinations and pursue higher education. We connect structured revision notes, examination practice, and learning from mistakes into a clear preparation pathway.",
   },
   {
-    question: "Which exams is Themiteus prep designed for?",
-    answer: "Themiteus prep is being shaped around DIM, IGCSE and Digital SAT preparation. The interactive sample on this page demonstrates the approach through an original mathematics question.",
+    question: "Who is Themiteus Prep designed for?",
+    answer: "Our primary audience is students from Grades 8 to 11, particularly those preparing for DİM examinations in Azerbaijan. We also support students preparing for international examinations such as Cambridge IGCSE and the Digital SAT.\n\nOur mission is to make quality preparation more accessible to students from all regions and financial backgrounds.",
   },
   {
-    question: "Do I need an account to try the sample?",
-    answer: "No. The sample question on this page is available straight away, so you can experience the practice and explanation flow without signing in.",
+    question: "Why should I start preparing from Grade 8?",
+    answer: "Starting early gives you more time to strengthen your academic foundations, identify weaknesses, and develop effective study habits. Rather than leaving everything until the final year, you can build your knowledge progressively and approach important examinations with greater confidence.",
   },
   {
-    question: "How do the explanations work?",
-    answer: "After you choose an answer and check it, the sample reveals the working in short, ordered steps. The aim is to make the method easier to recognise on the next question.",
+    question: "How does the Themiteus Prep learning system work?",
+    answer: "Our approach follows five connected stages: Learn, Understand, Practise, Correct your errors, and Improve.\n\nStudents begin with structured revision notes, apply their knowledge through examination questions, compare their answers with marking schemes where available, and revisit challenging topics to reinforce their understanding.",
   },
   {
-    question: "Is Themiteus prep affiliated with examination boards?",
-    answer: "No examination-board affiliation is represented on this site. The sample question is original and is provided to illustrate the learning approach.",
+    question: "Is Themiteus Prep free?",
+    answer: "Our core revision notes are intended to remain freely accessible. We believe that a student's financial circumstances should not prevent them from accessing quality educational resources.\n\nAdditional advanced assessments and optional preparation resources may be introduced in the future to support the platform's sustainability.",
+  },
+  {
+    question: "Will Themiteus Prep help me choose a university?",
+    answer: "Our long-term vision extends beyond examination preparation. We aim to introduce personalised academic and university planning tools that help students explore suitable universities, career opportunities, and educational pathways based on their interests, goals, and circumstances.\n\nThese features are part of our planned development.",
+  },
+  {
+    question: "Which examinations does Themiteus Prep support?",
+    answer: "Our platform focuses on DİM examinations in Azerbaijan while also developing preparation resources for Cambridge IGCSE and the Digital SAT.\n\nSubject coverage and available resources will continue to expand as the platform develops.",
+  },
+  {
+    question: "Is Themiteus Prep affiliated with examination boards, and who owns the educational materials?",
+    answer: [
+      "Themiteus Prep is a fully independent educational initiative. We are not affiliated with, endorsed by, sponsored by, authorised by, partnered with, or officially associated with the State Examination Centre of Azerbaijan (DİM), Cambridge International Education, the College Board, or any other examination authority.",
+      "All third-party examination papers, mark schemes, syllabuses, examination questions, textbooks, and other copyrighted educational materials remain the intellectual property of their respective copyright holders. Themiteus Prep does not claim ownership, authorship, or exclusive rights over these materials, nor do we present them as our own original work.",
+      "References to examination names, qualifications, and examination authorities are made solely to identify the examinations for which students are preparing. Such references do not imply any official relationship, approval, endorsement, or sponsorship.",
+      "Our independently developed revision notes, explanations, practice questions, and educational tools are unofficial supplementary learning resources. They should not be interpreted as official publications or approved materials issued by any examination authority.",
+      "Where third-party resources are referenced or linked, their original ownership and applicable intellectual property rights remain unaffected. Access to a resource through our platform does not constitute a transfer of ownership or permission to reproduce, redistribute, or commercially exploit that material.",
+      "We encourage students to consult the relevant examination authorities for official, accurate, and up-to-date examination information.",
+      "Themiteus Prep respects intellectual property rights. If a copyright holder believes that any material has been used or referenced inappropriately, they are encouraged to contact us so that we can investigate the matter and take appropriate action, including correcting attribution, restricting access, or removing the relevant content where necessary.",
+    ],
   },
 ];
 
@@ -401,8 +425,19 @@ function LearningJourney() {
   const [active, setActive] = useState<JourneyStage>("learn");
   const reducedMotion = useReducedMotion();
   const trackRef = useRef<HTMLElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
   const activeIndexRef = useRef(0);
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
+
+  useEffect(() => {
+    const sticky = stickyRef.current;
+    if (!sticky) return;
+    const observer = new ResizeObserver(() => {
+      sticky.style.setProperty("--journey-stage-height", `${sticky.offsetHeight}px`);
+    });
+    observer.observe(sticky);
+    return () => observer.disconnect();
+  }, []);
 
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
     if (!window.matchMedia("(max-width: 1200px), (pointer: coarse), (min-width: 1201px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)").matches) return;
@@ -427,7 +462,7 @@ function LearningJourney() {
   return <section className="journey-track" id="journey" ref={trackRef}>
     <noscript><style>{`.journey-track { height: auto !important; } .journey-sticky { position: static !important; min-height: 0 !important; } .journey-scroll-layout { display: none !important; } .journey-static-list { display: grid !important; position: static !important; width: auto !important; height: auto !important; overflow: visible !important; clip-path: none !important; white-space: normal !important; }`}</style></noscript>
     <div className="journey-mobile-intro shell"><JourneyHeading /></div>
-    <div className="journey-section shell journey-sticky">
+    <div className="journey-section shell journey-sticky" ref={stickyRef}>
     <JourneyHeading />
     <div className="journey-layout journey-scroll-layout">
       <div className="journey-steps" role="group" aria-label={t("Learning stages")} style={{ "--journey-active": journey.findIndex((stage) => stage.id === active) } as React.CSSProperties}>
@@ -468,7 +503,7 @@ function Faqs() {
     <motion.div className="faq-list" variants={faqListVariants}>
       {faqs.map((item, index) => <motion.article className="faq-item faq-reveal-row" key={item.question} variants={faqRowVariants}>
         <h3><button type="button" aria-expanded={openFaq === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpenFaq(openFaq === index ? null : index)}><span>{t(item.question)}</span><i aria-hidden="true">{openFaq === index ? "−" : "+"}</i></button></h3>
-        <div id={`faq-answer-${index}`} className={openFaq === index ? "faq-answer faq-answer-open" : "faq-answer"} aria-hidden={openFaq !== index}><p>{t(item.answer)}</p></div>
+        <div id={`faq-answer-${index}`} className={openFaq === index ? "faq-answer faq-answer-open" : "faq-answer"} aria-hidden={openFaq !== index}><p>{Array.isArray(item.answer) ? item.answer.map((paragraph) => t(paragraph)).join("\n\n") : t(item.answer)}</p></div>
       </motion.article>)}
     </motion.div>
   </motion.section>;
@@ -518,11 +553,29 @@ export default function Home() {
         <div className="shell feature-layout">
           <div className="feature-copy">
             <motion.p className="section-label" aria-label={t(featureLabel)} variants={sectionHeadingContainerVariants}><RevealWords text={t(featureLabel)} variants={heroSummaryWordVariants} /></motion.p>
-            <motion.h2 aria-label={t(featureHeading)} variants={sectionHeadingContainerVariants}><RevealWords text={t(featureHeading)} variants={heroSummaryWordVariants} /></motion.h2>
+            <motion.h2 aria-label={t(featureHeading)} variants={sectionHeadingContainerVariants}><span className="feature-heading-line"><RevealWords text={t(featureHeadingFirst)} variants={heroSummaryWordVariants} /></span><span className="feature-heading-line"><RevealWords text={t(featureHeadingSecond)} variants={heroSummaryWordVariants} /></span></motion.h2>
             <motion.p aria-label={t(featureSummary)} variants={sectionSummaryContainerVariants}><RevealWords text={t(featureSummary)} variants={heroSummaryWordVariants} /></motion.p>
-            <motion.a className="text-link" href="#sample" aria-label={t(featureLink)} variants={featureLinkVariants}><RevealWords text={t(featureLink)} variants={heroSummaryWordVariants} /></motion.a>
+            <MotionLink className="text-link" href="/past-papers" aria-label={t(featureLink)} variants={featureLinkVariants}><RevealWords text={t(featureLink)} variants={heroSummaryWordVariants} /></MotionLink>
           </div>
-          <motion.div className="feature-product feature-product-reveal" aria-label="Worked explanation example" variants={featureProductVariants}><div className="feature-product-top"><span><Translate text={"Sample explanation"} /></span><span>Linear equations</span></div><div className="feature-product-body"><div><p className="ui-kicker">A balanced equation</p><h3>3(2x - 1) = 15</h3><p>One small, clear step at a time.</p></div><div className="reasoning-list"><div><span>01</span><p>Expand the bracket <b>6x - 3 = 15</b></p></div><div><span>02</span><p>Add 3 to both sides <b>6x = 18</b></p></div><div><span>03</span><p>Divide by 6 <b>x = 3</b></p></div></div></div></motion.div>
+          <motion.div className="feature-product feature-product-reveal" aria-label={t("Illustrative practice feedback example")} variants={featureProductVariants}>
+            <div className="feature-product-top"><span><Translate text="Practice feedback" /></span><span>DIM · <Translate text="Mathematics" /></span></div>
+            <div className="feature-product-body">
+              <div className="feature-question">
+                <p className="ui-kicker"><Translate text="Practice question" /></p>
+                <div className="feature-question-math"><Formula expression={telescopingExpression} /></div>
+                <dl className="feature-feedback-answers">
+                  <div className="feature-answer-incorrect"><dt><Translate text="Your answer:" /></dt><dd><Formula expression="[3/34]" /></dd></div>
+                  <div className="feature-answer-correct"><dt><Translate text="Correct answer:" /></dt><dd><Formula expression="[5/34]" /></dd></div>
+                </dl>
+                <p className="feature-example-note"><Translate text="Illustrative practice example" /></p>
+              </div>
+              <div className="reasoning-list">
+                <div><span>01</span><p><strong><Translate text="Understand the method" /></strong><small><Translate text="Recognise the telescoping pattern." /></small><b><Formula expression="[1/n(n + 3)] = [1/3] × ([1/n] − [1/n + 3])" /></b></p></div>
+                <div><span>02</span><p><strong><Translate text="Correct the mistake" /></strong><small><Translate text="Cancel the intermediate terms and simplify the remaining expression." /></small><b><Formula expression="[1/3] × ([1/2] − [1/17]) = [5/34]" /></b></p></div>
+                <div><span>03</span><p><strong><Translate text="Reinforce your knowledge" /></strong><small><Translate text="Record the mistake and revisit the question in a future practice session." /></small></p></div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </motion.section>
       <motion.section className="exam-section" id="exams" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={{ hidden: { opacity: 1 }, visible: { opacity: 1 } }}>
@@ -533,7 +586,11 @@ export default function Home() {
             <motion.h2 aria-label={t(examHeading)} variants={sectionHeadingContainerVariants}><RevealWords text={t(examHeading)} variants={heroSummaryWordVariants} /></motion.h2>
             <motion.p aria-label={t(examSummary)} variants={sectionSummaryContainerVariants}><RevealWords text={t(examSummary)} variants={heroSummaryWordVariants} /></motion.p>
           </div>
-          <motion.div className="exam-paths exam-paths-reveal" variants={examPathsVariants}><article><span>DIM</span><h3><Translate text="DIM exam preparation" /></h3><p><Translate text="Explore preparation resources for DIM subjects." /></p><ExamActions /></article><article><span>IGCSE</span><h3><Translate text={"Subject-led preparation"} /></h3><p><Translate text={"A considered path for building core knowledge and confident problem-solving."} /></p><ExamActions /></article><article><span>Digital SAT</span><h3><Translate text={"Math and Reading & Writing"} /></h3><p><Translate text={"Start with the interactive mathematics sample and see the learning approach in action."} /></p><ExamActions /></article></motion.div>
+          <motion.div className="exam-paths exam-paths-reveal" variants={examPathsVariants}>
+            <article><span>DİM</span><h3><Translate text="Build your path to university in Azerbaijan." /></h3><p><Translate text="Strengthen your knowledge from Grade 8, prepare for graduation and university entrance examinations, and develop the skills needed for your next academic step." /></p><ExamActions /></article>
+            <article><span>IGCSE</span><h3><Translate text="Build a strong academic foundation." /></h3><p><Translate text="Develop subject knowledge through structured revision and examination practice, preparing for further studies and international qualifications." /></p><ExamActions /></article>
+            <article><span>Digital SAT</span><h3><Translate text="Prepare for international opportunities." /></h3><p><Translate text="Develop your Mathematics and Reading & Writing skills as part of your preparation for university admission opportunities in Azerbaijan and abroad." /></p><ExamActions /></article>
+          </motion.div>
         </div>
       </motion.section>
       <motion.section className="mission-section" id="mission" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={{ hidden: { opacity: 1 }, visible: { opacity: 1 } }}>
@@ -545,7 +602,7 @@ export default function Home() {
           </div>
           <div>
             <motion.p aria-label={t(missionSummary)} variants={missionSummaryContainerVariants}><RevealWords text={t(missionSummary)} variants={heroSummaryWordVariants} /></motion.p>
-            <motion.a className="text-link" href="/revision-notes" aria-label={t(missionLink)} variants={missionLinkVariants}><RevealWords text={t(missionLink)} variants={heroSummaryWordVariants} /></motion.a>
+            <MotionLink className="text-link" href="/about-us" aria-label={t(missionLink)} variants={missionLinkVariants}><RevealWords text={t(missionLink)} variants={heroSummaryWordVariants} /></MotionLink>
           </div>
         </div>
       </motion.section>
@@ -556,7 +613,10 @@ export default function Home() {
           <motion.p className="section-label" aria-label={t(finalLabel)} variants={finalHeadingContainerVariants}><RevealWords text={t(finalLabel)} variants={finalHeadingWordVariants} /></motion.p>
           <motion.h2 aria-label={t(finalHeading)} variants={finalHeadingContainerVariants}><RevealWords text={t(finalHeading)} variants={finalHeadingWordVariants} /></motion.h2>
           <motion.p aria-label={t(finalSummary)} variants={finalSummaryContainerVariants}><RevealWords text={t(finalSummary)} variants={heroSummaryWordVariants} /></motion.p>
-          <motion.a className="button button-primary final-cta-button-reveal" href="/revision-notes" variants={finalButtonVariants}><Translate text={"Explore revision notes"} /></motion.a>
+          <div className="final-cta-actions">
+            <MotionLink className="button button-primary final-cta-button-reveal" href="/revision-notes" variants={finalButtonVariants}><Translate text="Start preparing" /></MotionLink>
+            <MotionLink className="button final-cta-secondary final-cta-button-reveal" href="/past-papers" variants={finalButtonVariants}><Translate text="Explore past papers" /></MotionLink>
+          </div>
         </div>
       </motion.section>
     </main>
