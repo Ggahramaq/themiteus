@@ -32,7 +32,56 @@ function formatCode(lines: string[]) {
   }).join("\n");
 }
 
+type MarkdownItem = { text: string; children: MarkdownList[] };
+type MarkdownList = { ordered: boolean; items: MarkdownItem[] };
+const markdownItem = /^(\s*)(?:([-*])\s+|(\d+)[.)]\s+)(.*)$/;
+function readMarkdownList(lines: string[], start: number, indent: number): [MarkdownList, number] {
+  const first = lines[start].match(markdownItem)!;
+  const list: MarkdownList = { ordered: Boolean(first[3]), items: [] };
+  let i = start;
+  while (i < lines.length) {
+    const match = lines[i].match(markdownItem);
+    if (!match || match[1].length < indent) break;
+    if (match[1].length > indent) {
+      if (!list.items.length) break;
+      const [child, next] = readMarkdownList(lines, i, match[1].length);
+      list.items[list.items.length - 1].children.push(child); i = next; continue;
+    }
+    if (Boolean(match[3]) !== list.ordered) break;
+    list.items.push({ text: match[4].replace(circled, ""), children: [] }); i++;
+  }
+  return [list, i];
+}
+function MarkdownListView({ list }: { list: MarkdownList }) {
+  const items = list.items.map((item, i) => <li key={i}><Inline text={item.text} />{item.children.map((child, j) => <MarkdownListView list={child} key={j} />)}</li>);
+  return list.ordered ? <ol>{items}</ol> : <ul>{items}</ul>;
+}
+function MarkdownNotes({ content }: { content: string }) {
+  const lines = content.split("\n"), blocks: ReactNode[] = [];
+  for (let i = 0; i < lines.length;) {
+    const start = i, line = lines[i].trim();
+    if (!line || /^-{3,}$/.test(line) || /^<a id=/.test(line) || isEditorial(line)) { i++; continue; }
+    const image = line.match(/^!\[([^\]]+)\]\((?:\/)?computer-science-diagrams\/([a-z-]+\.png)\)$/);
+    if (image) { blocks.push(<figure className="cs-supplied-diagram" key={i}><a href={`/computer-science-diagrams/${image[2]}`} target="_blank" rel="noreferrer" aria-label={`Open full-size diagram: ${image[1]}`}><img src={`/computer-science-diagrams/${image[2]}`} alt={image[1]} suppressHydrationWarning /></a><figcaption>{image[1]}</figcaption></figure>); i++; continue; }
+    const heading = line.match(/^#{2,4}\s+(.+)$/);
+    if (heading) { blocks.push(<h2 key={i} id={`section-${i}`}><Inline text={heading[1]} /></h2>); i++; continue; }
+    if (/^\|/.test(line) && /^\|\s*:?-{2,}/.test(lines[i + 1]?.trim() || "")) {
+      const rows: string[][] = [];
+      while (i < lines.length && /^\|/.test(lines[i].trim())) { if (i !== start + 1) rows.push(lines[i].trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(x => x.trim())); i++; }
+      blocks.push(<div className="physics-table-wrap" key={start}><table className="physics-table"><thead><tr>{rows[0].map((cell, n) => <th scope="col" key={n}><Inline text={cell} /></th>)}</tr></thead><tbody>{rows.slice(1).map((row, n) => <tr key={n}>{row.map((cell, j) => <td key={j}><Inline text={cell} /></td>)}</tr>)}</tbody></table></div>); continue;
+    }
+    if (/^```/.test(line)) { const code: string[] = []; i++; while (i < lines.length && !/^```/.test(lines[i].trim())) code.push(lines[i++]); if (i < lines.length) i++; blocks.push(<pre className="cs-code" key={start}><code>{code.join("\n")}</code></pre>); continue; }
+    if (/^>/.test(line)) { const text = line.replace(/^>\s*/, ""); if (text) blocks.push(<blockquote key={i}><Inline text={text} /></blockquote>); i++; continue; }
+    const item = lines[i].match(markdownItem);
+    if (item) { const [list, next] = readMarkdownList(lines, i, item[1].length); blocks.push(<MarkdownListView key={i} list={list} />); i = next; continue; }
+    if (/\d/.test(line) && /\s{2,}/.test(line) && /^[\dA-Fa-f\s|+\-=→↑₂₁₀]+$/.test(line)) { blocks.push(<pre className="cs-calculation" key={i}>{lines[i]}</pre>); i++; continue; }
+    blocks.push(<p className="cs-source-line" key={i}><Inline text={line} /></p>); i++;
+  }
+  return <div className="economics-content">{blocks}</div>;
+}
+
 export function NotesContent({ content }: { content: string }) {
+  if (content.startsWith("### ")) return <MarkdownNotes content={content} />;
   const lines = content.split("\n");
   const blocks: ReactNode[] = [];
   for (let i = 0; i < lines.length;) {

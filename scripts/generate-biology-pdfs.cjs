@@ -9,7 +9,7 @@ const ts = require('typescript');
 const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 const root = path.resolve(__dirname, '..');
-const inputs = ['app/revision-notes/biology/notes.json', 'app/revision-notes/biology/topics.json', 'app/revision-notes/biology/notes-content.tsx', 'app/fonts/geist-latin.woff2', 'scripts/economics-pdf.css', 'app/revision-notes/physics/physics.css', 'scripts/generate-biology-pdfs.cjs', 'public/assets/themiteus-prep-logo-dark.png'];
+const inputs = ['app/revision-notes/biology/notes.json', 'app/revision-notes/biology/topics.json', 'app/revision-notes/biology/notes-content.tsx', 'app/fonts/geist-latin.woff2', 'scripts/economics-pdf.css', 'app/revision-notes/physics/physics.css', 'scripts/generate-biology-pdfs.cjs', 'public/assets/themiteus-prep-logo-dark.png', 'app/revision-notes/biology/biology.css', ...fs.readdirSync(path.join(root, 'public/biology-diagrams')).filter(f => f.endsWith('.png')).sort().map(f => `public/biology-diagrams/${f}`)];
 // Git may check out text with different line endings on Windows and Linux.
 // Normalize those inputs while hashing binary assets byte-for-byte.
 const digest = () => { const hash = crypto.createHash('sha256'); for (const file of inputs) { const content = fs.readFileSync(path.join(root, file)); hash.update(file).update(/\.(?:json|tsx|css|cjs)$/.test(file) ? content.toString('utf8').replace(/\r\n/g, '\n') : content); } return hash.digest('hex'); };
@@ -30,14 +30,14 @@ function check() {
 if (process.argv.includes('--check')) { try { check(); } catch (e) { console.error(e.message); process.exitCode = 1; } return; }
 require.extensions['.tsx'] = (module, filename) => { const source = fs.readFileSync(filename, 'utf8'); module._compile(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2020 } }).outputText, filename); };
 const { NotesContent } = require(path.join(root, inputs[2]));
-const css = fs.readFileSync(path.join(root, 'scripts/economics-pdf.css'), 'utf8').replace('IGCSE ECONOMICS', 'IGCSE BIOLOGY') + fs.readFileSync(path.join(root, 'app/revision-notes/physics/physics.css'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'scripts/economics-pdf.css'), 'utf8').replace('IGCSE ECONOMICS', 'IGCSE BIOLOGY') + fs.readFileSync(path.join(root, 'app/revision-notes/physics/physics.css'), 'utf8') + fs.readFileSync(path.join(root, 'app/revision-notes/biology/biology.css'), 'utf8');
 const font = fs.readFileSync(path.join(root, 'app/fonts/geist-latin.woff2')).toString('base64');
 const logo = fs.readFileSync(path.join(root, 'public/assets/themiteus-prep-logo-dark.png')).toString('base64');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function html(topic, note) {
   if (!note || note.slug !== topic.slug) throw Error(`Topic and note mismatch: ${topic.slug}`);
   const title = esc(topic.title), chapter = topic.chapter ? `Chapter ${esc(topic.chapter)}` : 'Additional topic';
-  const article = renderToStaticMarkup(React.createElement(NotesContent, { content: note.content }));
+  const article = renderToStaticMarkup(React.createElement(NotesContent, { content: note.content })).replace(/\/biology-diagrams\/([a-z-]+\.png)/g, (_, filename) => `data:image/png;base64,${fs.readFileSync(path.join(root, 'public/biology-diagrams', filename)).toString('base64')}`);
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title} | IGCSE Biology | Themiteus Prep</title><meta name="author" content="Themiteus Prep"><meta name="description" content="IGCSE Biology revision notes: ${title}"><style>@font-face{font-family:Geist;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:100 900}:root{--brand:#3455e8}${css}</style></head><body><section class="cover"><div class="cover-brand"><img src="data:image/png;base64,${logo}" alt="Themiteus Prep"></div><div class="cover-rule"></div><p class="cover-kicker">IGCSE Biology · ${chapter}</p><h1>${title}</h1><p class="cover-subtitle">Revision notes</p><div class="cover-number">${topic.chapter ? String(topic.chapter).padStart(2,'0') : ''}</div><div class="cover-bottom"><span>Understand the concepts. Master the exam.</span><span>themiteus.study</span></div></section><main><header class="article-header"><p class="eyebrow">Biology / ${chapter}</p><h1>${title}</h1></header>${article}<div class="closing"><strong>Topic complete.</strong><span>Continue your revision with Themiteus Prep · themiteus.study</span></div></main></body></html>`;
 }
 function findChrome() {

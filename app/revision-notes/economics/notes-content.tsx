@@ -78,6 +78,8 @@ export function NotesContent({ content }: { content: string }) {
   for (let i = 0; i < lines.length;) {
     const raw = lines[i], line = raw.trim();
     if (!line || /^---+$/.test(line) || /^>\s*(?:Image\s+\d+|\[(?:Left|Right) Page\])/.test(line) || /^Правая страница:?$/i.test(line)) { i++; continue; }
+    const image = line.match(/^!\[([^\]]+)\]\(\/economics-diagrams\/([a-z-]+\.png)\)$/);
+    if (image) { blocks.push(<figure className="economics-supplied-diagram" key={i}><a href={`/economics-diagrams/${image[2]}`} target="_blank" rel="noreferrer" aria-label={`Open full-size diagram: ${image[1]}`}><img src={`/economics-diagrams/${image[2]}`} alt={image[1]} suppressHydrationWarning /></a><figcaption>{image[1]}</figcaption></figure>); i++; continue; }
     const heading = line.match(/^(#{2,4})\s+(.+)$/);
     if (heading) {
       const title = <Inline text={heading[2]} />;

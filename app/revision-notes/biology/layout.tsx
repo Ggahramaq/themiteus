@@ -3,6 +3,7 @@ import ReaderShell from "../economics/reader-shell";
 import { basePath, topics } from "./data";
 import "../economics/reader.css";
 import "../physics/physics.css";
+import "./biology.css";
 import { Translate } from "../../i18n/language";
 
 export default function Layout({ children }: { children: React.ReactNode }) {

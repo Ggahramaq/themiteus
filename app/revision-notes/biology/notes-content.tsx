@@ -71,21 +71,14 @@ function BinomialFigure() {
     <text x="145" y="110" fontSize="16">Genus</text><text x="265" y="110" fontSize="16">Specific name</text>
   </svg><figcaption>A binomial name consists of the genus and the specific name.</figcaption></figure>;
 }
-function OsmosisFigure() {
-  return <figure className="economics-figure"><svg viewBox="0 0 560 185" role="img" aria-label="Osmosis: net movement of water from a dilute solution across a partially permeable membrane to a more concentrated solution">
-    <rect x="20" y="18" width="520" height="105" rx="8" fill="none" stroke="currentColor" strokeWidth="2" />
-    <path d="M280 18v105" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="5 5" />
-    <path d="M175 72h205m-12-8 12 8-12 8" fill="none" stroke="var(--brand)" strokeWidth="3" />
-    <text x="42" y="52" fontSize="15">Dilute solution</text><text x="42" y="103" fontSize="13">Higher water potential</text>
-    <text x="345" y="52" fontSize="15">Concentrated solution</text><text x="345" y="103" fontSize="13">Lower water potential</text>
-    <text x="199" y="160" fontSize="14">Partially permeable membrane</text>
-  </svg><figcaption>Net water movement is from higher to lower water potential through a partially permeable membrane.</figcaption></figure>;
-}
 export function NotesContent({ content }: { content: string }) {
   const lines = content.split("\n"), blocks: ReactNode[] = [];
   for (let i = 0; i < lines.length;) {
     const line = lines[i].trim();
     if (!line || /^-{3,}$/.test(line)) { i++; continue; }
+    const image = line.match(/^!\[([^\]]+)\]\(\/biology-diagrams\/([a-z-]+\.png)\)$/);
+    // Some browser extensions add attributes to images before React hydrates.
+    if (image) { blocks.push(<figure className="biology-diagram" key={i}><img src={`/biology-diagrams/${image[2]}`} alt={image[1]} suppressHydrationWarning /><figcaption>{image[1]}</figcaption></figure>); i++; continue; }
     if (/^\|/.test(line) && /^\|\s*:?-{2,}/.test(lines[i + 1]?.trim() || "")) {
       const rows: string[][] = []; const start = i;
       while (i < lines.length && /^\|/.test(lines[i].trim())) {
@@ -95,7 +88,7 @@ export function NotesContent({ content }: { content: string }) {
       blocks.push(<div className="physics-table-wrap" key={start}><table className="physics-table"><thead><tr>{rows[0].map((cell, n) => <th scope="col" key={n}><Inline text={cell} /></th>)}</tr></thead><tbody>{rows.slice(1).map((row, n) => <tr key={n}>{row.map((cell, j) => <td key={j}><Inline text={cell} /></td>)}</tr>)}</tbody></table></div>); continue;
     }
     const heading = line.match(/^\*\*([^*]+)\*\*$/);
-    if (heading) { blocks.push(<h2 key={i}>{heading[1]}</h2>); if (heading[1] === "1.2") blocks.push(<BinomialFigure key={`figure-${i}`} />); if (heading[1] === "3.2") blocks.push(<OsmosisFigure key={`osmosis-${i}`} />); i++; continue; }
+    if (heading) { blocks.push(<h2 key={i}>{heading[1]}</h2>); if (heading[1] === "1.2") blocks.push(<BinomialFigure key={`figure-${i}`} />); i++; continue; }
     const list = lines[i].match(listLine);
     if (list) { const [block, next] = readList(lines, i, list[1].length); blocks.push(<List key={i} block={block} />); i = next; continue; }
     blocks.push(<p key={i}><Inline text={line} /></p>); i++;

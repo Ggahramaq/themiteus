@@ -1,5 +1,13 @@
 # IGCSE Computer Science — source and editorial review
 
+## Updated source review
+
+The supplied `source-notes.md` contains six chapters. Those chapters are published on the existing six routes, and the existing seventh Algorithm Design and Problem Solving route remains in place. It does not supply separate Programming, Databases or Boolean Logic chapters.
+
+The publication marks editorial corrections for standard ASCII and Unicode, the binary example's bases, packet terminology, RAM being separate from the CPU, the firmware/bootloader sequence, code folding, sensors that produce digital outputs, and the role of programming in machine learning. It also flags DNS-based pharming and that HTTPS alone does not establish a site's legitimacy. The supplied source remains unchanged for comparison.
+
+The original source still includes flattened arithmetic and transcription issues, including base notation and missing operators in several worked examples. Some statements about blockchain, interfaces, and cybersecurity are oversimplified. The source has not received a complete technical or calculation audit, and chapter 7's inferred pseudocode indentation still requires comparison with the original. The historical notes below identify additional issues and are not all resolved.
+
 Status: **incomplete; editorial and diagram review is required before treating these notes as publication-ready.**
 
 The source is the supplied “Computer science revision notes md file.md” (3,265 lines). The seven source chapter bodies are retained in `notes.json` in source order. This is a transcription, not a complete syllabus. It ends immediately after the short Arrays example in Chapter 7; no missing material has been invented. The file lists other standard algorithms, but does not provide a complete treatment of all of them.

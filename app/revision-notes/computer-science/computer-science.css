@@ -1,8 +1,16 @@
 .cs-code, .cs-diagram { max-width: 100%; margin: 1.2rem 0; overflow-x: auto; border: 1px solid var(--border); border-radius: 9px; padding: 1rem 1.2rem; background: var(--surface-subtle); color: var(--ink); font: 0.9em/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre; tab-size: 4; }
+.cs-source-line { white-space: pre-wrap; overflow-wrap: anywhere; }
+.cs-calculation { max-width: 100%; overflow-x: auto; white-space: pre; font: .95em/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.cs-supplied-diagram { max-width: 100%; width: fit-content; margin: 1.75rem auto; text-align: center; break-inside: avoid; }
+.cs-supplied-diagram img { display: block; width: auto; max-width: 100%; height: auto; max-height: 36rem; object-fit: contain; background: white; }
+.cs-supplied-diagram figcaption { margin-top: .6rem; color: var(--muted); font-size: .9em; }
 .cs-contents { padding: 1rem 1.2rem; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-subtle); }
 .cs-contents strong { font-size: .9em; }.cs-contents ul { columns: 2; margin-bottom: 0; }.cs-contents li { break-inside: avoid; }.cs-contents a { color: var(--brand); }
 @media (max-width: 600px) { .cs-contents ul { columns: 1; } }
 @media print {
+  .cs-calculation { font-size: 8pt; overflow: visible; }
+  .cs-supplied-diagram img { max-height: 180mm; }
+  .cs-supplied-diagram figcaption { color: #667085; }
   .cs-code, .cs-diagram { color: #182230; background: #f5f7fb; border: 1px solid #dce2ee; font: 8.5pt/1.4 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
   .cs-contents { display: none; }
   .physics-table { font-size: 8pt; table-layout: fixed; overflow-wrap: anywhere; }

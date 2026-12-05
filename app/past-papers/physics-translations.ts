@@ -2,6 +2,8 @@ import type { Language } from "../i18n/language";
 
 const translations = {
   en: {
+    englishNineOne: "Cambridge IGCSE First Language English (9–1)", resourceDescription: "Select your syllabus to explore past examination papers and mark schemes.", markSchemes: "Mark schemes", questionPapers: "Question papers", markSchemesDescription: "Browse mark schemes by examination year, session, paper and variant.", noMarkSchemes: "No mark schemes match your filters.", independence: "Themiteus Prep is independent and is not affiliated with or endorsed by Cambridge International or PapaCambridge.",
+    english: "English", englishFirst: "Cambridge IGCSE First Language English", englishSecond: "Cambridge IGCSE English as a Second Language", englishDescription: "Select your English syllabus to explore past examination papers.", viewInsert: "View insert", viewTranscript: "View transcript",
     breadcrumb: "Breadcrumb", pastPapers: "Past Papers", physics: "Physics", economics: "Economics", computerScience: "Computer Science", biology: "Biology",
     description: "Select your syllabus to explore past examination papers.",
     standard: "Cambridge IGCSE Physics", nineOne: "Cambridge IGCSE Physics (9-1)", economicsStandard: "Cambridge IGCSE Economics", economicsNineOne: "Cambridge IGCSE Economics (9-1)", computerScienceStandard: "Cambridge IGCSE Computer Science", computerScienceNineOne: "Cambridge IGCSE Computer Science (9–1)",
@@ -12,10 +14,12 @@ const translations = {
     allPapers: "All papers", variant: "Variant", allVariants: "All variants",
     reset: "Reset filters", papers: "papers", noResults: "No past papers match your filters.",
     march: "February / March", june: "May / June", november: "October / November",
-    paperLabel: "Paper", questionPaper: "Question paper", attribution: "Past paper resources are provided by",
+    paperLabel: "Paper", questionPaper: "Question paper", markScheme: "Mark scheme", markSchemeUnavailable: "Mark scheme unavailable", attribution: "Past paper resources are provided by",
     skip: "Skip to content",
   },
   ru: {
+    englishNineOne: "Cambridge IGCSE First Language English (9–1)", resourceDescription: "Выберите программу, чтобы посмотреть экзаменационные работы и схемы оценивания.", markSchemes: "Схемы оценивания", questionPapers: "Экзаменационные работы", markSchemesDescription: "Просматривайте схемы оценивания по году, сессии, номеру работы и варианту.", noMarkSchemes: "Схемы оценивания, соответствующие фильтрам, не найдены.", independence: "Themiteus Prep — независимый проект, не связанный с Cambridge International или PapaCambridge и не одобренный ими.",
+    english: "Английский язык", englishFirst: "Cambridge IGCSE First Language English (английский как первый язык)", englishSecond: "Cambridge IGCSE English as a Second Language (английский как второй язык)", englishDescription: "Выберите программу по английскому языку, чтобы посмотреть экзаменационные работы прошлых лет.", viewInsert: "Открыть приложение", viewTranscript: "Открыть транскрипт",
     breadcrumb: "Навигация", pastPapers: "Экзаменационные работы", physics: "Физика", economics: "Экономика", computerScience: "Информатика", biology: "Биология",
     description: "Выберите программу, чтобы просмотреть экзаменационные работы прошлых лет.",
     standard: "Cambridge IGCSE Физика", nineOne: "Cambridge IGCSE Физика (9-1)", economicsStandard: "Cambridge IGCSE Экономика", economicsNineOne: "Cambridge IGCSE Экономика (9-1)", computerScienceStandard: "Cambridge IGCSE Информатика", computerScienceNineOne: "Cambridge IGCSE Информатика (9–1)",
@@ -26,10 +30,12 @@ const translations = {
     allPapers: "Все работы", variant: "Вариант", allVariants: "Все варианты",
     reset: "Сбросить фильтры", papers: "работ", noResults: "Работы, соответствующие фильтрам, не найдены.",
     march: "Февраль / Март", june: "Май / Июнь", november: "Октябрь / Ноябрь",
-    paperLabel: "Работа", questionPaper: "Экзаменационная работа", attribution: "Экзаменационные материалы предоставлены",
+    paperLabel: "Работа", questionPaper: "Экзаменационная работа", markScheme: "Схема оценивания", markSchemeUnavailable: "Схема оценивания недоступна", attribution: "Экзаменационные материалы предоставлены",
     skip: "Перейти к содержимому",
   },
   az: {
+    englishNineOne: "Cambridge IGCSE First Language English (9–1)", resourceDescription: "Keçmiş imtahanlara və qiymətləndirmə sxemlərinə baxmaq üçün proqramınızı seçin.", markSchemes: "Qiymətləndirmə sxemləri", questionPapers: "İmtahan sualları", markSchemesDescription: "Qiymətləndirmə sxemlərinə imtahan ili, sessiyası, nömrəsi və variantı üzrə baxın.", noMarkSchemes: "Filtrlərə uyğun qiymətləndirmə sxemi tapılmadı.", independence: "Themiteus Prep müstəqildir və Cambridge International və ya PapaCambridge ilə əlaqəli deyil və onlar tərəfindən təsdiqlənmir.",
+    english: "İngilis dili", englishFirst: "Cambridge IGCSE First Language English (birinci dil kimi ingilis dili)", englishSecond: "Cambridge IGCSE English as a Second Language (ikinci dil kimi ingilis dili)", englishDescription: "Keçmiş imtahanlara baxmaq üçün ingilis dili proqramınızı seçin.", viewInsert: "Əlavəyə bax", viewTranscript: "Transkriptə bax",
     breadcrumb: "Naviqasiya", pastPapers: "Keçmiş imtahanlar", physics: "Fizika", economics: "İqtisadiyyat", computerScience: "İnformatika", biology: "Biologiya",
     description: "Keçmiş imtahan suallarına baxmaq üçün proqramınızı seçin.",
     standard: "Cambridge IGCSE Fizika", nineOne: "Cambridge IGCSE Fizika (9-1)", economicsStandard: "Cambridge IGCSE İqtisadiyyat", economicsNineOne: "Cambridge IGCSE İqtisadiyyat (9-1)", computerScienceStandard: "Cambridge IGCSE İnformatika", computerScienceNineOne: "Cambridge IGCSE İnformatika (9–1)",
@@ -40,7 +46,7 @@ const translations = {
     allPapers: "Bütün imtahanlar", variant: "Variant", allVariants: "Bütün variantlar",
     reset: "Filtrləri sıfırla", papers: "imtahan", noResults: "Filtrlərə uyğun imtahan tapılmadı.",
     march: "Fevral / Mart", june: "May / İyun", november: "Oktyabr / Noyabr",
-    paperLabel: "İmtahan", questionPaper: "İmtahan sualları", attribution: "İmtahan materialları təqdim olunur:",
+    paperLabel: "İmtahan", questionPaper: "İmtahan sualları", markScheme: "Qiymətləndirmə sxemi", markSchemeUnavailable: "Qiymətləndirmə sxemi mövcud deyil", attribution: "İmtahan materialları təqdim olunur:",
     skip: "Məzmun bölməsinə keçin",
   },
 } satisfies Record<Language, Record<string, string>>;

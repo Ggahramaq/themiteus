@@ -1,7 +1,13 @@
-.physics-table-wrap { overflow-x: auto; margin: 1.4rem 0; }
-.physics-table { border-collapse: collapse; width: 100%; font-size: .94em; }
-.physics-table th, .physics-table td { border: 1px solid #dce2ee; padding: .7rem; text-align: left; vertical-align: top; }
-.physics-table th { background: #f1f4fb; }
+.physics-table-wrap { max-width: 100%; overflow-x: auto; margin: 20px 0; border: 1px solid var(--border); border-radius: 8px; }
+.physics-table { width: 100%; border-collapse: collapse; font-size: .94em; line-height: 1.6; }
+.physics-table th, .physics-table td { min-width: 120px; padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.physics-table th { color: var(--ink); background: var(--surface-subtle); font-weight: 650; }
+.physics-table tbody tr:last-child td { border-bottom: 0; }
+@media print {
+  .physics-table-wrap { border-color: #dce2ee; }
+  .physics-table th, .physics-table td { min-width: 0; border-bottom-color: #dce2ee; }
+  .physics-table th { color: #182230; background: #f1f4fb; }
+}
 .physics-formula { white-space: normal; }
 .physics-script { white-space: nowrap; }
 .physics-visual-note { color: #52617a; font-style: italic; }

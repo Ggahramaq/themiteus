@@ -117,6 +117,8 @@ export function NotesContent({ content }: { content: string }) {
     .split("\n"), blocks: ReactNode[] = [];
   for (let i = 0; i < lines.length;) {
     const line = lines[i].trim(), start = i;
+    const image = line.match(/^!\[([^\]]+)\]\(\/physics-diagrams\/([a-z-]+\.png)\)$/);
+    if (image) { blocks.push(<figure className="physics-supplied-diagram" key={i}><a href={`/physics-diagrams/${image[2]}`} target="_blank" rel="noreferrer" aria-label={`Open full-size diagram: ${image[1]}`}><img src={`/physics-diagrams/${image[2]}`} alt={image[1]} suppressHydrationWarning /></a><figcaption>{image[1]}</figcaption></figure>); i++; continue; }
     if (!line || /^-{3,}$/.test(line)) { i++; continue; }
     if (/^\|/.test(line) && i + 1 < lines.length && /^\|\s*:?-{2,}/.test(lines[i + 1].trim())) {
       const rows: string[][] = [];

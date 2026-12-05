@@ -6,6 +6,7 @@ export const syllabusSubjects = {
   chemistry: { codes: ["0620", "0971"], nameKey: "chemistry", standardKey: "chemistryStandard", nineOneKey: "chemistryNineOne", fallbackName: "Chemistry", nineOneSuffix: "9-1" },
   maths: { codes: ["0580", "0980"], nameKey: "extendedMathematics", standardKey: "extendedMathematicsStandard", nineOneKey: "extendedMathematicsNineOne", fallbackName: "Mathematics: Extended", nineOneSuffix: "9-1" },
   french: { codes: ["0520", "0501"], nameKey: "french", standardKey: "frenchForeign", nineOneKey: "frenchFirst", fallbackName: "French", nineOneSuffix: "9-1" },
+  english: { codes: ["0500", "0990"], nameKey: "english", standardKey: "englishFirst", nineOneKey: "englishNineOne", fallbackName: "English", nineOneSuffix: "9-1" },
 } as const;
 
 export type SyllabusSubject = keyof typeof syllabusSubjects;
@@ -17,6 +18,7 @@ export function isSyllabusSubject(slug: string): slug is SyllabusSubject {
 export function syllabusLabels(subject: SyllabusSubject, translations: Record<string, string | undefined>, translate: (text: string) => string) {
   const config = syllabusSubjects[subject];
   const name = translations[config.nameKey] || translate(config.fallbackName);
+  if (subject === "english") return { name, standard: translations.englishFirst!, nineOne: translations.englishNineOne! };
   if (subject === "french") return { name, standard: `Cambridge IGCSE ${name} · ${translate("Foreign Language")}`, nineOne: `Cambridge IGCSE ${name} · ${translate("First Language")}` };
   const standard = translations[config.standardKey] || `Cambridge IGCSE ${name}`;
   const nineOne = translations[config.nineOneKey] || `Cambridge IGCSE ${name} (${config.nineOneSuffix})`;
