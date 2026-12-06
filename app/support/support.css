@@ -1,0 +1,39 @@
+.support-page { max-width: 1120px; padding-top: clamp(56px, 6vw, 84px); padding-bottom: clamp(80px, 9vw, 120px); }
+.support-page p { color: var(--ink-soft); line-height: 1.75; }
+.support-page .support-eyebrow { margin: 0 0 16px; color: var(--brand); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.support-hero { max-width: 950px; padding-bottom: clamp(48px, 6vw, 72px); }
+.support-hero h1 { max-width: 900px; margin: 0; color: var(--ink); font-size: clamp(2.8rem, 6.2vw, 5.6rem); font-weight: 500; letter-spacing: -.06em; line-height: 1.04; }
+.support-hero h1 span { color: var(--brand); }
+.support-hero-description { max-width: 710px; margin: 24px 0 0; font-size: clamp(16px, 1.5vw, 19px); }
+.support-donation { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(36px, 6vw, 72px); align-items: start; padding: clamp(46px, 5vw, 66px) 0; border-top: 1px solid var(--border); }
+.support-story h2, .support-section-heading h2, .support-closing h2 { margin: 0; color: var(--ink); font-size: clamp(2rem, 3.6vw, 3.3rem); font-weight: 500; letter-spacing: -.05em; line-height: 1.12; }
+.support-story p { margin: 20px 0 0; font-size: 15px; }
+.support-donation-aside { min-width: 0; }
+.support-donation-aside > h2 { margin: 0 0 16px; color: var(--ink); font-size: 20px; font-weight: 600; letter-spacing: -.025em; }
+.support-widget { position: relative; overflow: hidden; width: 100%; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.support-widget iframe { display: block; width: 100%; border: 0; background: #fff; }
+.support-widget-status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; background: #fff; color: #475569 !important; text-align: center; font-size: 14px; pointer-events: none; }
+.support-voluntary { margin: 14px 0 0; font-size: 12px; }
+.support-section { padding: clamp(62px, 7vw, 92px) 0; border-top: 1px solid var(--border); }
+.support-section-heading { max-width: 750px; }
+.support-section-heading > p:not(.support-eyebrow) { max-width: 670px; margin: 22px 0 0; font-size: 16px; }
+.support-impact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 52px; margin-top: 50px; }
+.support-impact-grid article { display: grid; grid-template-columns: 34px 1fr; gap: 16px; padding-top: 20px; border-top: 1px solid var(--border-strong); }
+.support-number { color: var(--brand); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.support-impact-grid h3 { margin: 0 0 9px; color: var(--ink); font-size: 20px; font-weight: 550; letter-spacing: -.03em; }
+.support-impact-grid p { margin: 0; font-size: 15px; }
+.support-supporters .support-widget { margin-top: 36px; }
+.support-transparency { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; }
+.support-transparency h2 { margin: 0; color: var(--ink); font-size: clamp(1.5rem, 2.5vw, 2.1rem); font-weight: 500; letter-spacing: -.04em; }
+.support-transparency p { margin: 0 0 16px; font-size: 14px; }
+.support-closing { padding-bottom: 0; }
+.support-closing > div { max-width: 750px; }
+.support-closing p { margin: 22px 0 0; font-size: 16px; }
+.support-closing .support-closing-statement { margin-top: 30px; color: var(--ink); font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 550; letter-spacing: -.035em; }
+.support-closing .support-founders { margin-top: 30px; color: var(--ink); font-size: 14px; font-weight: 600; }
+.support-founders span { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 13px; font-weight: 400; }
+.support-about-link { display: inline-flex; gap: 8px; margin-top: 24px; color: var(--brand); font-size: 14px; font-weight: 600; }
+.support-about-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-theme="dark"] .support-page .support-eyebrow, :root[data-theme="dark"] .support-hero h1 span, :root[data-theme="dark"] .support-number, :root[data-theme="dark"] .support-about-link { color: var(--accent); }
+@media (max-width: 800px) { .support-donation, .support-transparency { grid-template-columns: 1fr; gap: 36px; }.support-donation-aside { max-width: 600px; }.support-transparency { gap: 22px; } }
+@media (max-width: 600px) { .support-page { width: calc(100% - 40px); padding-top: 48px; }.support-hero h1 { font-size: clamp(2.6rem, 10vw, 4rem); }.support-impact-grid { grid-template-columns: 1fr; gap: 28px; } }
