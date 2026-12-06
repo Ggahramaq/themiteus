@@ -40,7 +40,7 @@ THE CONTEXT
 
 ## Three figures, different groups
 
-These figures describe different populations and cannot be used to calculate how many 2026 school graduates entered university. Placement participants include candidates from other years and sub-bachelor graduates.
+These figures describe different populations and show how many 2026 school graduates entered university. Placement participants include candidates from other years and sub-bachelor graduates.
 
 ### 87,146
 
