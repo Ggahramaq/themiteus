@@ -42,3 +42,21 @@ export const supportCopy = {
     closingTitle: "İki insan. Bir missiya.", closing: ["Biz bir gecədə bütün təhsil sistemini dəyişə bilmərik. Lakin ən azı bir şagirdə qeyri-müəyyənliyi aradan qaldırmağa, daha inamla hazırlaşmağa və arzularının ardınca getməyə kömək etsək, inanırıq ki, işimiz buna dəyər.", "Sizin dəstəyinizlə bu imkanı daha çox şagird üçün əlçatan etməyə ümid edirik."], closingStatement: "Təhsil hər kəs üçün bir imkan olmalıdır.", founders: "Hüseyn Qəhrəmanlı və Teymur Soltanov", founderRole: "Themiteus Prep-in həmtəsisçiləri", about: "Missiyamız haqqında daha çox öyrənin",
   },
 } as const;
+
+export const supportStoryAddition = {
+  en: [
+    "As students ourselves, we understand how discouraging it can be to study for hours without knowing whether we are making meaningful progress. We want to replace that uncertainty with confidence, motivation and a clear direction.",
+    "Your voluntary contributions help us maintain the platform, improve educational resources and develop tools that make examination preparation more accessible and effective.",
+    "Together, we can help more students pursue their ambitions without letting financial circumstances stand in their way.",
+  ],
+  ru: [
+    "Мы и сами ученики, поэтому понимаем, как обескураживает проводить часы за учёбой и не знать, есть ли настоящий прогресс. Мы хотим помочь преодолеть эту неуверенность, обрести мотивацию и понять, в каком направлении двигаться.",
+    "Ваши добровольные взносы помогают нам поддерживать платформу, улучшать учебные материалы и создавать инструменты, которые делают подготовку к экзаменам доступнее и эффективнее.",
+    "Вместе мы можем помочь большему числу учеников стремиться к своим целям, не позволяя финансовым обстоятельствам стоять у них на пути.",
+  ],
+  az: [
+    "Biz də şagird olduğumuz üçün saatlarla oxuyub həqiqətən irəliləyib-irəliləmədiyimizi bilməməyin nə qədər ruhdan saldığını anlayırıq. Bu qeyri-müəyyənliyi inam, motivasiya və aydın istiqamətlə əvəz etmək istəyirik.",
+    "Könüllü töhfələriniz platformanı işlətməyimizə, təhsil resurslarını təkmilləşdirməyimizə və imtahan hazırlığını daha əlçatan və səmərəli edən alətlər hazırlamağımıza kömək edir.",
+    "Birlikdə daha çox şagirdə maddi şəraitin qarşılarına maneə çıxarmasına yol vermədən arzularının ardınca getməyə kömək edə bilərik.",
+  ],
+} as const;

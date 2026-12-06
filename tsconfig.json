@@ -38,7 +38,9 @@
     ".next-economics-dev/types/**/*.ts",
     ".next-economics-dev/dev/types/**/*.ts",
     ".next-pdf-dev/types/**/*.ts",
-    ".next-pdf-dev/dev/types/**/*.ts"
+    ".next-pdf-dev/dev/types/**/*.ts",
+    ".next-support-preview/types/**/*.ts",
+    ".next-support-preview/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

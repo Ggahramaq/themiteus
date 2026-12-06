@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { useLanguage } from "../i18n/language";
-import { supportCopy } from "./support-copy";
+import { supportCopy, supportStoryAddition } from "./support-copy";
 import WhyDonateWidget from "./whydonate-widget";
 
 const reveal: Variants = {
@@ -24,7 +24,7 @@ export default function SupportContent() {
       <motion.p className="support-hero-description" {...animation}>{t.heroText}</motion.p>
     </header>
     <section className="support-donation" aria-labelledby="support-story-title">
-      <motion.div className="support-story" {...animation}><h2 id="support-story-title">{t.storyTitle}</h2>{t.story.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</motion.div>
+      <motion.div className="support-story" {...animation}><h2 id="support-story-title">{t.storyTitle}</h2>{[...t.story, ...supportStoryAddition[language]].map((paragraph, index) => <p key={index}>{paragraph}</p>)}</motion.div>
       <aside className="support-donation-aside" id="support-donation" aria-labelledby="support-donate-title"><h2 id="support-donate-title">{t.donate}</h2><WhyDonateWidget kind="donation" title={t.donationTitle} loading={t.loading} unavailable={t.donationUnavailable} /><p className="support-voluntary">{t.voluntary}</p></aside>
     </section>
     <motion.section className="support-section" aria-labelledby="support-impact-title" {...animation}>
