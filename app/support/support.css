@@ -10,9 +10,9 @@
 .support-story p { margin: 20px 0 0; font-size: 15px; }
 .support-donation-aside { min-width: 0; }
 .support-donation-aside > h2 { margin: 0 0 16px; color: var(--ink); font-size: 20px; font-weight: 600; letter-spacing: -.025em; }
-.support-widget { position: relative; overflow: hidden; width: 100%; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
-.support-widget iframe { display: block; width: 100%; border: 0; background: #fff; }
-.support-widget-status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; background: #fff; color: #475569 !important; text-align: center; font-size: 14px; pointer-events: none; }
+.support-widget { position: relative; width: 100%; min-height: 100px; padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: #fff; color: #0f172a; }
+.support-widget iframe { display: block; max-width: 100%; border: 0; }
+.support-widget-status { margin: 12px 0; color: #475569 !important; text-align: center; font-size: 14px; }
 .support-voluntary { margin: 14px 0 0; font-size: 12px; }
 .support-section { padding: clamp(62px, 7vw, 92px) 0; border-top: 1px solid var(--border); }
 .support-section-heading { max-width: 750px; }
