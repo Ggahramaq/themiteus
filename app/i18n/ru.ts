@@ -1,4 +1,11 @@
 const ru: Record<string, string> = {
+  "Tools": "Инструменты",
+  "SAT Score Calculator": "Калькулятор баллов SAT",
+  "Mark Scheme Tester": "Проверка ответов по критериям оценивания",
+  "Grade Predictor": "Прогноз оценки",
+  "Calculate your estimated SAT score based on your performance.": "Рассчитайте примерный балл SAT на основе ваших результатов.",
+  "Test your answers against exam mark schemes.": "Проверьте свои ответы по критериям оценивания экзамена.",
+  "Estimate your potential exam grade based on your performance.": "Узнайте свою предполагаемую экзаменационную оценку на основе результатов.",
   "Foreign Language": "Иностранный язык",
   "First Language": "Первый язык",
   "Listen to audio": "Прослушать аудиозапись",

@@ -5,13 +5,29 @@ import { Translate } from "./i18n/language";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown } from "lucide-react";
+import { Calculator, ChartNoAxesCombined, ChevronDown, ClipboardCheck } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { examGroups, resourceHref, type ExamGroup } from "./exam-groups";
 import ThemeToggle from "./theme-toggle";
 import LanguageSelector from "./language-selector";
 import { useLanguage } from "./i18n/language";
+
+const tools = [
+  { href: "/tools/sat-score-calculator", title: "SAT Score Calculator", description: "Calculate your estimated SAT score based on your performance.", Icon: Calculator },
+  { href: "/tools/mark-scheme-tester", title: "Mark Scheme Tester", description: "Test your answers against exam mark schemes.", Icon: ClipboardCheck },
+  { href: "/tools/grade-predictor", title: "Grade Predictor", description: "Estimate your potential exam grade based on your performance.", Icon: ChartNoAxesCombined },
+];
+
+function ToolLinks({ onNavigate }: { onNavigate: () => void }) {
+  const { t } = useLanguage();
+  return <div className="tool-links">{tools.map(({ href, title, description, Icon }) =>
+    <Link href={href} className="tool-link" key={href} onClick={onNavigate}>
+      <Icon size={18} aria-hidden="true" />
+      <span><span className="tool-title">{t(title)}</span><span className="tool-description">{t(description)}</span></span>
+    </Link>
+  )}</div>;
+}
 
 function SubjectLinks({ group, onNavigate }: { group: ExamGroup; onNavigate: () => void }) {
   const { t } = useLanguage();
@@ -37,17 +53,20 @@ function HeaderWithPathname() {
 function HeaderContent({ pathname }: { pathname: string | null }) {
   const { t } = useLanguage();
   const [examsOpen, setExamsOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const examsRef = useRef<HTMLButtonElement>(null);
+  const toolsRef = useRef<HTMLButtonElement>(null);
   const mobileRef = useRef<HTMLButtonElement>(null);
   const reducedMotion = useReducedMotion();
   const examPage = pathname === "/past-papers" || !!pathname?.startsWith("/past-papers/");
   const revisionPage = pathname === "/revision-notes" || !!pathname?.startsWith("/revision-notes/");
 
   useEffect(() => {
-    const mobileLayout = window.matchMedia("(max-width: 1100px)");
+    const mobileLayout = window.matchMedia("(max-width: 1300px)");
     function resetMenus() {
       setExamsOpen(false);
+      setToolsOpen(false);
       setMobileOpen(false);
     }
     mobileLayout.addEventListener("change", resetMenus);
@@ -55,12 +74,12 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
   }, []);
 
   useEffect(() => {
-    if (!examsOpen && !mobileOpen) return;
+    if (!examsOpen && !toolsOpen && !mobileOpen) return;
     function onPointerDown(event: PointerEvent) {
       const target = event.target as Element;
-      if (target.closest(".theme-toggle, .language-selector, .exams-trigger, .exams-menu, .menu-toggle, .mobile-nav")) return;
-      setExamsOpen(false);
-      setMobileOpen(false);
+      if (!target.closest(".exams-trigger, .exams-menu")) setExamsOpen(false);
+      if (!target.closest(".tools-dropdown")) setToolsOpen(false);
+      if (!target.closest(".theme-toggle, .language-selector, .menu-toggle, .mobile-nav")) setMobileOpen(false);
     }
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
@@ -68,6 +87,9 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
       if (examsOpen) {
         setExamsOpen(false);
         examsRef.current?.focus();
+      } else if (toolsOpen) {
+        setToolsOpen(false);
+        toolsRef.current?.focus();
       } else {
         setMobileOpen(false);
         mobileRef.current?.focus();
@@ -79,10 +101,11 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [examsOpen, mobileOpen]);
+  }, [examsOpen, toolsOpen, mobileOpen]);
 
   function closeMenus() {
     setExamsOpen(false);
+    setToolsOpen(false);
     setMobileOpen(false);
   }
 
@@ -95,11 +118,25 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
       <nav className="desktop-nav" aria-label={t("Main navigation")}>
         <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={closeMenus}><Translate text={"Home"} /></Link>
         <Link href="/revision-notes" className={revisionPage ? "nav-active" : undefined} aria-current={pathname === "/revision-notes" ? "page" : undefined} onClick={closeMenus}><Translate text={"Revision Notes"} /></Link>
-        <button ref={examsRef} className={`exams-trigger${examPage ? " nav-active" : ""}`} type="button" aria-expanded={examsOpen} aria-controls="exams-menu" onClick={() => setExamsOpen((open) => !open)}>
+        <button ref={examsRef} className={`exams-trigger${examPage ? " nav-active" : ""}`} type="button" aria-expanded={examsOpen} aria-controls="exams-menu" onClick={() => { setToolsOpen(false); setExamsOpen((open) => !open); }}>
           <Translate text={"Exams"} />{" "}<ChevronDown size={14} aria-hidden="true" className={examsOpen ? "chevron-open" : ""} />
         </button>
         <Link href="/about-us" aria-current={pathname === "/about-us" ? "page" : undefined} onClick={closeMenus}><Translate text={"About Us"} /></Link>
         <Link href="/support" aria-current={pathname === "/support" ? "page" : undefined} onClick={closeMenus}><Translate text={"Support"} /></Link>
+        <div className="tools-dropdown">
+          <button ref={toolsRef} className={`exams-trigger${pathname?.startsWith("/tools/") ? " nav-active" : ""}`} type="button" aria-expanded={toolsOpen} aria-controls="tools-menu" onClick={() => { setExamsOpen(false); setToolsOpen((open) => !open); }}>
+            {t("Tools")} <ChevronDown size={14} aria-hidden="true" className={toolsOpen ? "chevron-open" : ""} />
+          </button>
+          <AnimatePresence initial={false}>
+            {toolsOpen && <motion.nav id="tools-menu" className="tools-menu" aria-label={t("Tools")}
+              initial={reducedMotion ? false : { opacity: 0, y: -8, filter: "blur(4px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={reducedMotion ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: -6, filter: "blur(3px)", transition: { duration: 0.16 } }}
+              transition={{ duration: reducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}>
+              <ToolLinks onNavigate={closeMenus} />
+            </motion.nav>}
+          </AnimatePresence>
+        </div>
       </nav>
       <AnimatePresence initial={false}>
         {examsOpen && <motion.nav id="exams-menu" className="exams-menu" aria-label={t("Exam subjects")}
@@ -129,6 +166,10 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
       </div>
       <Link href="/about-us" aria-current={pathname === "/about-us" ? "page" : undefined} onClick={closeMenus}><Translate text={"About Us"} /></Link>
       <Link href="/support" aria-current={pathname === "/support" ? "page" : undefined} onClick={closeMenus}><Translate text={"Support"} /></Link>
+      <details className="mobile-exam-group mobile-tools">
+        <summary>{t("Tools")}<ChevronDown size={16} aria-hidden="true" /></summary>
+        <ToolLinks onNavigate={closeMenus} />
+      </details>
       <Link className="mobile-sample-link" href="/dashboard" onClick={closeMenus}><Translate text={"Start now"} /></Link>
     </nav>
   </header>;

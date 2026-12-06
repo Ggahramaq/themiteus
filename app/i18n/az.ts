@@ -1,4 +1,11 @@
 const az: Record<string, string> = {
+  "Tools": "Alətlər",
+  "SAT Score Calculator": "SAT bal kalkulyatoru",
+  "Mark Scheme Tester": "Qiymətləndirmə meyarları üzrə cavabların yoxlanılması",
+  "Grade Predictor": "Qiymət proqnozu",
+  "Calculate your estimated SAT score based on your performance.": "Nəticələrinizə əsasən təxmini SAT balınızı hesablayın.",
+  "Test your answers against exam mark schemes.": "Cavablarınızı imtahanın qiymətləndirmə meyarlarına əsasən yoxlayın.",
+  "Estimate your potential exam grade based on your performance.": "Nəticələrinizə əsasən mümkün imtahan qiymətinizi təxmin edin.",
   "Foreign Language": "Xarici dil",
   "First Language": "Birinci dil",
   "Listen to audio": "Audioya qulaq asın",

@@ -1,0 +1,189 @@
+.sat-page { max-width: 1200px; padding-top: clamp(48px, 6vw, 82px); padding-bottom: 80px; }
+.sat-heading { max-width: 850px; animation: sat-enter .35s both; }
+.sat-heading h1 { margin: 0 0 18px; color: var(--ink); font-size: clamp(2.3rem, 4vw, 3.5rem); line-height: 1.08; letter-spacing: -.055em; font-weight: 550; }
+.sat-heading > p { max-width: 760px; color: var(--ink-soft); line-height: 1.7; }
+.sat-heading .sat-provisional { font-size: 13px; margin-top: 16px; }
+.sat-mode { display: inline-flex; flex-wrap: wrap; gap: 3px; margin: 14px 0 30px; padding: 4px; background: var(--background); border: 1px solid var(--border); border-radius: 10px; }
+.sat-mode button { border: 0; border-radius: 7px; padding: 9px 13px; background: transparent; color: var(--ink-soft); font-size: 13px; }
+.sat-mode button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px #0002; }
+.sat-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); grid-template-areas: "reading result" "math explanation" "actions ."; gap: 20px; align-items: start; }
+.sat-card { min-width: 0; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); padding: clamp(20px, 2.5vw, 28px); box-shadow: 0 8px 26px rgba(30,45,75,.035); animation: sat-enter .4s both; }
+.sat-reading { grid-area: reading; animation-delay: .03s; }.sat-math { grid-area: math; animation-delay: .08s; }.sat-result { grid-area: result; animation-delay: .1s; }.sat-explanation { grid-area: explanation; animation-delay: .12s; }.sat-resources { grid-area: resources; }.sat-actions { grid-area: actions; }
+.sat-card h2 { margin: 0; color: var(--ink); font-size: 18px; font-weight: 650; letter-spacing: -.025em; }
+.sat-section-head { display: flex; justify-content: space-between; gap: 12px; }
+.sat-section-head p, .sat-muted { color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+.sat-section-head p { margin: 6px 0 0; }
+.sat-section-score { flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+.sat-section-score strong { display: block; font-size: 32px; line-height: 1; font-weight: 600; }
+.sat-section-score span { display: block; margin-top: 5px; color: var(--ink-soft); font-size: 12px; }
+.sat-module { margin-top: 28px; }.sat-module-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+.sat-input-wrap { display: flex; align-items: center; gap: 4px; color: var(--ink-soft); font-size: 12px; font-weight: 400; white-space: nowrap; }
+.sat-input-wrap input { width: 49px; height: 36px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--ink); text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.sat-slider-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.sat-slider-row button { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; border: 1px solid var(--border-strong); border-radius: 50%; background: var(--surface); color: var(--ink); }
+.sat-slider-row button:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }.sat-slider-row button:disabled { opacity: .35; }
+.sat-slider-row input[type="range"] { flex: 1; min-width: 0; height: 40px; margin: 0; appearance: none; background: transparent; cursor: pointer; }
+.sat-slider-row input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 5px; background: linear-gradient(to right, var(--brand) var(--sat-fill), var(--border) var(--sat-fill)); }
+.sat-slider-row input[type="range"]::-webkit-slider-thumb { width: 19px; height: 19px; margin-top: -6.5px; border: 3px solid var(--surface); border-radius: 50%; appearance: none; background: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+.sat-slider-row input[type="range"]::-moz-range-track { height: 6px; border-radius: 5px; background: var(--border); }.sat-slider-row input[type="range"]::-moz-range-progress { height: 6px; border-radius: 5px; background: var(--brand); }.sat-slider-row input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 3px solid var(--surface); border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+.sat-page :is(input,select,button,a,summary):focus-visible { outline: 3px solid #9aa9ff; outline-offset: 3px; }
+.sat-routing { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }.sat-routing > div { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }.sat-routing label { font-size: 13px; font-weight: 650; }.sat-routing select { max-width: 100%; min-height: 38px; border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; }.sat-routing p { margin: 12px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.6; }
+.sat-kicker { margin: 0; color: var(--ink-soft); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }.sat-total { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }.sat-total strong { font-size: 54px; line-height: 1.2; letter-spacing: -.05em; font-weight: 600; }.sat-total span { color: var(--ink-soft); font-size: 14px; }
+.sat-breakdown { border-top: 1px solid var(--border); margin-top: 20px; padding-top: 18px; font-size: 13px; }.sat-breakdown > div:first-child { display: flex; justify-content: space-between; gap: 8px; }.sat-breakdown p { color: var(--ink-soft); font-size: 12px; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }.sat-progress { height: 6px; overflow: hidden; border-radius: 8px; background: var(--border); }.sat-progress span { display: block; height: 100%; border-radius: inherit; background: var(--brand); transition: width .2s ease; }
+.sat-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }.sat-actions button { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 9px 13px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: 13px; }.sat-actions button:hover { border-color: var(--brand); color: var(--brand); }.sat-actions span { color: var(--ink-soft); font-size: 12px; }
+.sat-explanation h2, .sat-resources h2 { font-size: 15px; }.sat-explanation p { color: var(--ink-soft); font-size: 13px; line-height: 1.65; }.sat-explanation strong { color: var(--ink); }.sat-explanation a, .sat-resources a { display: inline-flex; align-items: center; gap: 5px; color: var(--brand); font-size: 13px; line-height: 1.5; }.sat-explanation details { margin-top: 18px; color: var(--ink-soft); font-size: 13px; }.sat-explanation summary { cursor: pointer; }.sat-resources a { margin-top: 12px; }.sat-disclaimer { max-width: 900px; margin: 40px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.7; }
+.sat-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sat-validation { display: block; margin-top: 4px; color: var(--error); font-size: 12px; }
+@keyframes sat-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes sat-score-change { from { opacity: .65; } to { opacity: 1; } }
+.sat-score-change { animation: sat-score-change .18s ease-out; }
+@media (max-width: 850px) { .sat-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "result" "reading" "math" "actions" "explanation"; }.sat-page { width: min(100% - 40px, 700px); }.sat-mode { margin-bottom: 22px; } }
+@media (prefers-reduced-motion: reduce) { .sat-heading, .sat-card, .sat-score-change { animation: none; }.sat-progress span { transition: none; } }
+
+/* Supplementary tools use the same surface and type system as the calculator. */
+.sat-extra { margin-top: clamp(72px, 9vw, 120px); }
+.sat-extra-section { margin-top: clamp(68px, 8vw, 100px); }
+.sat-extra-heading { max-width: 720px; margin-bottom: 26px; }
+.sat-extra-heading h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -.045em; line-height: 1.15; font-weight: 550; }
+.sat-extra-heading p, .sat-extra p { color: var(--ink-soft); line-height: 1.65; font-size: 14px; }
+.sat-extra a, .sat-text-button { color: var(--brand); font-size: 13px; }
+.sat-data-label { margin: 0 0 18px; font-size: 12px !important; }
+.sat-pop-chart { height: 220px; display: flex; gap: 10px; padding: 8px 0 22px; }
+.sat-chart-scale { display: flex; flex-direction: column; justify-content: space-between; color: var(--ink-soft); font-size: 11px; }
+.sat-pop-plot { position: relative; flex: 1; display: flex; align-items: end; gap: 6px; border-bottom: 1px solid var(--border-strong); }
+.sat-pop-column { position: relative; flex: 1; height: 100%; display: flex; align-items: end; justify-content: center; outline-offset: 3px; }
+.sat-pop-column > div { width: 70%; max-width: 50px; border-radius: 18px 18px 2px 2px; background: var(--brand); opacity: .28; }
+.sat-pop-column:focus > div, .sat-pop-column:hover > div { opacity: .55; }
+.sat-pop-column small { position: absolute; top: calc(100% + 7px); color: var(--ink-soft); font-size: 10px; }
+.sat-pop-range { position: absolute; top: 0; bottom: 0; z-index: 1; background: var(--brand); opacity: .09; pointer-events: none; transition: left .2s, width .2s; }
+.sat-pop-marker { position: absolute; z-index: 2; top: 0; bottom: 0; width: 2px; background: var(--brand); pointer-events: none; transition: left .2s; }
+.sat-pop-mean { background: var(--ink-soft); border-left: 1px dashed var(--ink-soft); width: 0; opacity: .8; }
+.sat-pop-end { text-align: right; font-size: 10px; color: var(--ink-soft); }
+.sat-stats, .sat-plan-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.sat-stats span, .sat-plan-summary span { display: block; color: var(--ink-soft); font-size: 12px; }.sat-stats strong, .sat-plan-summary strong { display: block; margin-top: 6px; font-size: 23px; font-variant-numeric: tabular-nums; }.sat-stats small { display: block; margin-top: 4px; color: var(--ink-soft); }
+.sat-extra-note { font-size: 12px !important; }
+.sat-plan-controls, .sat-conversion-controls, .sat-custom-targets { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+.sat-extra label { display: grid; gap: 7px; color: var(--ink); font-size: 13px; font-weight: 600; }
+.sat-extra input[type="number"], .sat-extra select { max-width: 100%; width: 160px; min-height: 42px; border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px; color: var(--ink); background: var(--surface); }
+.sat-presets, .sat-segment { display: flex; flex-wrap: wrap; gap: 6px; }.sat-segment { margin-top: 20px; }.sat-custom-targets { margin-top: 16px; }
+.sat-presets button, .sat-segment button, .sat-text-button { min-height: 38px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; background: var(--surface); color: var(--ink-soft); font-size: 12px; }
+.sat-segment button[aria-pressed="true"] { border-color: var(--brand); color: var(--brand); background: var(--surface-accent); }
+.sat-plan-paths, .sat-learning-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 24px; }.sat-plan-paths > div, .sat-learning-grid article { border: 1px solid var(--border); border-radius: 14px; padding: 18px; }.sat-plan-paths h3, .sat-learning-grid h3 { margin: 0; font-size: 15px; }.sat-plan-paths ul, .sat-plan details ul { padding-left: 20px; color: var(--ink-soft); font-size: 12px; line-height: 1.8; }
+.sat-extra summary { cursor: pointer; color: var(--ink); font-size: 14px; font-weight: 600; }.sat-conversion-controls { margin-bottom: 24px; }.sat-conversion-controls select { width: 210px; }
+.sat-conversion-plot { height: 180px; color: var(--brand); border-left: 1px solid var(--border); border-bottom: 1px solid var(--border); }.sat-conversion-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sat-axis { display: flex; justify-content: space-between; color: var(--ink-soft); font-size: 11px; }.sat-explore-range { margin-top: 20px; }.sat-explore-range input { width: 100%; accent-color: var(--brand); }.sat-explore-detail { font-variant-numeric: tabular-nums; }
+.sat-table-wrap { overflow-x: auto; margin: 18px 0 12px; }.sat-table-wrap table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 13px; }.sat-table-wrap th, .sat-table-wrap td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }.sat-table-wrap th { color: var(--ink-soft); font-weight: 500; }.sat-current-row { background: var(--surface-accent); color: var(--ink); font-weight: 650; }
+.sat-formula { margin-top: 14px; padding: 12px; border-radius: 10px; background: var(--background); color: var(--ink); font-size: 13px; font-weight: 600; }.sat-faq details { border-bottom: 1px solid var(--border); padding: 18px 0; }.sat-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none; }.sat-faq summary::-webkit-details-marker { display: none; }.sat-faq summary span { transition: transform .2s; }.sat-faq details[open] summary span { transform: rotate(180deg); }.sat-faq p { max-width: 760px; margin-bottom: 0; }.sat-method { padding-top: 24px; border-top: 1px solid var(--border); }.sat-method li { margin: 9px 0; }.sat-method > p { font-size: 12px; }
+@media (max-width: 650px) { .sat-stats, .sat-plan-summary { grid-template-columns: 1fr; }.sat-plan-paths, .sat-learning-grid { grid-template-columns: 1fr; }.sat-pop-column small { font-size: 9px; }.sat-pop-chart { height: 170px; } }
+@media (prefers-reduced-motion: reduce) { .sat-pop-range, .sat-pop-marker, .sat-faq summary span { transition: none; } }
+
+/* Score overview and answer workspace */
+.sat-page { padding-top: clamp(40px, 5vw, 68px); }
+.sat-heading h1 { margin-bottom: 12px; }
+.sat-heading > p { margin: 0; line-height: 1.6; }
+.sat-heading .sat-provisional { margin: 10px 0 24px; }
+.sat-overview { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 68px); align-items: center; padding: clamp(24px, 3vw, 36px); animation-delay: .03s; }
+.sat-overview-main { min-width: 0; }
+.sat-overview .sat-total strong { font-size: clamp(3.5rem, 6vw, 5rem); line-height: 1.05; }
+.sat-overview .sat-muted { margin: 9px 0 0; font-variant-numeric: tabular-nums; }
+.sat-total-scale { margin-top: 28px; padding: 0 6px; }
+.sat-total-track { position: relative; height: 7px; border-radius: 999px; background: var(--border-strong); }
+.sat-total-marker { position: absolute; top: 50%; width: 16px; height: 16px; border: 3px solid var(--surface); border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 2px var(--brand); transform: translate(-50%, -50%); transition: left .2s ease; }
+.sat-scale-labels { display: flex; justify-content: space-between; margin-top: 10px; color: var(--ink-soft); font-size: 11px; font-variant-numeric: tabular-nums; }
+.sat-overview-sections { border-left: 1px solid var(--border); padding-left: clamp(24px, 4vw, 48px); }
+.sat-overview-sections .sat-breakdown:first-child { border: 0; margin-top: 0; padding-top: 0; }
+.sat-overview-sections .sat-breakdown strong { font-size: 23px; line-height: 1; font-variant-numeric: tabular-nums; }
+.sat-workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "toolbar actions" "reading math"; gap: 16px; align-items: stretch; margin-top: 28px; }
+.sat-toolbar-main { grid-area: toolbar; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; animation: sat-enter .35s .08s both; }
+.sat-toolbar-main h2 { margin: 0; color: var(--ink); font-size: 17px; font-weight: 650; }
+.sat-toolbar-main .sat-mode { margin: 0; }
+.sat-workspace .sat-actions { grid-area: actions; justify-content: flex-end; animation: sat-enter .35s .08s both; }
+.sat-workspace .sat-section { display: flex; flex-direction: column; }
+.sat-workspace .sat-reading { animation-delay: .12s; }
+.sat-workspace .sat-math { animation-delay: .17s; }
+.sat-workspace .sat-module { margin-top: 22px; }
+.sat-stepper { display: inline-flex; align-items: stretch; flex: none; overflow: visible; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--surface); }
+.sat-stepper button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: transparent; color: var(--ink); }
+.sat-stepper button:hover:not(:disabled) { color: var(--brand); }
+.sat-stepper button:disabled { opacity: .35; }
+.sat-stepper input { width: 44px; min-width: 0; border: 0; border-right: 1px solid var(--border); border-left: 1px solid var(--border); border-radius: 0; background: transparent; color: var(--ink); text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
+.sat-stepper input::-webkit-inner-spin-button, .sat-stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.sat-module-caption { margin: 4px 0 0; color: var(--ink-soft); font-size: 12px; }
+.sat-slider-row { margin-top: 0; }
+.sat-workspace .sat-routing { margin-top: auto; padding-top: 18px; }
+.sat-workspace .sat-module + .sat-routing { margin-top: 22px; }
+.sat-routing .sat-routing-heading { justify-content: flex-start; gap: 7px; }
+.sat-routing .sat-routing-controls { margin-top: 10px; gap: 8px 12px; }
+.sat-routing-controls p { flex: 1 1 145px; margin: 0; }
+.sat-routing-controls select { flex: 0 1 190px; }
+.sat-routing-info { position: relative; }
+.sat-routing-info summary { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; color: var(--ink-soft); list-style: none; cursor: pointer; }
+.sat-routing-info summary::-webkit-details-marker { display: none; }
+.sat-routing-info[open] p { position: absolute; z-index: 4; top: 27px; left: 0; width: min(260px, 65vw); margin: 0; padding: 12px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); box-shadow: 0 8px 20px #0002; }
+.sat-understanding { margin-top: 36px; padding: 24px 0 0; border-top: 1px solid var(--border); animation: sat-enter .35s .2s both; }
+.sat-understanding h2 { margin: 0; font-size: 18px; font-weight: 650; }
+.sat-understanding-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 20px; }
+.sat-understanding h3 { margin: 0; font-size: 13px; }
+.sat-understanding p { color: var(--ink-soft); font-size: 13px; line-height: 1.65; }
+.sat-understanding-grid p { margin-bottom: 0; }
+.sat-understanding .sat-shared-routing { margin: 18px 0 0; font-size: 12px; }
+.sat-understanding details { margin-top: 16px; }
+.sat-understanding summary { width: fit-content; cursor: pointer; color: var(--ink); font-size: 13px; font-weight: 600; }
+.sat-understanding a { display: inline-flex; align-items: center; gap: 5px; color: var(--brand); font-size: 13px; }
+@media (max-width: 850px) { .sat-workspace { grid-template-areas: "toolbar actions" "reading math"; }.sat-toolbar-main { align-items: flex-start; flex-direction: column; gap: 8px; }.sat-workspace .sat-actions { align-content: end; } }
+@media (max-width: 700px) { .sat-overview { grid-template-columns: 1fr; gap: 24px; }.sat-overview-sections { border-left: 0; border-top: 1px solid var(--border); padding: 20px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }.sat-overview-sections .sat-breakdown { border: 0; padding: 0; margin: 0; }.sat-workspace { grid-template-columns: 1fr; grid-template-areas: "toolbar" "reading" "math" "actions"; }.sat-workspace .sat-actions { justify-content: flex-start; }.sat-understanding-grid { grid-template-columns: 1fr; gap: 18px; } }
+@media (max-width: 420px) { .sat-overview-sections { grid-template-columns: 1fr; }.sat-routing-controls select { flex-grow: 1; } }
+@media (prefers-reduced-motion: reduce) { .sat-total-marker { transition: none; }.sat-toolbar-main, .sat-workspace .sat-actions, .sat-understanding { animation: none; } }
+
+/* College Board score bands: six intervals, positioned on a continuous score axis. */
+.sat-chart-legend { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 20px 0 22px; color: var(--ink-soft); font-size: 12px; }
+.sat-chart-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.sat-chart-legend i { flex: none; display: inline-block; width: 14px; height: 12px; }
+.sat-key-score { border-left: 3px solid var(--brand); width: 0 !important; }
+.sat-key-average { border-left: 2px dashed var(--ink-soft); width: 0 !important; }
+.sat-key-bars { border-radius: 3px; background: var(--border-strong); }
+.sat-key-range { border: 1px solid var(--brand); border-radius: 2px; background: color-mix(in srgb, var(--brand) 12%, transparent); }
+.sat-extra .sat-chart-axis-title { margin: 0; font-size: 12px; font-weight: 600; }
+.sat-distribution-chart { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 12px; padding-top: 65px; }
+.sat-distribution-y { display: flex; height: 240px; flex-direction: column; justify-content: space-between; align-items: flex-end; color: var(--ink-soft); font-size: 11px; font-variant-numeric: tabular-nums; transform: translateY(-.5em); }
+.sat-distribution-plot { position: relative; min-width: 0; height: 240px; }
+.sat-distribution-grid { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.sat-distribution-grid span { width: 100%; border-top: 1px solid var(--border); }
+.sat-distribution-grid span:last-child { border-color: var(--border-strong); }
+.sat-distribution-range { position: absolute; z-index: 1; inset-block: 0; background: color-mix(in srgb, var(--brand) 10%, transparent); pointer-events: none; transition: left .2s ease, width .2s ease; }
+.sat-distribution-bars { position: absolute; inset: 0; display: flex; }
+.sat-distribution-bar { position: relative; z-index: 2; flex: 1 1 0; display: flex; align-items: end; min-width: 0; border: 0; border-radius: 0; padding: 0 2px; background: transparent; }
+.sat-distribution-bar:focus-visible { outline-offset: -2px; }
+.sat-distribution-bar-fill { display: block; width: 100%; border-radius: 4px 4px 0 0; background: var(--border-strong); transition: background-color .2s ease; }
+.sat-distribution-bar:hover .sat-distribution-bar-fill, .sat-distribution-bar:focus-visible .sat-distribution-bar-fill, .sat-distribution-bar[aria-pressed="true"] .sat-distribution-bar-fill { background: var(--ink-soft); }
+.sat-distribution-bar.is-current .sat-distribution-bar-fill { background: var(--brand); }
+.sat-distribution-marker { position: absolute; z-index: 3; top: 0; bottom: 0; left: var(--marker-position); pointer-events: none; }
+.sat-distribution-mean { border-left: 2px dashed var(--ink-soft); }
+.sat-distribution-current { border-left: 3px solid var(--brand); transition: left .2s ease; }
+.sat-distribution-marker-label { position: absolute; z-index: 4; left: clamp(min(105px, 50%), var(--marker-position), max(calc(100% - 105px), 50%)); max-width: min(210px, 100%); overflow: hidden; padding: 4px 7px; border-radius: 5px; background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 600; line-height: 1.25; text-align: center; text-overflow: ellipsis; white-space: nowrap; transform: translateX(-50%); pointer-events: none; transition: left .2s ease; }
+.sat-distribution-average-label { top: -58px; border: 1px dashed var(--ink-soft); }
+.sat-distribution-score-label { top: -30px; border: 1px solid var(--brand); color: var(--brand); }
+.sat-distribution-x { position: absolute; top: calc(100% + 10px); left: 0; right: 0; display: flex; justify-content: space-between; color: var(--ink-soft); font-size: 11px; font-variant-numeric: tabular-nums; }
+.sat-extra .sat-distribution-x-title { margin: 32px 0 12px 46px; text-align: center; font-size: 12px; }
+.sat-distribution-tooltip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; min-height: 50px; margin-left: 46px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; color: var(--ink-soft); font-size: 12px; line-height: 1.45; }
+.sat-distribution-tooltip strong { color: var(--ink); }
+.sat-insights-card .sat-stats { align-items: start; gap: 18px; margin-top: 24px; padding-top: 24px; }
+.sat-insights-card .sat-stats strong { font-size: 25px; letter-spacing: -.03em; }
+.sat-insights-card .sat-stats > div:first-child strong { color: var(--brand); font-size: 32px; line-height: 1; }
+.sat-insights-card .sat-stats small { line-height: 1.5; font-variant-numeric: tabular-nums; }
+@media (max-width: 650px) { .sat-distribution-chart { grid-template-columns: 28px minmax(0, 1fr); column-gap: 7px; }.sat-distribution-y, .sat-distribution-plot { height: 185px; }.sat-distribution-x { font-size: 10px; letter-spacing: -.03em; }.sat-distribution-bar { padding-inline: 1px; }.sat-extra .sat-distribution-x-title, .sat-distribution-tooltip { margin-left: 35px; }.sat-insights-card .sat-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }.sat-insights-card .sat-stats > div:first-child { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .sat-distribution-range, .sat-distribution-marker, .sat-distribution-marker-label, .sat-distribution-bar-fill { transition: none; } }
+
+.sat-faq .sat-disclosure { border-bottom: 1px solid var(--border); }
+.sat-disclosure-trigger { display: flex; width: 100%; min-height: 54px; align-items: center; justify-content: space-between; gap: 16px; border: 0; padding: 16px 0; background: transparent; color: var(--ink); text-align: left; font-size: 14px; font-weight: 600; cursor: pointer; }
+.sat-disclosure-chevron { flex: none; display: block; transform-origin: 50% 50%; transition: transform .22s cubic-bezier(.22, 1, .36, 1); }
+.sat-disclosure-trigger[aria-expanded="true"] .sat-disclosure-chevron { transform: rotate(180deg); }
+.sat-disclosure-content { overflow: hidden; }
+.sat-disclosure-content > p:first-child { margin-top: 0; }
+.sat-faq .sat-disclosure-content > p { margin: 0 0 18px; }
+.sat-method .sat-disclosure-trigger { justify-content: flex-start; min-height: 0; padding: 0; }
+.sat-learning-grid .sat-disclosure-trigger { justify-content: flex-start; min-height: 0; padding: 0; }
+.sat-learning-grid .sat-disclosure-content > p:first-child { margin-top: 12px; }
+.sat-method .sat-disclosure-content { padding-top: 0; }
+.sat-method .sat-disclosure-content > p:first-child { margin-top: 16px; }
+@media (prefers-reduced-motion: reduce) { .sat-disclosure-chevron { transition: none; } }

@@ -150,7 +150,7 @@ a:focus-visible, button:focus-visible, input:focus-visible + span {
 .language-option svg { color: var(--brand); }
 @keyframes language-menu-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .language-options { animation: none; } }
-@media (max-width: 1100px) {
+@media (max-width: 1300px) {
   .site-header { height: 65px; }
   .header-inner { grid-template-columns: 1fr auto; }
   .desktop-nav, .header-action { display: none; }
@@ -192,7 +192,7 @@ a:focus-visible, button:focus-visible, input:focus-visible + span {
 :root[data-theme="dark"] .brand-logo-themed .brand-logo-light { opacity: 0; }
 :root[data-theme="dark"] .brand-logo-themed .brand-logo-dark { opacity: 1; }
 
-.desktop-nav { display: flex; gap: clamp(20px, 2.2vw, 28px); }
+.desktop-nav { display: flex; gap: clamp(14px, 1.4vw, 22px); }
 
 .desktop-nav a {
   color: #4e586a;
@@ -1101,7 +1101,7 @@ html.theme-switching .brand-logo-themed .brand-logo-light, html.theme-switching 
 }
 
 /* Shared header proportions and landing-page hero sizing. */
-@media (min-width: 1101px) {
+@media (min-width: 1301px) {
   .header-inner > .brand-logo { width: 192px; }
   .desktop-nav a, .desktop-nav .exams-trigger { font-size: 14.5px; }
   .header-controls .header-action { min-height: 42px; border-radius: 21px; padding: 0 17px; font-size: 13.5px; }
@@ -1170,8 +1170,27 @@ html.theme-switching .brand-logo-themed .brand-logo-light, html.theme-switching 
   .landing-page .equation { font-size: 15px; }
 }
 
-@media (min-width: 1101px) and (max-width: 1300px) {
-  .desktop-nav a, .desktop-nav .exams-trigger { font-size: 14px; }
+/* Tools use the same surface and motion as the exam navigation. */
+.tools-dropdown { position: relative; }
+.tools-menu { position: absolute; z-index: 12; top: calc(100% + 22px); right: -20px; width: 360px; max-width: calc(100vw - 40px); border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--surface); box-shadow: 0 12px 24px rgba(30, 45, 75, .07); }
+.tool-links { display: grid; }
+.tool-link { display: flex; align-items: flex-start; gap: 12px; min-width: 0; border-radius: 8px; padding: 11px 12px; color: var(--ink-soft); transition: color .18s ease, background-color .18s ease; }
+.tool-link > svg { flex: none; margin-top: 2px; }
+.tool-link > span { min-width: 0; }
+.tool-title, .tool-description { display: block; overflow-wrap: anywhere; }
+.tool-title { color: var(--ink); font-size: 13px; font-weight: 650; line-height: 1.4; }
+.tool-description { margin-top: 4px; color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
+.tool-link:hover { background: var(--background-secondary); color: var(--brand); }
+.tool-link:hover .tool-title { color: var(--brand); }
+:root[data-theme="dark"] .tools-menu { background: var(--surface-elevated); box-shadow: 0 12px 24px rgba(0, 0, 0, .16); }
+:root[data-theme="dark"] .tool-link:hover, :root[data-theme="dark"] .tool-link:hover .tool-title { color: var(--accent); }
+@media (max-width: 1300px) {
+  .desktop-nav, .header-action { display: none; }
+  .menu-toggle { display: block; }
+  .mobile-tools .tool-links { padding: 0 0 12px; }
+  .mobile-nav .mobile-tools .tool-link { min-height: 44px; border: 0; padding: 10px 12px; }
+  .mobile-tools summary:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .mobile-tools summary svg { transition: transform .2s cubic-bezier(.22, 1, .36, 1); }
 }
 
 @media (max-width: 820px) {
