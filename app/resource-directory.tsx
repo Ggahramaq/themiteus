@@ -6,13 +6,11 @@ import SiteHeader from "./site-header";
 const descriptions = {
   "revision-notes": {
     dim: "Revision materials to support your DIM Year 9 graduation exam preparation.",
-    "dim-year-11": "Revision materials to support your DIM Year 11 graduation exam preparation.",
     igcse: "Explore subject-specific revision notes for your IGCSE studies.",
     sat: "Build your knowledge for the Digital SAT.",
   },
   "past-papers": {
     dim: "Past papers to support your DIM Year 9 graduation exam preparation.",
-    "dim-year-11": "Past papers to support your DIM Year 11 graduation exam preparation.",
     igcse: "Explore subject-specific past papers for your IGCSE examinations.",
     sat: "Practise and prepare for the Digital SAT.",
   },

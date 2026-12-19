@@ -1,7 +1,30 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Atom, BookOpen, BookOpenText, Calculator, ChartNoAxesCombined, CodeXml, FlaskConical, Languages, Leaf, Lock, type LucideIcon } from "lucide-react";
 import { resourceHref, type ExamGroup, type ResourceType } from "./exam-groups";
 import { Translate } from "./i18n/language";
+
+const subjectIcons: Record<string, LucideIcon> = {
+  french: Languages, "azerbaijan-language": BookOpenText, math: Calculator,
+  maths: Calculator, physics: Atom, chemistry: FlaskConical, biology: Leaf,
+  "computer-science": CodeXml, economics: ChartNoAxesCombined,
+  english: BookOpen, "reading-writing": BookOpenText,
+};
+
+function SubjectCard({ subject, group, type }: { subject: ExamGroup["subjects"][number]; group: ExamGroup; type: ResourceType }) {
+  const Icon = subjectIcons[subject.slug] ?? BookOpen;
+  const available = type === "revision-notes" ? !!subject.revisionNotesAvailable : !!subject.pastPapersAvailable;
+  const content = <>
+    <Icon className="subject-card-icon" size={20} strokeWidth={1.8} aria-hidden="true" />
+    <span className="subject-card-name"><Translate text={subject.name} /></span>
+    <span className="subject-card-footer">
+      <span><Translate text={available ? (type === "revision-notes" ? "View notes" : "View past papers") : "Coming soon"} /></span>
+      {available ? <ArrowRight className="subject-card-arrow" size={16} aria-hidden="true" /> : <Lock size={15} aria-hidden="true" />}
+    </span>
+  </>;
+  return available
+    ? <Link className="subject-card subject-card-available" href={resourceHref(type, group, subject)}>{content}</Link>
+    : <div className="subject-card subject-card-unavailable">{content}</div>;
+}
 
 export default function ExamDirectorySection({ group, type, description }: { group: ExamGroup; type: ResourceType; description?: string }) {
   const id = `directory-${type}-${group.slug}`;
@@ -12,13 +35,9 @@ export default function ExamDirectorySection({ group, type, description }: { gro
       {type === "revision-notes" && !group.subjects.some((subject) => subject.revisionNotesAvailable) && <span className="revision-directory-status"><Translate text="Notes in preparation" /></span>}
       {type === "past-papers" && !group.subjects.some(isAvailable) && <span className="revision-directory-status"><Translate text="Past papers in preparation" /></span>}
     </div>
-    <ul className={`revision-directory-subjects${group.slug === "sat" ? " revision-directory-subjects-short" : ""}`}>
+    <ul className={`subject-card-grid subject-card-grid-${group.slug}`}>
       {group.subjects.filter((subject) => group.slug !== "igcse" || subject.slug !== "geography").map((subject) => <li key={subject.slug}>
-        {isAvailable(subject) ? <Link className="revision-directory-link" href={resourceHref(type, group, subject)}>
-          <span><Translate text={subject.name} /></span><ArrowRight size={16} aria-hidden="true" />
-        </Link> : <span className="revision-directory-unavailable">
-          <Translate text={subject.name} /><span className="revision-directory-sr-only"><Translate text={type === "revision-notes" ? " - notes not yet available" : " - past papers not yet available"} /></span>
-        </span>}
+        <SubjectCard subject={subject} group={group} type={type} />
       </li>)}
     </ul>
   </section>;

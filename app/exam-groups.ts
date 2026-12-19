@@ -4,7 +4,7 @@ import { isSyllabusSubject } from "./past-papers/syllabus-config";
 
 export type ResourceType = "revision-notes" | "past-papers";
 export type ExamSubject = { name: string; slug: string; resourceLabel: string; revisionNotesAvailable?: boolean; pastPapersAvailable?: boolean };
-export type Qualification = "dim" | "dim-year-11" | "sat";
+export type Qualification = "dim" | "sat";
 export type ExamGroup = { name: string; slug: Qualification | "igcse"; subjects: readonly ExamSubject[]; additionalLinks?: readonly { label: string; href: string }[] };
 
 const dimSubjects: readonly ExamSubject[] = [
@@ -15,7 +15,6 @@ const dimSubjects: readonly ExamSubject[] = [
 
 export const examGroups: readonly ExamGroup[] = [
   { name: "DIM Year 9 Graduation Subjects", slug: "dim", subjects: dimSubjects },
-  { name: "DIM Year 11 Graduation Subjects", slug: "dim-year-11", subjects: dimSubjects.map(({ name, slug, resourceLabel }) => ({ name, slug, resourceLabel })) },
   { name: "IGCSE", slug: "igcse", subjects: subjects.map((subject) => ({
     ...subject,
     resourceLabel: subject.name,
