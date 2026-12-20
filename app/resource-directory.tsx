@@ -31,7 +31,7 @@ export default function ResourceDirectory({ type }: { type: ResourceType }) {
         <p className="revision-directory-summary"><Translate text={summary} /></p>
       </header>
       <div className="revision-directory-sections">
-        {examGroups.map((group) => <ExamDirectorySection key={group.slug} group={group} type={type} description={descriptions[type][group.slug]} />)}
+        {examGroups.filter((group) => group.slug !== "sat").map((group) => <ExamDirectorySection key={group.slug} group={group} type={type} description={descriptions[type][group.slug]} />)}
       </div>
     </main>
   </>;

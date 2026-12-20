@@ -1,0 +1,98 @@
+[
+  {
+    "number": 1,
+    "chapter": "1",
+    "title": "Real numbers",
+    "slug": "real-numbers"
+  },
+  {
+    "number": 2,
+    "chapter": "2",
+    "title": "Ratio, proportion and percentages",
+    "slug": "ratio-and-percentages"
+  },
+  {
+    "number": 3,
+    "chapter": "3",
+    "title": "Rational expressions",
+    "slug": "rational-expressions"
+  },
+  {
+    "number": 4,
+    "chapter": "4",
+    "title": "Roots, irrational expressions and indices",
+    "slug": "roots-irrational-expressions-and-indices"
+  },
+  {
+    "number": 5,
+    "chapter": "5",
+    "title": "Measurement, statistics, sets and probability",
+    "slug": "measurement-statistics-sets-and-probability"
+  },
+  {
+    "number": 6,
+    "chapter": "6",
+    "title": "Equations in one variable",
+    "slug": "equations-in-one-variable"
+  },
+  {
+    "number": 7,
+    "chapter": "7",
+    "title": "Simultaneous equations",
+    "slug": "simultaneous-equations"
+  },
+  {
+    "number": 8,
+    "chapter": "8",
+    "title": "Inequalities",
+    "slug": "inequalities"
+  },
+  {
+    "number": 9,
+    "chapter": "9",
+    "title": "Functions and graphs",
+    "slug": "functions"
+  },
+  {
+    "number": 10,
+    "chapter": "10",
+    "title": "Basic geometry",
+    "slug": "geometry-basics"
+  },
+  {
+    "number": 11,
+    "chapter": "11",
+    "title": "Circles",
+    "slug": "circles"
+  },
+  {
+    "number": 12,
+    "chapter": "12",
+    "title": "Triangles",
+    "slug": "triangles"
+  },
+  {
+    "number": 13,
+    "chapter": "13",
+    "title": "Quadrilaterals and polygons",
+    "slug": "quadrilaterals"
+  },
+  {
+    "number": 14,
+    "chapter": "14",
+    "title": "Areas of plane shapes",
+    "slug": "areas"
+  },
+  {
+    "number": 15,
+    "chapter": "15",
+    "title": "Coordinates, motion and similarity",
+    "slug": "coordinates-motion-and-similarity"
+  },
+  {
+    "number": 16,
+    "chapter": "16",
+    "title": "Polyhedra, surface area and volume",
+    "slug": "solids"
+  }
+]

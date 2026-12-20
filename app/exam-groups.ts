@@ -18,7 +18,7 @@ export const examGroups: readonly ExamGroup[] = [
   { name: "IGCSE", slug: "igcse", subjects: subjects.map((subject) => ({
     ...subject,
     resourceLabel: subject.name,
-    revisionNotesAvailable: subject.slug === "physics" || subject.slug === "economics" || subject.slug === "computer-science" || subject.slug === "biology",
+    revisionNotesAvailable: subject.slug === "physics" || subject.slug === "economics" || subject.slug === "computer-science" || subject.slug === "biology" || subject.slug === "french" || subject.slug === "maths" || subject.slug === "chemistry" || subject.slug === "english",
     pastPapersAvailable: isPaperSubject(subject.slug) || isSyllabusSubject(subject.slug),
   })), additionalLinks: [
     { label: "Explore all revision notes", href: "/revision-notes" },

@@ -32,7 +32,8 @@ function math(expression: string): ReactNode {
 }
 function Inline({ text }: { text: string }) {
   const clean = text.replace(/\\\\\(/g, "\\(").replace(/\\\\\)/g, "\\)");
-  return <>{clean.split(/(\*\*[^*]+\*\*|\$[^$\n]+\$|\\\([^]*?\\\)|\*[^*]+\*)/g).map((part, i) =>
+  return <>{clean.split(/(\[[^\]]+\]\((?:https:\/\/[^)]+|\/biology-source-and-coverage-log\.md)\)|\*\*[^*]+\*\*|\$[^$\n]+\$|\\\([^]*?\\\)|\*[^*]+\*)/g).map((part, i) =>
+    /^\[/.test(part) && /\]\(/.test(part) ? <a key={i} href={part.slice(part.indexOf("](") + 2, -1)}>{part.slice(1, part.indexOf("]("))}</a> :
     part.startsWith("**") && part.endsWith("**") ? <strong key={i}><Inline text={part.slice(2, -2)} /></strong> :
     part.startsWith("$") && part.endsWith("$") ? <span key={i}>{math(part.slice(1, -1))}</span> :
     part.startsWith("\\(") && part.endsWith("\\)") ? <span key={i}>{math(part.slice(2, -2))}</span> :
@@ -40,12 +41,12 @@ function Inline({ text }: { text: string }) {
 }
 
 type ListItem = { text: string; children: ListBlock[] };
-type ListBlock = { ordered: boolean; items: ListItem[] };
+type ListBlock = { ordered: boolean; start?: number; items: ListItem[] };
 const listLine = /^(\s*)(?:([*+-])\s+|(\d+)\.\s+)(.*)$/;
 
 function readList(lines: string[], from: number, indent: number): [ListBlock, number] {
   const first = lines[from].match(listLine)!;
-  const block: ListBlock = { ordered: Boolean(first[3]), items: [] };
+  const block: ListBlock = { ordered: Boolean(first[3]), start: first[3] ? Number(first[3]) : undefined, items: [] };
   let i = from;
   while (i < lines.length) {
     const match = lines[i].match(listLine);
@@ -62,23 +63,16 @@ function readList(lines: string[], from: number, indent: number): [ListBlock, nu
 }
 function List({ block }: { block: ListBlock }) {
   const children = block.items.map((item, i) => <li key={i}><Inline text={item.text} />{item.children.map((child, j) => <List key={j} block={child} />)}</li>);
-  return block.ordered ? <ol>{children}</ol> : <ul>{children}</ul>;
+  return block.ordered ? <ol start={block.start}>{children}</ol> : <ul>{children}</ul>;
 }
-function BinomialFigure() {
-  return <figure className="economics-figure"><svg viewBox="0 0 520 140" role="img" aria-label="The scientific name Panthera tigris has the genus Panthera and the specific name tigris">
-    <text x="120" y="50" fontSize="28" fontStyle="italic">Panthera</text><text x="270" y="50" fontSize="28" fontStyle="italic">tigris</text>
-    <path d="M170 58v20 M310 58v20" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    <text x="145" y="110" fontSize="16">Genus</text><text x="265" y="110" fontSize="16">Specific name</text>
-  </svg><figcaption>A binomial name consists of the genus and the specific name.</figcaption></figure>;
-}
-export function NotesContent({ content }: { content: string }) {
+export function NotesContent({ content, diagramDirectory = "biology-new-diagrams" }: { content: string; diagramDirectory?: string }) {
   const lines = content.split("\n"), blocks: ReactNode[] = [];
   for (let i = 0; i < lines.length;) {
     const line = lines[i].trim();
     if (!line || /^-{3,}$/.test(line)) { i++; continue; }
-    const image = line.match(/^!\[([^\]]+)\]\(\/biology-diagrams\/([a-z-]+\.png)\)$/);
+    const image = line.match(/^!\[([^\]]+)\]\(diagrams\/([a-z0-9_-]+\.png)\)$/);
     // Some browser extensions add attributes to images before React hydrates.
-    if (image) { blocks.push(<figure className="biology-diagram" key={i}><img src={`/biology-diagrams/${image[2]}`} alt={image[1]} suppressHydrationWarning /><figcaption>{image[1]}</figcaption></figure>); i++; continue; }
+    if (image) { blocks.push(<figure className="biology-diagram" key={i}><img src={`/${diagramDirectory}/${image[2]}`} alt={image[1]} suppressHydrationWarning /><figcaption>{image[1]}</figcaption></figure>); i++; if (lines[i]?.trim() === `*${image[1]}*`) i++; continue; }
     if (/^\|/.test(line) && /^\|\s*:?-{2,}/.test(lines[i + 1]?.trim() || "")) {
       const rows: string[][] = []; const start = i;
       while (i < lines.length && /^\|/.test(lines[i].trim())) {
@@ -87,8 +81,9 @@ export function NotesContent({ content }: { content: string }) {
       }
       blocks.push(<div className="physics-table-wrap" key={start}><table className="physics-table"><thead><tr>{rows[0].map((cell, n) => <th scope="col" key={n}><Inline text={cell} /></th>)}</tr></thead><tbody>{rows.slice(1).map((row, n) => <tr key={n}>{row.map((cell, j) => <td key={j}><Inline text={cell} /></td>)}</tr>)}</tbody></table></div>); continue;
     }
-    const heading = line.match(/^\*\*([^*]+)\*\*$/);
-    if (heading) { blocks.push(<h2 key={i}>{heading[1]}</h2>); if (heading[1] === "1.2") blocks.push(<BinomialFigure key={`figure-${i}`} />); i++; continue; }
+    const heading = line.match(/^(#{2,3})\s+(.+)$/);
+    if (heading) { blocks.push(heading[1].length === 2 ? <h2 key={i}>{heading[2]}</h2> : <h3 key={i}>{heading[2]}</h3>); i++; continue; }
+    if (line.startsWith("> ")) { const start = i, quote: string[] = []; while (i < lines.length && lines[i].trim().startsWith("> ")) quote.push(lines[i++].trim().slice(2).trim()); blocks.push(<blockquote className="biology-formula" key={start}>{quote.map((text, n) => <p key={n}><Inline text={text} /></p>)}</blockquote>); continue; }
     const list = lines[i].match(listLine);
     if (list) { const [block, next] = readList(lines, i, list[1].length); blocks.push(<List key={i} block={block} />); i = next; continue; }
     blocks.push(<p key={i}><Inline text={line} /></p>); i++;

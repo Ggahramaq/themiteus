@@ -1,0 +1,9 @@
+{
+  "natural-numbers": { "topic": "real-numbers", "section": "1-1" },
+  "fractions-and-decimals": { "topic": "real-numbers", "section": "1-2" },
+  "polynomials": { "topic": "rational-expressions", "section": "3-1" },
+  "factorisation": { "topic": "rational-expressions", "section": "3-2" },
+  "roots-and-exponents": { "topic": "roots-irrational-expressions-and-indices", "section": "4-1" },
+  "equations": { "topic": "equations-in-one-variable", "section": "6-1" },
+  "sets": { "topic": "measurement-statistics-sets-and-probability", "section": "5-3" }
+}

@@ -1,57 +1,64 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
+// Generate chapter and complete-subject PDFs from the same renderer as the reader.
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const crypto = require('node:crypto');
-const { spawn } = require('node:child_process');
+const ts = require('typescript');
+const React = require('react');
+const { renderToStaticMarkup } = require('react-dom/server');
+const { spawnSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const root = path.resolve(__dirname, '..');
-const dir = path.join(root, 'public/dim-mathematics-pdfs');
+const output = process.env.DIM_MATH_PDF_OUTPUT ? path.resolve(process.env.DIM_MATH_PDF_OUTPUT) : path.join(root, 'public/dim-mathematics-pdfs');
+const topics = require('../app/revision-notes/dim/math/topics.json');
 const notes = require('../app/revision-notes/dim/math/notes.json');
-const inventory = require('../app/revision-notes/dim/math/image-inventory.json');
-const titles = ['Natural numbers, factors, HCF and LCM','Fractions, decimals and work rates','Ratio, proportion, percentages and mixtures','Real numbers and standard form','Algebraic expressions and polynomials','Factorisation and completing the square','Roots, surds and exponents','Equations in one variable','Simultaneous equations','Inequalities and intervals','Sets and probability','Functions and graphs','Basic geometry and angles','Circles','Triangles and right-triangle trigonometry','Quadrilaterals and polygons','Areas of plane shapes','Volume and surface area'];
-const slugs = Object.keys(notes);
-const manifestFile = path.join(dir, 'manifest.json');
-function sourceHash() {
+const inputs = ['app/revision-notes/dim/math/notes.json', 'app/revision-notes/dim/math/topics.json', 'app/revision-notes/dim/math/notes-content.tsx', 'app/revision-notes/dim/math/notes.css', 'app/revision-notes/physics/physics.css', 'app/fonts/geist-latin.woff2', 'scripts/economics-pdf.css', 'scripts/generate-dim-mathematics-pdfs.cjs', 'public/assets/themiteus-prep-logo-dark.png', ...fs.readdirSync(path.join(root, 'public/dim-math-new-diagrams')).filter(f => f.endsWith('.png')).sort().map(f => `public/dim-math-new-diagrams/${f}`)];
+function digest() {
   const hash = crypto.createHash('sha256');
-  for (const file of ['app/revision-notes/dim/math/notes.json', 'app/revision-notes/dim/math/image-inventory.json', 'scripts/generate-dim-mathematics-pdfs.cjs', 'public/dim-mathematics-pdfs/full-subject.pdf', ...slugs.map(slug => `app/revision-notes/dim/math/source/${slug}.md`), ...inventory.map(item => `public/${item.asset}`)]) {
-    const content = fs.readFileSync(path.join(root, file));
-    hash.update(file).update(/\.(?:json|cjs|md)$/.test(file) ? content.toString('utf8').replace(/\r\n/g, '\n') : content);
-  }
+  for (const file of inputs) { const data = fs.readFileSync(path.join(root, file)); hash.update(file).update(/\.(?:json|tsx|css|cjs)$/.test(file) ? data.toString('utf8').replace(/\r\n/g, '\n') : data); }
   return hash.digest('hex');
 }
-function verify() {
-  const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
-  if (manifest.sourceHash !== sourceHash() || slugs.length !== 18) throw Error('Mathematics PDFs are out of date.');
-  for (const slug of slugs) {
-    if (fs.readFileSync(path.join(root, `app/revision-notes/dim/math/source/${slug}.md`), 'utf8').replace(/\r\n/g, '\n') !== notes[slug].html) throw Error(`Rendered chapter is out of date: ${slug}. Run node scripts/build-dim-mathematics-notes.cjs --from-chapters.`);
-    const bytes = fs.readFileSync(path.join(dir, `${slug}.pdf`));
-    if (bytes.length < 5000 || bytes.subarray(0, 5).toString() !== '%PDF-' || !bytes.subarray(-1024).includes(Buffer.from('%%EOF'))) throw Error(`Invalid PDF: ${slug}`);
-    const pdfImages = (bytes.toString('latin1').match(/\/Subtype\s*\/Image\b/g) || []).length;
-    if (pdfImages !== notes[slug].images) throw Error(`PDF diagram count differs for ${slug}: ${pdfImages} rather than ${notes[slug].images}.`);
+function check() {
+  let manifest; try { manifest = JSON.parse(fs.readFileSync(path.join(output, 'manifest.json'), 'utf8')); } catch { throw Error('DIM Mathematics PDFs are missing. Run npm run pdf:dim-mathematics.'); }
+  if (manifest.sourceHash !== digest() || manifest.count !== topics.length) throw Error('DIM Mathematics PDFs are out of date. Run npm run pdf:dim-mathematics.');
+  for (const slug of [...topics.map(topic => topic.slug), 'full-subject']) {
+    let data; try { data = fs.readFileSync(path.join(output, slug + '.pdf')); } catch { throw Error(`Missing DIM Mathematics PDF: ${slug}`); }
+    if (data.length < 5000 || data.subarray(0, 5).toString() !== '%PDF-' || !data.subarray(-1024).includes(Buffer.from('%%EOF'))) throw Error(`Invalid PDF: ${slug}`);
   }
-  console.log('18 DIM Mathematics PDFs and source images verified.');
+  console.log(`${topics.length} DIM Mathematics chapter PDFs and the complete-subject PDF verified.`);
 }
-if (process.argv.includes('--check')) { verify(); return; }
-const chrome = [process.env.CHROME_PATH, 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', '/usr/bin/chromium', '/usr/bin/google-chrome'].find(file => file && fs.existsSync(file));
+if (process.argv.includes('--check')) { try { check(); } catch (error) { console.error(error.message); process.exitCode = 1; } return; }
+require.extensions['.tsx'] = (module, filename) => module._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2020 } }).outputText, filename);
+const { NotesContent } = require('../app/revision-notes/dim/math/notes-content.tsx');
+const css = fs.readFileSync(path.join(root, 'scripts/economics-pdf.css'), 'utf8').replace('IGCSE ECONOMICS', 'DIM YEAR 9 MATHEMATICS') + fs.readFileSync(path.join(root, 'app/revision-notes/physics/physics.css'), 'utf8') + fs.readFileSync(path.join(root, 'app/revision-notes/dim/math/notes.css'), 'utf8') + '.dim-math-supplied-diagram img{max-height:180mm}.dim-math-supplied-diagram figcaption{color:#667085}.dim-complete-topic{break-before:page}.dim-complete-topic h1{break-after:avoid}';
+const font = fs.readFileSync(path.join(root, 'app/fonts/geist-latin.woff2')).toString('base64');
+const logo = fs.readFileSync(path.join(root, 'public/assets/themiteus-prep-logo-dark.png')).toString('base64');
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function article(note) {
+  return renderToStaticMarkup(React.createElement(NotesContent, { content: note.content })).replace(/\/dim-math-new-diagrams\/([a-z0-9_-]+\.png)/g, (_, filename) => `data:image/png;base64,${fs.readFileSync(path.join(root, 'public/dim-math-new-diagrams', filename)).toString('base64')}`);
+}
+function html(title, subtitle, body) {
+  const safeTitle = esc(title), safeSubtitle = esc(subtitle);
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${safeTitle} | DIM Year 9 Mathematics | Themiteus Prep</title><style>@font-face{font-family:Geist;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:100 900}:root{--brand:#3455e8}${css}</style></head><body><section class="cover"><div class="cover-brand"><img src="data:image/png;base64,${logo}" alt="Themiteus Prep"></div><div class="cover-rule"></div><p class="cover-kicker">DIM Year 9 Mathematics · 2027</p><h1>${safeTitle}</h1><p class="cover-subtitle">${safeSubtitle}</p><div class="cover-bottom"><span>Understand the concepts. Master the exam.</span><span>themiteus.study</span></div></section><main>${body}</main></body></html>`;
+}
+const chrome = [process.env.CHROME_PATH, 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome'].find(file => file && fs.existsSync(file));
 if (!chrome) throw Error('Chrome or Chromium is required; set CHROME_PATH.');
-fs.mkdirSync(dir, { recursive: true });
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'dim-mathematics-pdf-'));
-const css = `@page { size:A4; margin:18mm 16mm; @bottom-right { content: counter(page); color:#68748a; font:9pt Arial; } }
-* { box-sizing:border-box; } body { font:10pt/1.5 Arial,sans-serif; color:#222b3c; } h1,h2,h3 { color:#17213b; line-height:1.25; break-after:avoid; } h1 { font-size:21pt; } h2 { font-size:16pt; margin-top:22pt; } h3 { font-size:12pt; margin-top:16pt; } p { margin:8pt 0; orphans:3; widows:3; } li { margin:3pt 0; } a { color:#3455e8; } blockquote { border:0.5pt solid #c8ceda; border-left:3pt solid #3455e8; background:#f3f5fc; padding:4pt 10pt; margin:10pt 0; break-inside:avoid; } table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:8.5pt; line-height:1.35; } th,td { border:.5pt solid #c8ceda; padding:5pt; text-align:left; vertical-align:top; overflow-wrap:anywhere; } th { background:#eef1fc; } thead { display:table-header-group; } tr { break-inside:avoid; } figure { margin:12pt 0; padding:7pt; border:.5pt solid #c8ceda; width:fit-content; max-width:100%; break-inside:avoid; } figure img { display:block; max-width:100%; width:auto; max-height:135mm; height:auto; } figcaption { margin-top:5pt; font-size:9pt; color:#58657a; } math[display=block] { display:block; margin:.5em 0; font-size:1.1em; } .brand { color:#3455e8; font-size:9pt; } html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }`;
-function printOne(index) {
-  return new Promise((resolve, reject) => {
-    const slug = slugs[index], out = path.join(dir, `${slug}.pdf`);
-    const html = notes[slug].html.replace(/src="\/(images\/[^\"]+)"/g, (_, asset) => `src="${pathToFileURL(path.join(root, 'public', asset)).href}"`);
-    const file = path.join(temp, `${slug}.html`);
-    fs.writeFileSync(file, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${titles[index]}</title><style>${css}</style></head><body><p class="brand">Themiteus Prep · DIM Year 9 · Mathematics</p><h1>${titles[index]}</h1>${html}</body></html>`);
-    const child = spawn(chrome, ['--headless=new','--disable-gpu','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-pdf-header-footer',`--user-data-dir=${path.join(temp, `profile-${index}`)}`,`--print-to-pdf=${out}`,pathToFileURL(file).href], { windowsHide:true, stdio:'ignore' });
-    child.on('error', reject);
-    child.on('exit', code => code === 0 && fs.existsSync(out) ? resolve() : reject(Error(`PDF generation failed for ${slug}: ${code}`)));
-  });
+fs.mkdirSync(output, { recursive: true });
+function print(slug, document) {
+  const file = path.join(temp, 'note.html'), pdf = path.join(output, slug + '.pdf');
+  fs.writeFileSync(file, document);
+  const result = spawnSync(chrome, ['--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage', '--no-first-run', '--no-pdf-header-footer', '--user-data-dir=' + path.join(temp, 'profile'), '--print-to-pdf=' + pdf, pathToFileURL(file).href], { encoding: 'utf8', timeout: 120000, windowsHide: true });
+  if (result.error || result.status !== 0 || !fs.existsSync(pdf)) throw Error(`PDF generation failed for ${slug}: ${result.error || result.stderr}`);
 }
-(async () => {
-  for (let i = 0; i < slugs.length; i += 2) { await Promise.all([printOne(i), ...(i + 1 < slugs.length ? [printOne(i + 1)] : [])]); console.log(`Printed ${Math.min(i + 2, slugs.length)}/${slugs.length}`); }
-  fs.writeFileSync(manifestFile, JSON.stringify({ sourceHash:sourceHash(), count:slugs.length }, null, 2) + '\n');
-  verify();
-})().catch(error => { console.error(error); process.exitCode = 1; });
+const articles = notes.map((note, i) => { if (note.slug !== topics[i].slug) throw Error(`Topic and note mismatch: ${note.slug}`); return article(note); });
+for (let i = 0; i < topics.length; i++) {
+  const topic = topics[i];
+  print(topic.slug, html(topic.title, `Topic ${topic.number} revision notes`, `<header class="article-header"><p class="eyebrow">Mathematics / Topic ${topic.number}</p><h1>${esc(topic.title)}</h1></header>${articles[i]}`));
+  console.log(`${i + 1}/${topics.length} ${topic.title}`);
+}
+const complete = topics.map((topic, i) => `<section class="dim-complete-topic"><h1>Topic ${topic.number}. ${esc(topic.title)}</h1>${articles[i]}</section>`).join('');
+print('full-subject', html('Mathematics revision notes', 'Complete subject · 2027', complete));
+fs.writeFileSync(path.join(output, 'manifest.json'), JSON.stringify({ sourceHash: digest(), count: topics.length }, null, 2) + '\n');
+check();

@@ -1,0 +1,56 @@
+[
+  {
+    "number": 1,
+    "chapter": 1,
+    "title": "Number",
+    "slug": "number"
+  },
+  {
+    "number": 2,
+    "chapter": 2,
+    "title": "Algebra and graphs",
+    "slug": "algebra-and-graphs"
+  },
+  {
+    "number": 3,
+    "chapter": 3,
+    "title": "Coordinate geometry",
+    "slug": "coordinate-geometry"
+  },
+  {
+    "number": 4,
+    "chapter": 4,
+    "title": "Geometry",
+    "slug": "geometry"
+  },
+  {
+    "number": 5,
+    "chapter": 5,
+    "title": "Mensuration",
+    "slug": "mensuration"
+  },
+  {
+    "number": 6,
+    "chapter": 6,
+    "title": "Trigonometry",
+    "slug": "trigonometry"
+  },
+  {
+    "number": 7,
+    "chapter": 7,
+    "title": "Transformations and vectors",
+    "slug": "transformations-and-vectors"
+  },
+  {
+    "number": 8,
+    "chapter": 8,
+    "title": "Probability",
+    "slug": "probability"
+  },
+  {
+    "number": 9,
+    "chapter": 9,
+    "title": "Statistics",
+    "slug": "statistics"
+  }
+]

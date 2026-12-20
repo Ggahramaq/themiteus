@@ -1,5 +1,5 @@
 import { Translate } from "../../../i18n/language";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { DownloadPdf } from "../../economics/download-pdf";
@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
 }
 export default async function Page({ params }: { params: Promise<{ topic: string }> }) {
   const { topic } = await params;
+  if (topic === "protein-synthesis") redirect(`${basePath}/cell-division-and-inheritance`);
   const index = topics.findIndex(item => item.slug === topic);
   if (index < 0) notFound();
   const note = topics[index], previous = topics[index - 1], next = topics[index + 1];

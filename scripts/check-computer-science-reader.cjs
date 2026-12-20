@@ -10,32 +10,35 @@ require.extensions['.tsx'] = (module, filename) => module._compile(ts.transpileM
 const { NotesContent } = require(path.join(root, 'app/revision-notes/computer-science/notes-content.tsx'));
 const notes = require(path.join(root, 'app/revision-notes/computer-science/notes.json'));
 const topics = require(path.join(root, 'app/revision-notes/computer-science/topics.json'));
-const source = fs.readFileSync(path.join(root, 'app/revision-notes/computer-science/source-notes.md'), 'utf8');
-const sections = [...source.matchAll(/^## (\d+)\. .+$/gm)];
-assert.equal(sections.length, 6);
+const source = fs.readFileSync(path.join(root, 'app/revision-notes/computer-science/new-source.md'), 'utf8');
+const headings = [...source.matchAll(/^# Topic (\d+)\. (.+)$/gm)];
+assert.equal(headings.length, 10);
 assert.equal(notes.length, topics.length);
 assert.deepEqual(notes.map(n => n.slug), topics.map(t => t.slug));
-const found = new Set();
+let figures = 0, fences = 0;
 for (let i = 0; i < notes.length; i++) {
   const note = notes[i], html = renderToStaticMarkup(React.createElement(NotesContent, { content: note.content }));
-  if (i < 6) {
-    const chapter = source.slice(sections[i].index, sections[i + 1]?.index ?? source.length);
-    const headings = [...chapter.matchAll(/^### (.+)$/gm)].map(m => m[1]);
-    for (const heading of headings) assert.ok(note.content.includes(`### ${heading}`), `${note.slug}: missing ${heading}`);
-    const tableCount = (chapter.match(/^\|[^\n]*\n\|\s*:?-{2,}/gm) || []).length;
-    assert.equal((html.match(/<table/g) || []).length, tableCount, `${note.slug}: table count`);
+  const expected = source.slice(headings[i].index + headings[i][0].length, headings[i + 1]?.index ?? source.length).trim();
+  assert.ok(note.content.endsWith(expected), `${note.slug}: source content differs`);
+  const images = [...note.content.matchAll(/!\[([^\n]+)\]\(cs_diagrams\/([a-z0-9_-]+\.png)\)/g)];
+  for (const [, alt, filename] of images) {
+    assert.ok(alt.trim());
+    assert.ok(fs.existsSync(path.join(root, 'public/cs_diagrams', filename)), `Missing ${filename}`);
+    assert.ok(html.includes(`src="/cs_diagrams/${filename}"`), `Missing rendered ${filename}`);
   }
-  for (const match of note.content.matchAll(/!\[([^\]]+)\]\((?:\/)?computer-science-diagrams\/([a-z-]+\.png)\)/g)) {
-    assert.ok(match[1].trim());
-    assert.ok(fs.existsSync(path.join(root, 'public/computer-science-diagrams', match[2])));
-    assert.ok(html.includes(`/computer-science-diagrams/${match[2]}`));
-    found.add(match[2]);
-  }
-  if (note.slug === 'data-representation') { assert.ok(html.includes('10100001')); assert.ok(html.includes('cs-calculation')); }
-  if (note.slug === 'algorithm-design-and-problem-solving') { assert.ok(html.includes('<pre')); assert.ok(html.includes('OUTPUT')); assert.ok(html.includes('←')); }
+  figures += images.length;
+  const codeBlocks = (note.content.match(/^\s*```/gm) || []).length / 2;
+  assert.equal((html.match(/<pre class="cs-code"/g) || []).length, codeBlocks, `${note.slug}: code block count`);
+  fences += codeBlocks;
+  const tableCount = (note.content.match(/^\s*\|[^\n]*\n\s*\|\s*:?-{2,}/gm) || []).length;
+  assert.equal((html.match(/<table/g) || []).length, tableCount, `${note.slug}: table count`);
+  assert.ok(fs.existsSync(path.join(root, 'public/computer-science-pdfs', note.slug + '.pdf')), `Missing PDF: ${note.slug}`);
 }
-assert.equal(found.size, 7);
-const escaped = renderToStaticMarkup(React.createElement(NotesContent, { content: '### Example\n<script>alert(1)</script>' }));
-assert.ok(!escaped.includes('<script>'));
-assert.ok(escaped.includes('&lt;script&gt;'));
-console.log(`Verified ${notes.length} topic mappings, ${found.size} diagram paths, source headings and tables, sample calculations and pseudocode, and safe text rendering.`);
+assert.equal(figures, 63);
+assert.equal(fences, 23);
+const code = renderToStaticMarkup(React.createElement(NotesContent, { content: '## Example\n\n12. **Example**\n\n    ```text\n    IF x = 1 THEN\n        OUTPUT x\n    ENDIF\n    ```' }));
+assert.ok(code.includes('<ol start="12">'));
+assert.ok(code.includes('IF x = 1 THEN\n    OUTPUT x\nENDIF'));
+const escaped = renderToStaticMarkup(React.createElement(NotesContent, { content: '## Example\n<script>alert(1)</script>' }));
+assert.ok(!escaped.includes('<script>') && escaped.includes('&lt;script&gt;'));
+console.log(`Verified ${notes.length} topics, ${figures} diagrams, ${fences} pseudocode blocks, tables, numbering and PDFs.`);

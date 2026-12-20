@@ -1,0 +1,38 @@
+[
+  {
+    "number": 1,
+    "chapter": 1,
+    "title": "Listening — Paper 1",
+    "slug": "listening"
+  },
+  {
+    "number": 2,
+    "chapter": 2,
+    "title": "Reading — Paper 2",
+    "slug": "reading"
+  },
+  {
+    "number": 3,
+    "chapter": 3,
+    "title": "Writing — Paper 4",
+    "slug": "writing"
+  },
+  {
+    "number": 4,
+    "chapter": 4,
+    "title": "Speaking — Paper 3",
+    "slug": "speaking"
+  },
+  {
+    "number": 5,
+    "chapter": 5,
+    "title": "Shared vocabulary — syllabus areas A–E",
+    "slug": "vocabulary"
+  },
+  {
+    "number": 6,
+    "chapter": 6,
+    "title": "Shared grammar — syllabus reference",
+    "slug": "grammar"
+  }
+]

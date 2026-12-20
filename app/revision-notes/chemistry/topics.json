@@ -1,0 +1,74 @@
+[
+  {
+    "number": 1,
+    "chapter": 1,
+    "title": "States of matter",
+    "slug": "states-of-matter"
+  },
+  {
+    "number": 2,
+    "chapter": 2,
+    "title": "Atoms, elements and compounds",
+    "slug": "atoms-elements-and-compounds"
+  },
+  {
+    "number": 3,
+    "chapter": 3,
+    "title": "Stoichiometry",
+    "slug": "stoichiometry"
+  },
+  {
+    "number": 4,
+    "chapter": 4,
+    "title": "Electrochemistry",
+    "slug": "electrochemistry"
+  },
+  {
+    "number": 5,
+    "chapter": 5,
+    "title": "Chemical energetics",
+    "slug": "chemical-energetics"
+  },
+  {
+    "number": 6,
+    "chapter": 6,
+    "title": "Chemical reactions",
+    "slug": "chemical-reactions"
+  },
+  {
+    "number": 7,
+    "chapter": 7,
+    "title": "Acids, bases and salts",
+    "slug": "acids-bases-and-salts"
+  },
+  {
+    "number": 8,
+    "chapter": 8,
+    "title": "The Periodic Table",
+    "slug": "periodic-table"
+  },
+  {
+    "number": 9,
+    "chapter": 9,
+    "title": "Metals",
+    "slug": "metals"
+  },
+  {
+    "number": 10,
+    "chapter": 10,
+    "title": "Chemistry of the environment",
+    "slug": "chemistry-of-the-environment"
+  },
+  {
+    "number": 11,
+    "chapter": 11,
+    "title": "Organic chemistry",
+    "slug": "organic-chemistry"
+  },
+  {
+    "number": 12,
+    "chapter": 12,
+    "title": "Experimental techniques and chemical analysis",
+    "slug": "experimental-techniques-and-chemical-analysis"
+  }
+]

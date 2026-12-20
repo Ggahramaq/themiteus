@@ -1,3 +1,5 @@
 .physics-supplied-diagram { max-width: 100%; width: fit-content; margin: 2rem auto; text-align: center; break-inside: avoid; }
 .physics-supplied-diagram img { display: block; max-width: 100%; height: auto; object-fit: contain; background: white; border-radius: 6px; }
 .physics-supplied-diagram figcaption { margin-top: .6rem; color: var(--muted); font-size: .9em; }
+.physics-new-formula { margin: 1.5rem 0; padding: 1rem 1.25rem; border-left: 3px solid var(--brand); border-radius: 0 8px 8px 0; background: var(--surface-accent); }
+.physics-new-formula p { margin: .25rem 0; }

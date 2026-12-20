@@ -1,13 +1,15 @@
 import { Translate } from "../../../i18n/language";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { DownloadPdf } from "../../economics/download-pdf";
 import { NotesContent } from "../notes-content";
 import { basePath, topics } from "../data";
 import notes from "../notes.json";
+import legacyData from "../legacy.json";
 
-export function generateStaticParams() { return topics.map(({ slug }) => ({ topic: slug })); }
+const legacy: Record<string, { topic: string; section: string }> = legacyData;
+export function generateStaticParams() { return [...topics.map(({ slug }) => ({ topic: slug })), ...Object.keys(legacy).map((topic) => ({ topic }))]; }
 export async function generateMetadata({ params }: { params: Promise<{ topic: string }> }) {
   const { topic } = await params;
   const note = topics.find((item) => item.slug === topic);
@@ -15,6 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
 }
 export default async function Page({ params }: { params: Promise<{ topic: string }> }) {
   const { topic } = await params;
+  if (legacy[topic]) redirect(`${basePath}/${legacy[topic].topic}#subtopic-${legacy[topic].section}`);
   const index = topics.findIndex((item) => item.slug === topic);
   if (index < 0) notFound();
   const note = topics[index], previous = topics[index - 1], next = topics[index + 1];

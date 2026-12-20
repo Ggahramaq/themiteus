@@ -1,176 +1,38 @@
 [
   {
-    "title": "The Basic Economic Problem",
-    "slug": "the-basic-economic-problem",
+    "number": 1,
     "chapter": "1",
-    "number": 1
+    "title": "The basic economic problem",
+    "slug": "basic-economic-problem"
   },
   {
-    "title": "Factors of Production",
-    "slug": "factors-of-production",
+    "number": 2,
     "chapter": "2",
-    "number": 2
+    "title": "The allocation of resources",
+    "slug": "allocation-of-resources"
   },
   {
-    "title": "Opportunity Cost",
-    "slug": "opportunity-cost",
+    "number": 3,
     "chapter": "3",
-    "number": 3
+    "title": "Microeconomic decision-makers",
+    "slug": "microeconomic-decision-makers"
   },
   {
-    "title": "Production Possibility Curves",
-    "slug": "production-possibility-curves",
+    "number": 4,
     "chapter": "4",
-    "number": 4
+    "title": "Government and the macroeconomy",
+    "slug": "government-and-the-macroeconomy"
   },
   {
-    "title": "Microeconomics and Macroeconomics",
-    "slug": "microeconomics-and-macroeconomics",
+    "number": 5,
     "chapter": "5",
-    "number": 5
+    "title": "Economic development",
+    "slug": "economic-development"
   },
   {
-    "title": "The Role of Markets in Allocating Resources",
-    "slug": "the-role-of-markets-in-allocating-resources",
+    "number": 6,
     "chapter": "6",
-    "number": 6
-  },
-  {
-    "title": "Demand",
-    "slug": "demand",
-    "chapter": "7",
-    "number": 7
-  },
-  {
-    "title": "Supply",
-    "slug": "supply",
-    "chapter": "8",
-    "number": 8
-  },
-  {
-    "title": "Price Determination",
-    "slug": "price-determination",
-    "chapter": "9",
-    "number": 9
-  },
-  {
-    "title": "Price Changes",
-    "slug": "price-changes",
-    "chapter": "10",
-    "number": 10
-  },
-  {
-    "title": "Price Elasticity of Demand",
-    "slug": "price-elasticity-of-demand",
-    "chapter": "11",
-    "number": 11
-  },
-  {
-    "title": "Price Elasticity of Supply",
-    "slug": "price-elasticity-of-supply",
-    "chapter": null,
-    "number": 12
-  },
-  {
-    "title": "Market Economic System",
-    "slug": "market-economic-system",
-    "chapter": null,
-    "number": 13
-  },
-  {
-    "title": "Market Failure",
-    "slug": "market-failure",
-    "chapter": "14",
-    "number": 14
-  },
-  {
-    "title": "Mixed Economic System",
-    "slug": "mixed-economic-system",
-    "chapter": null,
-    "number": 15
-  },
-  {
-    "title": "Money and Banking",
-    "slug": "money-and-banking",
-    "chapter": "16",
-    "number": 16
-  },
-  {
-    "title": "Workers",
-    "slug": "workers",
-    "chapter": "18",
-    "number": 17
-  },
-  {
-    "title": "Trade Unions",
-    "slug": "trade-unions",
-    "chapter": "19",
-    "number": 18
-  },
-  {
-    "title": "Firms",
-    "slug": "firms",
-    "chapter": "20",
-    "number": 19
-  },
-  {
-    "title": "Firms and Production",
-    "slug": "firms-and-production",
-    "chapter": null,
-    "number": 20
-  },
-  {
-    "title": "Firms, Costs, Revenue, Objectives",
-    "slug": "firms-costs-revenue-objectives",
-    "chapter": null,
-    "number": 21
-  },
-  {
-    "title": "Market Structure",
-    "slug": "market-structure",
-    "chapter": null,
-    "number": 22
-  },
-  {
-    "title": "Households",
-    "slug": "households",
-    "chapter": "17",
-    "number": 23
-  },
-  {
-    "title": "The Role of Government",
-    "slug": "the-role-of-government",
-    "chapter": "24",
-    "number": 24
-  },
-  {
-    "title": "Macroeconomic Aims of State",
-    "slug": "macroeconomic-aims-of-state",
-    "chapter": null,
-    "number": 25
-  },
-  {
-    "title": "Fiscal Policy",
-    "slug": "fiscal-policy",
-    "chapter": "26",
-    "number": 26
-  },
-  {
-    "title": "Monetary Policy",
-    "slug": "monetary-policy",
-    "chapter": "27",
-    "number": 27
-  },
-  {
-    "title": "Supply-Side Policies",
-    "slug": "supply-side-policies",
-    "chapter": "28",
-    "number": 28
-  },
-  {
-    "title": "Economic Growth",
-    "slug": "economic-growth",
-    "chapter": "29",
-    "number": 29
+    "title": "International trade and globalisation",
+    "slug": "international-trade-and-globalisation"
   }
 ]

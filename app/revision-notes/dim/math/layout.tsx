@@ -4,6 +4,7 @@ import ReaderShell from "../../economics/reader-shell";
 import "../../economics/reader.css";
 import "../azerbaijan-language/notes.css";
 import "./notes.css";
+import "../../physics/physics.css";
 import { basePath, topics } from "./data";
 
 export default function Layout({ children }: { children: React.ReactNode }) {

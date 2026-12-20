@@ -2,25 +2,25 @@
   {
     "number": 1,
     "chapter": 1,
-    "title": "Characteristics and Classification of Living Organisms",
+    "title": "Characteristics and classification of living organisms",
     "slug": "characteristics-and-classification-of-living-organisms"
   },
   {
     "number": 2,
     "chapter": 2,
-    "title": "Cells and Organisation",
+    "title": "Organisation of the organism",
     "slug": "cells-and-organisation"
   },
   {
     "number": 3,
     "chapter": 3,
-    "title": "Movement into and out of Cells",
+    "title": "Movement into and out of cells",
     "slug": "movement-into-and-out-of-cells"
   },
   {
     "number": 4,
     "chapter": 4,
-    "title": "Biological Molecules",
+    "title": "Biological molecules",
     "slug": "biological-molecules"
   },
   {
@@ -32,79 +32,103 @@
   {
     "number": 6,
     "chapter": 6,
-    "title": "Plant Nutrition and Photosynthesis",
+    "title": "Plant nutrition",
     "slug": "plant-nutrition-and-photosynthesis"
   },
   {
     "number": 7,
     "chapter": 7,
-    "title": "Human Nutrition",
+    "title": "Human nutrition",
     "slug": "human-nutrition"
   },
   {
     "number": 8,
     "chapter": 8,
-    "title": "Transport in Plants",
+    "title": "Transport in plants",
     "slug": "transport-in-plants"
   },
   {
     "number": 9,
     "chapter": 9,
-    "title": "Transport in Humans",
+    "title": "Transport in animals",
     "slug": "transport-in-humans"
   },
   {
     "number": 10,
     "chapter": 10,
-    "title": "Disease and Immunity",
+    "title": "Diseases and immunity",
     "slug": "disease-and-immunity"
   },
   {
     "number": 11,
     "chapter": 11,
-    "title": "Respiration and Gas Exchange",
+    "title": "Gas exchange in humans",
     "slug": "respiration-and-gas-exchange"
   },
   {
     "number": 12,
     "chapter": 12,
-    "title": "Coordination and Response",
-    "slug": "coordination-and-response"
+    "title": "Respiration",
+    "slug": "respiration"
   },
   {
     "number": 13,
     "chapter": 13,
-    "title": "Excretion and Homeostasis",
+    "title": "Excretion in humans",
     "slug": "excretion-and-homeostasis"
   },
   {
     "number": 14,
     "chapter": 14,
-    "title": "Reproduction",
-    "slug": "reproduction"
+    "title": "Coordination and response",
+    "slug": "coordination-and-response"
   },
   {
     "number": 15,
-    "chapter": null,
-    "title": "Drugs and Antibiotics",
+    "chapter": 15,
+    "title": "Drugs",
     "slug": "drugs-and-antibiotics"
   },
   {
     "number": 16,
-    "chapter": null,
-    "title": "Cell Division and Inheritance",
-    "slug": "cell-division-and-inheritance"
+    "chapter": 16,
+    "title": "Reproduction",
+    "slug": "reproduction"
   },
   {
     "number": 17,
-    "chapter": null,
-    "title": "Protein Synthesis",
-    "slug": "protein-synthesis"
+    "chapter": 17,
+    "title": "Inheritance",
+    "slug": "cell-division-and-inheritance"
   },
   {
     "number": 18,
-    "chapter": 17,
-    "title": "Variation and Selection",
+    "chapter": 18,
+    "title": "Variation and selection",
     "slug": "variation-and-selection"
+  },
+  {
+    "number": 19,
+    "chapter": 19,
+    "title": "Organisms and their environment",
+    "slug": "organisms-and-their-environment"
+  },
+  {
+    "number": 20,
+    "chapter": 20,
+    "title": "Human influences on ecosystems",
+    "slug": "human-influences-on-ecosystems"
+  },
+  {
+    "number": 21,
+    "chapter": 21,
+    "title": "Biotechnology and genetic modification",
+    "slug": "biotechnology-and-genetic-modification"
+  },
+  {
+    "number": 22,
+    "chapter": 22,
+    "title": "Practical skills (Paper 5 / Paper 6)",
+    "slug": "practical-skills"
   }
 ]

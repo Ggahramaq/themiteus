@@ -2,13 +2,13 @@
   {
     "number": 1,
     "chapter": "1",
-    "title": "Data Representation",
+    "title": "Data representation",
     "slug": "data-representation"
   },
   {
     "number": 2,
     "chapter": "2",
-    "title": "Data Transmission",
+    "title": "Data transmission",
     "slug": "data-transmission"
   },
   {
@@ -26,19 +26,37 @@
   {
     "number": 5,
     "chapter": "5",
-    "title": "The Internet and Its Uses",
+    "title": "The internet and its uses",
     "slug": "the-internet-and-its-uses"
   },
   {
     "number": 6,
     "chapter": "6",
-    "title": "Automated and Emerging Technologies",
+    "title": "Automated and emerging technologies",
     "slug": "automated-and-emerging-technologies"
   },
   {
     "number": 7,
     "chapter": "7",
-    "title": "Algorithm Design and Problem Solving",
+    "title": "Algorithm design and problem-solving",
     "slug": "algorithm-design-and-problem-solving"
+  },
+  {
+    "number": 8,
+    "chapter": "8",
+    "title": "Programming",
+    "slug": "programming"
+  },
+  {
+    "number": 9,
+    "chapter": "9",
+    "title": "Databases",
+    "slug": "databases"
+  },
+  {
+    "number": 10,
+    "chapter": "10",
+    "title": "Boolean logic",
+    "slug": "boolean-logic"
   }
 ]
