@@ -7,6 +7,14 @@
 .economics-collapse, .economics-close, .economics-expand { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; padding: 8px; background: transparent; color: var(--ink-soft); }
 .economics-collapse:hover, .economics-close:hover, .economics-expand:hover { background: var(--surface-accent); color: var(--brand); }
 .economics-close, .economics-mobile-toggle, .economics-scrim { display: none; }
+.economics-download-all { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 42px; margin: 0 18px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 600; transition: background .16s ease, color .16s ease, border-color .16s ease; }
+.economics-download-all:hover { background: var(--surface-accent); border-color: var(--brand); color: var(--brand); }
+.economics-download-all:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.syllabus-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+.syllabus-links a { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border); border-radius: 8px; padding: 9px 13px; color: var(--ink); font-size: 13px; font-weight: 600; }
+.syllabus-links a:hover { border-color: var(--brand); background: var(--surface-accent); color: var(--brand); }
+.syllabus-document { display: block; width: 100%; height: min(75vh, 900px); min-height: 480px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.syllabus-source { color: var(--muted); font-size: 13px; }
 .economics-search { display: flex; min-height: 42px; align-items: center; gap: 10px; margin: 0 18px; border: 1px solid var(--border); border-radius: 8px; padding: 0 12px; background: var(--surface); color: var(--muted); }
 .economics-search:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
 .economics-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 13px; }

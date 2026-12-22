@@ -1,0 +1,31 @@
+.landing-page .education-journey { padding: 94px 0 100px; background: var(--background); }
+.education-journey-heading { text-align: center; }
+.education-journey-heading h2 { margin: 0; color: var(--ink); font-size: clamp(2.2rem, 3.7vw, 3rem); font-weight: 620; letter-spacing: -.05em; line-height: 1.15; }
+.education-journey-heading p { margin: 13px 0 0; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+.education-journey-timeline { position: relative; margin-top: 62px; }
+.education-journey-line { position: absolute; top: 22px; right: calc(100% / 6); left: calc(100% / 6); height: 1px; background: #7186d7; transform-origin: left center; }
+.education-journey-stages { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; }
+.education-journey-stage { position: relative; display: flex; min-width: 0; flex-direction: column; align-items: center; padding: 0 25px; text-align: center; }
+.education-journey-node { position: relative; z-index: 1; display: flex; width: 45px; height: 45px; flex: none; align-items: center; justify-content: center; border: 1px solid #7186d7; border-radius: 50%; background: var(--background); color: #3654bf; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .education-journey-node { color: var(--accent); }
+.education-journey-copy { max-width: 310px; }
+.education-journey-copy h3 { margin: 24px 0 0; color: var(--ink); font-size: clamp(1.55rem, 2.3vw, 2rem); font-weight: 650; letter-spacing: -.045em; line-height: 1.2; }
+.education-journey-subtitle { margin: 10px 0 0; color: var(--ink); font-size: 15px; font-weight: 620; line-height: 1.45; }
+.education-journey-description { margin: 10px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
+.education-journey-mobile-line { display: none; }
+.education-journey-closing { margin: 66px 0 0; color: var(--ink-soft); font-size: 15px; font-weight: 500; line-height: 1.6; text-align: center; }
+@media (max-width: 700px) {
+  .landing-page .education-journey { padding: 70px 0 76px; }
+  .education-journey-heading { text-align: left; }
+  .education-journey-heading p { font-size: 15px; }
+  .education-journey-timeline { margin-top: 42px; }
+  .education-journey-line { display: none; }
+  .education-journey-stages { grid-template-columns: 1fr; gap: 36px; }
+  .education-journey-stage { display: grid; grid-template-columns: 45px minmax(0, 1fr); align-items: start; gap: 20px; padding: 0; text-align: left; }
+  .education-journey-mobile-line { position: absolute; z-index: 0; top: 22px; bottom: -58px; left: 22px; display: block; width: 1px; background: #7186d7; transform-origin: center top; }
+  .education-journey-copy { max-width: 480px; padding-top: 4px; }
+  .education-journey-copy h3 { margin: 0; font-size: 1.55rem; }
+  .education-journey-subtitle { margin-top: 7px; }
+  .education-journey-description { margin-top: 7px; }
+  .education-journey-closing { margin-top: 44px; text-align: left; }
+}

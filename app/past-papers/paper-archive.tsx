@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import SiteHeader from "../site-header";
 import { useLanguage } from "../i18n/language";
 import { paperSubjects, papers, type Paper, type PaperSubject, type PaperSession } from "./paper-data";
+import { paperNumber } from "./paper-number";
 import { archiveTranslations } from "./translations";
 import "./papers.css";
 
@@ -22,7 +23,7 @@ export default function PaperArchive({ subject }: { subject: PaperSubject }) {
   const unique = (values: (string | number | null)[]) => Array.from(new Set(values.filter((v): v is string | number => v !== null))).sort((a, b) => String(a).localeCompare(String(b), undefined, { numeric: true }));
   const shown = useMemo(() => {
     const q = filters.query.trim().toLowerCase();
-    return data.filter(p => (!filters.year || String(p.year) === filters.year) && (!filters.session || p.session === filters.session) && (!filters.code || p.code === filters.code) && (!filters.paper || String(p.paper) === filters.paper) && (!filters.variant || String(p.variant) === filters.variant) && (!filters.type || p.type === filters.type || (filters.type === "specimen" && p.session === "specimen")) && (!q || [p.filename, p.code, p.year, p.paper, p.variant, sessionLabels[p.session], typeLabels[p.type], `paper ${p.paper}`, p.session].join(" ").toLowerCase().includes(q)));
+    return data.filter(p => (!filters.year || String(p.year) === filters.year) && (!filters.session || p.session === filters.session) && (!filters.code || p.code === filters.code) && (!filters.paper || String(p.paper) === filters.paper) && (!filters.variant || String(p.variant) === filters.variant) && (!filters.type || p.type === filters.type || (filters.type === "specimen" && p.session === "specimen")) && (!q || [p.filename, p.code, p.year, p.paper, p.variant, sessionLabels[p.session], typeLabels[p.type], `paper ${p.paper}`, p.paper === null ? "" : `paper ${paperNumber(p.paper, p.variant)}`, p.session].join(" ").toLowerCase().includes(q)));
   }, [data, filters]);
   const groups = useMemo(() => {
     const map = new Map<string, Paper[]>();
@@ -69,7 +70,7 @@ function ArchiveRows({ items, paperSort, t }: { items: Paper[]; paperSort: boole
     for (const p of entries) { const row = `${p.code}|${p.paper ?? ""}|${p.variant ?? ""}`; rows.set(row, [...(rows.get(row) ?? []), p]); }
     return <section key={key} className="paper-session"><h2>{paperSort && `${year} · `}{t(sessionLabels[session as PaperSession])}</h2>{[...rows.entries()].map(([row, resources]) => {
       const [code, paper, variant] = row.split("|");
-      return <div className="paper-row" key={row}><div><strong>{paper ? `${t("Paper")} ${paper}` : t("Session resources")}</strong><span>{code}{variant && ` · ${t("Variant")} ${variant}`}</span></div><div className="paper-links">{resources.map(p => <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" title={p.filename}>{t(typeLabels[p.type])} <ExternalLink size={13} aria-hidden="true" /></a>)}</div></div>;
+      return <div className="paper-row" key={row}><div><strong>{paper ? `${t("Paper")} ${paperNumber(paper, variant)}` : t("Session resources")}</strong><span>{code}{variant && ` · ${t("Variant")} ${variant}`}</span></div><div className="paper-links">{resources.map(p => <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" title={p.filename}>{t(typeLabels[p.type])} <ExternalLink size={13} aria-hidden="true" /></a>)}</div></div>;
     })}</section>;
   })}</div>;
 }

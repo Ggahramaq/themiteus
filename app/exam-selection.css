@@ -1,0 +1,49 @@
+.landing-page .exam-selection { padding: 80px 0 88px; background: var(--background); }
+.exam-selection-heading { margin: 0; color: var(--ink); font-size: clamp(2rem, 3.2vw, 2.55rem); font-weight: 620; letter-spacing: -.045em; line-height: 1.16; }
+.exam-selection-description { margin: 12px 0 0; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+.exam-selection-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 18px; margin: 36px 0 0; padding: 0; list-style: none; }
+.exam-selection-item { min-width: 0; }
+.exam-selection-card { display: flex; height: 100%; min-height: 232px; flex-direction: column; align-items: flex-start; gap: 0; border: 1px solid var(--border); border-radius: 14px; padding: 24px; background: var(--surface); }
+.exam-selection-card-available { transition: transform .2s ease, border-color .2s ease, background-color .2s ease; }
+.exam-selection-card-available:hover { transform: translateY(-3px); border-color: var(--brand); background: var(--surface-subtle); }
+.exam-selection-card-available:focus-visible { outline: 3px solid #8099f7; outline-offset: 4px; border-color: var(--brand); }
+.exam-selection-icon { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px; background: var(--surface-accent); color: #3654bf; }
+:root[data-theme="dark"] .exam-selection-icon { color: var(--accent); }
+.exam-selection-title { margin-top: 19px; color: var(--ink); font-size: 18px; font-weight: 650; letter-spacing: -.025em; line-height: 1.3; }
+.exam-selection-card-description { margin-top: 7px; color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
+.exam-selection-action { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 22px; color: #3654bf; font-size: 13px; font-weight: 650; line-height: 1.35; }
+.exam-selection-action svg { flex: none; transition: transform .2s ease; }
+.exam-selection-card-available:hover .exam-selection-action svg, .exam-selection-card-available:focus-visible .exam-selection-action svg { transform: translateX(4px); }
+:root[data-theme="dark"] .exam-selection-action { color: var(--accent); }
+.exam-selection-card-unavailable .exam-selection-action { color: var(--ink-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .exam-selection.is-visible .exam-selection-reveal { animation: exam-selection-arrive .55s cubic-bezier(.22, 1, .36, 1) both; }
+  .exam-selection.is-visible .exam-selection-description { animation-delay: .1s; }
+  .exam-selection.is-visible .exam-selection-item-0 { animation-delay: .2s; }
+  .exam-selection.is-visible .exam-selection-item-1 { animation-delay: .3s; }
+  .exam-selection.is-visible .exam-selection-item-2 { animation-delay: .4s; }
+  .exam-selection.is-visible .exam-selection-item-3 { animation-delay: .5s; }
+  @keyframes exam-selection-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+}
+@media (max-width: 1000px) {
+  .exam-selection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exam-selection-card { min-height: 218px; }
+}
+@media (max-width: 600px) {
+  .landing-page .exam-selection { padding: 62px 0 68px; }
+  .exam-selection-heading { font-size: clamp(1.9rem, 7vw, 2.3rem); }
+  .exam-selection-description { font-size: 15px; }
+  .exam-selection-grid { gap: 12px; margin-top: 28px; }
+  .exam-selection-card { min-height: 220px; padding: 18px; }
+  .exam-selection-title { font-size: 16px; }
+  .exam-selection-card-description { font-size: 13px; }
+  .exam-selection-action { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .exam-selection-grid { grid-template-columns: 1fr; }
+  .exam-selection-card { min-height: 195px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exam-selection-card-available, .exam-selection-action svg { transition: none; }
+  .exam-selection-card-available:hover, .exam-selection-card-available:hover .exam-selection-action svg, .exam-selection-card-available:focus-visible .exam-selection-action svg { transform: none; }
+}
