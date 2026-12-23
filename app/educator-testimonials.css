@@ -1,0 +1,18 @@
+.landing-page .educator-testimonials { padding: 86px 0 92px; background: var(--background); }
+.educator-testimonials-heading h2 { margin: 0; color: var(--ink); font-size: clamp(2.15rem, 3.5vw, 2.7rem); font-weight: 620; letter-spacing: -.05em; line-height: 1.15; }
+.educator-testimonials-heading > p { margin: 13px 0 0; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+.educator-testimonials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+.educator-testimonial-card { display: flex; min-width: 0; flex-direction: column; border: 1px solid var(--border); border-radius: 14px; padding: 28px; background: var(--surface); }
+.educator-testimonial-quote-icon { flex: none; color: #3654bf; }
+:root[data-theme="dark"] .educator-testimonial-quote-icon { color: var(--accent); }
+.educator-testimonial-card blockquote { margin: 22px 0 30px; color: var(--ink); font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
+.educator-testimonial-person { display: flex; align-items: center; gap: 13px; margin-top: auto; }
+.educator-testimonial-avatar { width: 48px; height: 48px; flex: none; border-radius: 50%; object-fit: cover; }
+.educator-testimonial-initials { display: grid; place-items: center; background: var(--surface-accent); color: var(--ink); font-size: 14px; font-weight: 650; }
+.educator-testimonial-name { margin: 0; color: var(--ink); font-size: 14px; font-weight: 650; overflow-wrap: anywhere; }
+.educator-testimonial-role { margin: 4px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .landing-page .educator-testimonials { padding: 70px 0 76px; }
+  .educator-testimonials-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
+  .educator-testimonial-card { padding: 24px; }
+}

@@ -12,7 +12,17 @@ const geist = localFont({
 
 export const metadata: Metadata = {
   title: "Themiteus prep | Exam preparation made accessible",
-  description: "Clear, thoughtful preparation for DIM, IGCSE and Digital SAT.",
+  description: "Explore DİM Year 9 and Cambridge IGCSE revision resources, past papers and exam tools, including a Digital SAT score calculator.",
+  openGraph: {
+    title: "Themiteus Prep | Exam preparation made accessible",
+    description: "Explore DİM Year 9 and Cambridge IGCSE revision resources, past papers and practical exam tools.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Themiteus Prep | Exam preparation made accessible",
+    description: "Explore DİM Year 9 and Cambridge IGCSE revision resources, past papers and practical exam tools.",
+  },
   icons: {
     icon: [
       {
@@ -25,5 +35,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={geist.variable} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem('themiteus-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}` }} /></head><body><LanguageDocument />{children}</body></html>;
+  return <html lang="en" className={geist.variable} data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem('themiteus-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}` }} /></head><body><LanguageDocument />{children}</body></html>;
 }

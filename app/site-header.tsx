@@ -12,6 +12,7 @@ import { examGroups, resourceHref, type ExamGroup } from "./exam-groups";
 import ThemeToggle from "./theme-toggle";
 import LanguageSelector from "./language-selector";
 import { useLanguage } from "./i18n/language";
+import "./header-refinement.css";
 
 const tools = [
   { href: "/tools/sat-score-calculator", title: "SAT Score Calculator", description: "Calculate your estimated SAT score based on your performance.", Icon: Calculator },
@@ -31,14 +32,15 @@ function ToolLinks({ onNavigate }: { onNavigate: () => void }) {
 
 function SubjectLinks({ group, onNavigate }: { group: ExamGroup; onNavigate: () => void }) {
   const { t } = useLanguage();
-  return <div className="exam-subjects">
-    {group.subjects.map((subject) => <ul className="exam-subject" aria-label={t(subject.name)} key={subject.slug}>
-      <li><Link href={resourceHref("revision-notes", group, subject)} onClick={onNavigate}>{t(subject.resourceLabel)} · {t("Revision Notes")}</Link></li>
-      <li><Link href={resourceHref("past-papers", group, subject)} onClick={onNavigate}>{t(subject.resourceLabel)} · {t("Past Papers")}</Link></li>
-    </ul>)}
-    {group.additionalLinks && <ul className="exam-explore" aria-label={t("Explore all resources")}>
-      {group.additionalLinks.map((link) => <li key={link.href}><Link href={link.href} onClick={onNavigate}>{t(link.label)}</Link></li>)}
-    </ul>}
+  return <div className={`exam-subjects exam-subjects-${group.slug}`}>
+    {group.subjects.filter((subject) => subject.revisionNotesAvailable || subject.pastPapersAvailable).map((subject) => <div className="exam-subject" key={subject.slug}>
+      <span className="exam-subject-name">{t(subject.resourceLabel)}</span>
+      <div className="exam-subject-links">
+        {subject.revisionNotesAvailable && <Link href={resourceHref("revision-notes", group, subject)} aria-label={`${t(subject.resourceLabel)}: ${t("Revision Notes")}`} onClick={onNavigate}>{t("Revision Notes")}</Link>}
+        {subject.revisionNotesAvailable && subject.pastPapersAvailable && <span aria-hidden="true">·</span>}
+        {subject.pastPapersAvailable && <Link href={resourceHref("past-papers", group, subject)} aria-label={`${t(subject.resourceLabel)}: ${t("Past Papers")}`} onClick={onNavigate}>{t("Past Papers")}</Link>}
+      </div>
+    </div>)}
   </div>;
 }
 
@@ -59,8 +61,7 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
   const toolsRef = useRef<HTMLButtonElement>(null);
   const mobileRef = useRef<HTMLButtonElement>(null);
   const reducedMotion = useReducedMotion();
-  const examPage = pathname === "/past-papers" || !!pathname?.startsWith("/past-papers/");
-  const revisionPage = pathname === "/revision-notes" || !!pathname?.startsWith("/revision-notes/");
+  const examPage = pathname === "/past-papers" || !!pathname?.startsWith("/past-papers/") || pathname === "/revision-notes" || !!pathname?.startsWith("/revision-notes/");
 
   useEffect(() => {
     const mobileLayout = window.matchMedia("(max-width: 1300px)");
@@ -117,12 +118,9 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
       </Link>
       <nav className="desktop-nav" aria-label={t("Main navigation")}>
         <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={closeMenus}><Translate text={"Home"} /></Link>
-        <Link href="/revision-notes" className={revisionPage ? "nav-active" : undefined} aria-current={pathname === "/revision-notes" ? "page" : undefined} onClick={closeMenus}><Translate text={"Revision Notes"} /></Link>
         <button ref={examsRef} className={`exams-trigger${examPage ? " nav-active" : ""}`} type="button" aria-expanded={examsOpen} aria-controls="exams-menu" onClick={() => { setToolsOpen(false); setExamsOpen((open) => !open); }}>
           <Translate text={"Exams"} />{" "}<ChevronDown size={14} aria-hidden="true" className={examsOpen ? "chevron-open" : ""} />
         </button>
-        <Link href="/about-us" aria-current={pathname === "/about-us" ? "page" : undefined} onClick={closeMenus}><Translate text={"About Us"} /></Link>
-        <Link href="/support" aria-current={pathname === "/support" ? "page" : undefined} onClick={closeMenus}><Translate text={"Support"} /></Link>
         <div className="tools-dropdown">
           <button ref={toolsRef} className={`exams-trigger${pathname?.startsWith("/tools/") ? " nav-active" : ""}`} type="button" aria-expanded={toolsOpen} aria-controls="tools-menu" onClick={() => { setExamsOpen(false); setToolsOpen((open) => !open); }}>
             {t("Tools")} <ChevronDown size={14} aria-hidden="true" className={toolsOpen ? "chevron-open" : ""} />
@@ -137,6 +135,8 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
             </motion.nav>}
           </AnimatePresence>
         </div>
+        <Link href="/about-us" aria-current={pathname === "/about-us" ? "page" : undefined} onClick={closeMenus}><Translate text={"About Us"} /></Link>
+        <Link href="/support" aria-current={pathname === "/support" ? "page" : undefined} onClick={closeMenus}><Translate text={"Support"} /></Link>
       </nav>
       <AnimatePresence initial={false}>
         {examsOpen && <motion.nav id="exams-menu" className="exams-menu" aria-label={t("Exam subjects")}
@@ -144,33 +144,30 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           exit={reducedMotion ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: -6, filter: "blur(3px)", transition: { duration: 0.16 } }}
           transition={{ duration: reducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}>
-          <div className="shell exam-groups">
-            {examGroups.map((group) => <section className="exam-group" key={group.slug} aria-labelledby={`exam-${group.slug}`}>
-              <h2 id={`exam-${group.slug}`}>{t(group.name)}</h2>
-              <SubjectLinks group={group} onNavigate={closeMenus} />
-            </section>)}
+          <div className="exam-menu-grid">
+            <section className="exam-menu-column"><h2>{t("DİM Year 9 Graduation")}</h2><SubjectLinks group={examGroups[0]} onNavigate={closeMenus} /></section>
+            <section className="exam-menu-column exam-menu-igcse"><h2>{t("Cambridge IGCSE")}</h2><SubjectLinks group={examGroups[1]} onNavigate={closeMenus} /></section>
           </div>
+          <div className="exam-menu-footer"><Link href="/revision-notes" onClick={closeMenus}>{t("Explore all revision notes")}</Link><Link href="/past-papers" onClick={closeMenus}>{t("Explore all past papers")}</Link></div>
         </motion.nav>}
       </AnimatePresence>
-      <div className="header-controls"><ThemeToggle /><LanguageSelector /><Link className="header-action" href="/dashboard" onClick={closeMenus}>{t("Start now")}</Link><button ref={mobileRef} className="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}>{t(mobileOpen ? "Close" : "Menu")}</button></div>
+      <div className="header-controls"><ThemeToggle /><LanguageSelector /><Link className="header-action" href="/dashboard" onClick={closeMenus}>{t("Start preparing")}</Link><button ref={mobileRef} className="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}>{t(mobileOpen ? "Close" : "Menu")}</button></div>
     </div>
     <nav className="mobile-nav" id="mobile-nav" hidden={!mobileOpen} aria-label={t("Mobile navigation")}>
       <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={closeMenus}><Translate text={"Home"} /></Link>
-      <Link href="/revision-notes" className={revisionPage ? "nav-active" : undefined} aria-current={pathname === "/revision-notes" ? "page" : undefined} onClick={closeMenus}><Translate text={"Revision Notes"} /></Link>
       <div className={`mobile-exams-label${examPage ? " nav-active" : ""}`}><Translate text={"Exams"} /></div>
+      <div className="mobile-exam-directory"><Link href="/revision-notes" onClick={closeMenus}>{t("Revision Notes")}</Link><Link href="/past-papers" onClick={closeMenus}>{t("Past Papers")}</Link></div>
       <div className="mobile-exam-groups">
-        {examGroups.map((group) => <details className="mobile-exam-group" key={group.slug}>
-          <summary>{t(group.name)}<ChevronDown size={16} aria-hidden="true" /></summary>
-          <SubjectLinks group={group} onNavigate={closeMenus} />
-        </details>)}
+        <details className="mobile-exam-group"><summary>{t("DİM Year 9 Graduation")}<ChevronDown size={16} aria-hidden="true" /></summary><SubjectLinks group={examGroups[0]} onNavigate={closeMenus} /></details>
+        <details className="mobile-exam-group"><summary>{t("Cambridge IGCSE")}<ChevronDown size={16} aria-hidden="true" /></summary><SubjectLinks group={examGroups[1]} onNavigate={closeMenus} /></details>
       </div>
-      <Link href="/about-us" aria-current={pathname === "/about-us" ? "page" : undefined} onClick={closeMenus}><Translate text={"About Us"} /></Link>
-      <Link href="/support" aria-current={pathname === "/support" ? "page" : undefined} onClick={closeMenus}><Translate text={"Support"} /></Link>
       <details className="mobile-exam-group mobile-tools">
         <summary>{t("Tools")}<ChevronDown size={16} aria-hidden="true" /></summary>
         <ToolLinks onNavigate={closeMenus} />
       </details>
-      <Link className="mobile-sample-link" href="/dashboard" onClick={closeMenus}><Translate text={"Start now"} /></Link>
+      <Link href="/about-us" aria-current={pathname === "/about-us" ? "page" : undefined} onClick={closeMenus}><Translate text={"About Us"} /></Link>
+      <Link href="/support" aria-current={pathname === "/support" ? "page" : undefined} onClick={closeMenus}><Translate text={"Support"} /></Link>
+      <Link className="mobile-sample-link" href="/dashboard" onClick={closeMenus}><Translate text={"Start preparing"} /></Link>
     </nav>
   </header>;
 }
