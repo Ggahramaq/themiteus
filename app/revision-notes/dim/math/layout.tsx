@@ -6,7 +6,9 @@ import "../azerbaijan-language/notes.css";
 import "./notes.css";
 import "../../physics/physics.css";
 import { basePath, topics } from "./data";
+import russianNotes from "./notes.ru.json";
+import azerbaijaniNotes from "./notes.full-az.json";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <><a className="skip-link" href="#main"><Translate text="Skip to content" /></a><SiteHeader /><ReaderShell subject="Mathematics" subjectBasePath={basePath} subjectTopics={topics} qualification="DIM Year 9 Revision Notes" translateTopicTitles>{children}</ReaderShell></>;
+  return <><a className="skip-link" href="#main"><Translate text="Skip to content" /></a><SiteHeader /><ReaderShell subject="Mathematics" subjectBasePath={basePath} subjectTopics={topics} russianSubjectTopics={russianNotes.map(({number,title,slug}) => ({number,title,slug}))} azerbaijaniSubjectTopics={azerbaijaniNotes.map(({number,title,slug})=>({number,title,slug}))} azerbaijaniDownloadAllHref="/revision-notes-complete/dim-math-az.pdf" russianDownloadAllHref="/revision-notes-complete/dim-math-ru.pdf" qualification="DIM Year 9 Revision Notes" translateTopicTitles>{children}</ReaderShell></>;
 }

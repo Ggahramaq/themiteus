@@ -1,0 +1,74 @@
+[
+  {
+    "number": 1,
+    "chapter": 1,
+    "title": "Агрегатные состояния вещества",
+    "slug": "states-of-matter"
+  },
+  {
+    "number": 2,
+    "chapter": 2,
+    "title": "Атомы, элементы и соединения",
+    "slug": "atoms-elements-and-compounds"
+  },
+  {
+    "number": 3,
+    "chapter": 3,
+    "title": "Стехиометрия",
+    "slug": "stoichiometry"
+  },
+  {
+    "number": 4,
+    "chapter": 4,
+    "title": "Электрохимия",
+    "slug": "electrochemistry"
+  },
+  {
+    "number": 5,
+    "chapter": 5,
+    "title": "Энергетика химических реакций",
+    "slug": "chemical-energetics"
+  },
+  {
+    "number": 6,
+    "chapter": 6,
+    "title": "Химические реакции",
+    "slug": "chemical-reactions"
+  },
+  {
+    "number": 7,
+    "chapter": 7,
+    "title": "Кислоты, основания и соли",
+    "slug": "acids-bases-and-salts"
+  },
+  {
+    "number": 8,
+    "chapter": 8,
+    "title": "Периодическая система",
+    "slug": "periodic-table"
+  },
+  {
+    "number": 9,
+    "chapter": 9,
+    "title": "Металлы",
+    "slug": "metals"
+  },
+  {
+    "number": 10,
+    "chapter": 10,
+    "title": "Химия окружающей среды",
+    "slug": "chemistry-of-the-environment"
+  },
+  {
+    "number": 11,
+    "chapter": 11,
+    "title": "Органическая химия",
+    "slug": "organic-chemistry"
+  },
+  {
+    "number": 12,
+    "chapter": 12,
+    "title": "Экспериментальные методы и химический анализ",
+    "slug": "experimental-techniques-and-chemical-analysis"
+  }
+]

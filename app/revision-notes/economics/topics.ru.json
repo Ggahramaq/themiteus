@@ -1,0 +1,38 @@
+[
+  {
+    "number": 1,
+    "chapter": "1",
+    "title": "Основная экономическая проблема",
+    "slug": "basic-economic-problem"
+  },
+  {
+    "number": 2,
+    "chapter": "2",
+    "title": "Распределение ресурсов",
+    "slug": "allocation-of-resources"
+  },
+  {
+    "number": 3,
+    "chapter": "3",
+    "title": "Субъекты, принимающие микроэкономические решения",
+    "slug": "microeconomic-decision-makers"
+  },
+  {
+    "number": 4,
+    "chapter": "4",
+    "title": "Государство и макроэкономика",
+    "slug": "government-and-the-macroeconomy"
+  },
+  {
+    "number": 5,
+    "chapter": "5",
+    "title": "Экономическое развитие",
+    "slug": "economic-development"
+  },
+  {
+    "number": 6,
+    "chapter": "6",
+    "title": "Международная торговля и глобализация",
+    "slug": "international-trade-and-globalisation"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "number": 1,
+    "chapter": 1,
+    "title": "Compréhension orale — аудирование (экзамен 1)",
+    "slug": "listening"
+  },
+  {
+    "number": 2,
+    "chapter": 2,
+    "title": "Compréhension écrite — чтение (экзамен 2)",
+    "slug": "reading"
+  },
+  {
+    "number": 3,
+    "chapter": 3,
+    "title": "Expression écrite — письмо (экзамен 4)",
+    "slug": "writing"
+  },
+  {
+    "number": 4,
+    "chapter": 4,
+    "title": "Expression orale — говорение (экзамен 3)",
+    "slug": "speaking"
+  },
+  {
+    "number": 5,
+    "chapter": 5,
+    "title": "Vocabulaire commun — общая лексика (разделы A–E программы)",
+    "slug": "vocabulary"
+  },
+  {
+    "number": 6,
+    "chapter": 6,
+    "title": "Grammaire — общая грамматика (по программе)",
+    "slug": "grammar"
+  }
+]

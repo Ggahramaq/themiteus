@@ -7,3 +7,5 @@ After changing notes, topics, the renderer, the print stylesheet, the font, the 
 `npm run build` checks the source fingerprint and required files before building so an updated note cannot be deployed with an old PDF. The fingerprint normalizes text line endings so it is the same on Windows and Linux. Regeneration is manual and needs to be run again whenever a fingerprinted source changes.
 
 The renderer preserves diagram references where the source does not contain enough information to reconstruct a graph accurately. Consult `app/revision-notes/economics/CONTENT_REVIEW.md` for known source issues.
+
+The Russian edition uses the supplied `new-source.ru.md`. Run `npm run pdf:economics:ru` to reimport the six translated topics and regenerate the individual Russian PDFs in `public/economics-pdfs/ru` and the combined `public/revision-notes-complete/economics-ru.pdf`. Both editions are checked at build time. Russian diagram captions use the translated source while the supplied PNG artwork is unchanged.

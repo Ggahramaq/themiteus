@@ -1,0 +1,20 @@
+[
+  {
+    "number": 1,
+    "chapter": 1,
+    "title": "Paper 1: Reading — Чтение",
+    "slug": "reading"
+  },
+  {
+    "number": 2,
+    "chapter": 2,
+    "title": "Paper 2: Directed Writing — Направленное письмо",
+    "slug": "directed-writing"
+  },
+  {
+    "number": 3,
+    "chapter": 3,
+    "title": "Paper 2: Composition — Сочинение",
+    "slug": "composition"
+  }
+]

@@ -1,4 +1,36 @@
 .economics-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - 70px); background: var(--surface); }
+@media screen {
+  /* Improve secondary text contrast only in the light revision-notes reader. */
+  :root:not([data-theme="dark"]) .economics-layout {
+    --ink-soft: #354154;
+    --muted: #515d70;
+  }
+  :root:not([data-theme="dark"]) .economics-layout .physics-visual-note { color: var(--muted); }
+}
+/* Keep this reading palette inside revision notes; the rest of the site keeps its own theme. */
+:root[data-theme="dark"] .economics-layout {
+  --surface: #101a2b;
+  --surface-subtle: #19263a;
+  --surface-accent: #243957;
+  --ink: #f5f8ff;
+  --ink-soft: #e0e9f7;
+  --muted: #c4d2e5;
+  --brand: #a7c5ff;
+  --brand-deep: #789ff4;
+  --border: #40516a;
+  --border-strong: #71849e;
+  --error: #ffb4b9;
+}
+:root[data-theme="dark"] .economics-layout .economics-download {
+  background: #4569df;
+  border-color: #4569df;
+  color: #fff;
+}
+:root[data-theme="dark"] .economics-layout .economics-download:hover:not(:disabled) {
+  background: #3557c4;
+  border-color: #3557c4;
+}
+:root[data-theme="dark"] .economics-layout .physics-visual-note { color: var(--muted); }
 .economics-layout.is-collapsed { grid-template-columns: 64px minmax(0, 1fr); }
 .economics-sidebar { position: sticky; top: 0; display: flex; height: 100vh; min-height: 0; flex-direction: column; border-right: 1px solid var(--border); background: var(--surface-subtle); }
 .economics-side-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 28px 22px 22px; }

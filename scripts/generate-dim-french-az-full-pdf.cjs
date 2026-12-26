@@ -1,0 +1,22 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
+const fs = require("node:fs"), path = require("node:path"), os = require("node:os"), ts = require("typescript"), React = require("react");
+const { renderToStaticMarkup } = require("react-dom/server"), { spawnSync } = require("node:child_process"), { pathToFileURL } = require("node:url");
+const root = path.resolve(__dirname, ".."), dir = path.join(root, "app/revision-notes/dim/french");
+const chapters = require(path.join(dir, "notes.full-az.json"));
+require.extensions[".tsx"] = (module, filename) => module._compile(ts.transpileModule(fs.readFileSync(filename,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2020}}).outputText,filename);
+const { NotesContent } = require(path.join(root,"app/revision-notes/biology/notes-content.tsx"));
+const css = ["scripts/economics-pdf.css","app/revision-notes/physics/physics.css","app/revision-notes/biology/biology.css"].map(f=>fs.readFileSync(path.join(root,f),"utf8")).join("\n").replace("IGCSE ECONOMICS","DIM FRENCH");
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const parts = chapters.map(chapter => `<section class="chapter" id="chapter-${chapter.number}"><h1>Mövzu ${chapter.number}. ${esc(chapter.title)}</h1>${renderToStaticMarkup(React.createElement(NotesContent,{content:chapter.content,diagramDirectory:"dim-french-azeri-diagrams"})).replace(/\/dim-french-azeri-diagrams\/([a-z0-9_-]+\.png)/g,(_,name)=>"data:image/png;base64,"+fs.readFileSync(path.join(root,"public/dim-french-azeri-diagrams",name)).toString("base64"))}</section>`).join("");
+const toc = chapters.map(c=>`<li><a href="#chapter-${c.number}">${esc(c.title)}</a></li>`).join("");
+const logo=fs.readFileSync(path.join(root,"public/assets/themiteus-prep-logo-dark.png")).toString("base64");
+const html = `<!doctype html><html lang="az"><meta charset="utf-8"><title>Fransız dili · DİM 9</title><style>${css}:root{--brand:#3455e8;--muted:#667085}body{font-family:Arial,sans-serif}.chapter h1{color:#172554;font-size:20pt;break-after:avoid}.chapter{break-before:page}.toc h2{color:#172554;font-size:22pt}.toc a{color:#243b75;text-decoration:none}.toc li{margin:10px 0;line-height:1.5}.toc{break-after:page}.chapter:first-of-type{break-before:auto}.biology-diagram img{max-width:100%;max-height:150mm;width:auto;height:auto;object-fit:contain}.cover h1{color:#fff;font-size:38pt;letter-spacing:-.035em}</style><section class="cover"><div class="cover-brand"><img src="data:image/png;base64,${logo}" alt="Themiteus Prep"></div><div class="cover-rule"></div><p class="cover-kicker">DİM · 9-cu sinif</p><h1>Fransız dili</h1><p class="cover-subtitle">Təkrar konspekti · 2027</p><div class="cover-bottom"><span>Öyrən. Təkrar et. Uğur qazan.</span><span>themiteus.study</span></div></section><main><nav class="toc"><h2>Mündəricat</h2><ol>${toc}</ol></nav>${parts}</main></html>`;
+const chrome=[process.env.CHROME_PATH,"C:/Program Files/Google/Chrome/Application/chrome.exe","C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe","/usr/bin/chromium"].find(p=>p&&fs.existsSync(p));
+if(!chrome) throw Error("Chrome or Chromium is required.");
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),"dim-french-ru-")), file=path.join(temp,"notes.html");
+const output=path.join(root,"public/dim-french-pdfs/az-full/morphology.pdf"), combined=path.join(root,"public/revision-notes-complete/dim-french-az.pdf");
+fs.mkdirSync(path.dirname(output),{recursive:true});fs.mkdirSync(path.dirname(combined),{recursive:true});fs.writeFileSync(file,html);
+const r=spawnSync(chrome,["--headless=new","--disable-gpu","--no-sandbox","--no-first-run","--no-pdf-header-footer","--user-data-dir="+path.join(temp,"profile"),"--print-to-pdf="+output,pathToFileURL(file).href],{encoding:"utf8",timeout:120000,windowsHide:true});
+if(r.error||r.status!==0||!fs.existsSync(output)||fs.statSync(output).size<5000)throw Error("PDF generation failed: "+(r.error||r.stderr));
+fs.copyFileSync(output,combined);
+console.log("Generated Azerbaijani DİM French PDF with 13 chapters.");

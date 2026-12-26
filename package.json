@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "pdf:economics": "node scripts/generate-economics-pdfs.cjs",
+    "pdf:economics:ru": "node scripts/import-economics-russian.cjs && node scripts/generate-economics-pdfs.cjs --ru",
     "pdf:physics": "node scripts/generate-physics-pdfs.cjs",
     "pdf:biology": "node scripts/generate-biology-pdfs.cjs",
     "pdf:biology:check": "node scripts/generate-biology-pdfs.cjs --check",
@@ -24,7 +25,7 @@
     "pdf:dim-azerbaijani": "node scripts/prepare-leksika-translation.cjs && node scripts/build-dim-azerbaijani-notes.cjs && node scripts/generate-dim-azerbaijani-pdfs.cjs",
     "pdf:dim-french": "node scripts/build-dim-french-notes.cjs && node scripts/generate-dim-french-pdf.cjs",
     "pdf:dim-mathematics": "node scripts/import-dim-math-revision.cjs && node scripts/generate-dim-mathematics-pdfs.cjs",
-    "pdf:check": "node scripts/generate-economics-pdfs.cjs --check && node scripts/generate-physics-pdfs.cjs --check && npm run pdf:computer-science:check && npm run pdf:biology:check && npm run pdf:igcse-french:check && npm run pdf:igcse-maths:check && npm run pdf:igcse-chemistry:check && npm run pdf:igcse-english:check && node scripts/generate-dim-azerbaijani-pdfs.cjs --check && node scripts/generate-dim-french-pdf.cjs --check && node scripts/generate-dim-mathematics-pdfs.cjs --check"
+    "pdf:check": "node scripts/generate-economics-pdfs.cjs --check && node scripts/generate-economics-pdfs.cjs --ru --check && node scripts/generate-physics-pdfs.cjs --check && npm run pdf:computer-science:check && npm run pdf:biology:check && npm run pdf:igcse-french:check && npm run pdf:igcse-maths:check && npm run pdf:igcse-chemistry:check && npm run pdf:igcse-english:check && node scripts/generate-dim-azerbaijani-pdfs.cjs --check && node scripts/generate-dim-french-pdf.cjs --check && node scripts/generate-dim-mathematics-pdfs.cjs --check"
   },
   "dependencies": {
     "framer-motion": "^14.7.1",

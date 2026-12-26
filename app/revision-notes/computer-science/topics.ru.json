@@ -1,0 +1,62 @@
+[
+  {
+    "number": 1,
+    "chapter": "1",
+    "title": "Представление данных",
+    "slug": "data-representation"
+  },
+  {
+    "number": 2,
+    "chapter": "2",
+    "title": "Передача данных",
+    "slug": "data-transmission"
+  },
+  {
+    "number": 3,
+    "chapter": "3",
+    "title": "Аппаратное обеспечение",
+    "slug": "hardware"
+  },
+  {
+    "number": 4,
+    "chapter": "4",
+    "title": "Программное обеспечение",
+    "slug": "software"
+  },
+  {
+    "number": 5,
+    "chapter": "5",
+    "title": "Интернет и его применение",
+    "slug": "the-internet-and-its-uses"
+  },
+  {
+    "number": 6,
+    "chapter": "6",
+    "title": "Автоматизированные системы и новые технологии",
+    "slug": "automated-and-emerging-technologies"
+  },
+  {
+    "number": 7,
+    "chapter": "7",
+    "title": "Разработка алгоритмов и решение задач",
+    "slug": "algorithm-design-and-problem-solving"
+  },
+  {
+    "number": 8,
+    "chapter": "8",
+    "title": "Программирование",
+    "slug": "programming"
+  },
+  {
+    "number": 9,
+    "chapter": "9",
+    "title": "Базы данных",
+    "slug": "databases"
+  },
+  {
+    "number": 10,
+    "chapter": "10",
+    "title": "Булева логика",
+    "slug": "boolean-logic"
+  }
+]

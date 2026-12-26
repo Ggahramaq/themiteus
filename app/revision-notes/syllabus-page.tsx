@@ -8,7 +8,7 @@ const syllabuses = {
   "computer-science": { subject: "Computer Science", code: "0478", years: "2026–2028", pdf: "697167-2026-2028-syllabus.pdf", update: "711263-2026-2028-syllabus-update.pdf", page: "cambridge-igcse-computer-science-0478", firstSlug: "data-representation", firstTitle: "Data representation" },
   economics: { subject: "Economics", code: "0455", years: "2027–2029", pdf: "718148-2027-2029-syllabus.pdf", page: "cambridge-igcse-economics-0455", firstSlug: "basic-economic-problem", firstTitle: "The basic economic problem" },
   english: { subject: "First Language English", code: "0500", years: "2027–2029", pdf: "718783-2027-2029-syllabus.pdf", page: "cambridge-igcse-english-first-language-0500", firstSlug: "reading", firstTitle: "Paper 1: Reading" },
-  french: { subject: "French (Foreign Language)", code: "0520", years: "2025–2027", pdf: "664620-2025-2027-syllabus.pdf", update: "683343-2025-2027-syllabus-update.pdf", page: "cambridge-igcse-french-foreign-language-0520", firstSlug: "listening", firstTitle: "Listening — Paper 1" },
+  french: { subject: "French (Foreign Language)", code: "0520", years: "2025–2027", pdf: "664620-2025-2027-syllabus.pdf", update: "683343-2025-2027-syllabus-update.pdf", page: "cambridge-igcse-french-foreign-language-0520", firstSlug: "listening", firstTitle: "Listening - Paper 1" },
   maths: { subject: "Mathematics", code: "0580", years: "2025–2027", pdf: "662466-2025-2027-syllabus.pdf", update: "709706-2025-2027-syllabus-update.pdf", page: "cambridge-igcse-mathematics-0580", firstSlug: "number", firstTitle: "Number" },
   physics: { subject: "Physics", code: "0625", years: "2026–2028", pdf: "697209-2026-2028-syllabus.pdf", update: "748914-2026-2028-syllabus-update.pdf", page: "cambridge-igcse-physics-0625", firstSlug: "motion-forces-and-energy", firstTitle: "Motion, forces and energy" },
 } satisfies Record<string, { subject: string; code: string; years: string; pdf: string; update?: string; page: string; firstSlug: string; firstTitle: string }>;
@@ -33,7 +33,7 @@ export default function SyllabusPage({ subjectKey }: { subjectKey: SyllabusSubje
         <iframe className="syllabus-document" title={`Cambridge IGCSE ${syllabus.subject} ${syllabus.code} syllabus ${syllabus.years}`} src={pdfUrl} loading="lazy" />
         <p className="syllabus-source"><Translate text="Source: Cambridge International Education. If the PDF does not appear, use the link above to open it." /></p>
       </div>
-      <nav className="economics-next" aria-label="Chapter navigation"><div /><Link href={`${basePath}/${syllabus.firstSlug}`}><span><Translate text="Next chapter" /> <ArrowRight size={16} aria-hidden="true" /></span><strong>{syllabus.firstTitle}</strong></Link></nav>
+      <nav className="economics-next" aria-label="Chapter navigation"><div /><Link href={`${basePath}/${syllabus.firstSlug}`}><span><Translate text="Next chapter" /> <ArrowRight size={16} aria-hidden="true" /></span><strong>{subjectKey === "economics" ? <Translate text={syllabus.firstTitle} /> : syllabus.firstTitle}</strong></Link></nav>
     </article>
   </main>;
 }

@@ -1,0 +1,38 @@
+[
+  {
+    "number": 1,
+    "chapter": "1",
+    "title": "Движение, силы и энергия",
+    "slug": "motion-forces-and-energy"
+  },
+  {
+    "number": 2,
+    "chapter": "2",
+    "title": "Тепловая физика",
+    "slug": "thermal-physics"
+  },
+  {
+    "number": 3,
+    "chapter": "3",
+    "title": "Волны",
+    "slug": "waves"
+  },
+  {
+    "number": 4,
+    "chapter": "4",
+    "title": "Электричество и магнетизм",
+    "slug": "electricity-and-magnetism"
+  },
+  {
+    "number": 5,
+    "chapter": "5",
+    "title": "Ядерная физика",
+    "slug": "nuclear-physics"
+  },
+  {
+    "number": 6,
+    "chapter": "6",
+    "title": "Космическая физика",
+    "slug": "space-physics"
+  }
+]

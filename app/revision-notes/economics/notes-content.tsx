@@ -82,7 +82,7 @@ export function NotesContent({ content }: { content: string }) {
       blocks.push(<div className="physics-table-wrap" key={start}><table className="physics-table"><thead><tr>{rows[0].map((cell, n) => <th scope="col" key={n}><Inline text={cell} /></th>)}</tr></thead><tbody>{rows.slice(1).map((row, n) => <tr key={n}>{row.map((cell, j) => <td key={j}><Inline text={cell} /></td>)}</tr>)}</tbody></table></div>); continue;
     }
     const heading = line.match(/^(#{2,3})\s+(.+)$/);
-    if (heading) { const section = heading[2].match(/^Subtopic\s+([0-9.]+)/); const id = section ? `subtopic-${section[1].replace(/\./g, "-")}` : undefined; blocks.push(heading[1].length === 2 ? <h2 id={id} key={i}>{heading[2]}</h2> : <h3 key={i}>{heading[2]}</h3>); i++; continue; }
+    if (heading) { const section = heading[2].match(/^(?:Subtopic|Подтема)\s+([0-9.]+)/); const id = section ? `subtopic-${section[1].replace(/\./g, "-")}` : undefined; blocks.push(heading[1].length === 2 ? <h2 id={id} key={i}>{heading[2]}</h2> : <h3 key={i}>{heading[2]}</h3>); i++; continue; }
     if (line.startsWith("> ")) { const start = i, quote: string[] = []; while (i < lines.length && lines[i].trim().startsWith("> ")) quote.push(lines[i++].trim().slice(2).trim()); blocks.push(<blockquote className="economics-new-formula" key={start}>{quote.map((text, n) => <p key={n}><Inline text={text} /></p>)}</blockquote>); continue; }
     const list = lines[i].match(listLine);
     if (list) { const [block, next] = readList(lines, i, list[1].length); blocks.push(<List key={i} block={block} />); i = next; continue; }
