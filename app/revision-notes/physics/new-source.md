@@ -93,7 +93,7 @@ Source: provided Cambridge IGCSE Physics syllabus 0625 (2026–2028), subject co
 
 4. **Scalar quantity** - A scalar has magnitude but no direction; examples are distance, speed, time, mass, energy and temperature.
 
-5. **Vector quantity** - A vector has both magnitude and direction; examples are displacement, velocity, force, weight, acceleration, momentum, electric field strength and gravitational field strength.
+5. **Vector quantity** - a quantity that has both magnitude and direction; examples are displacement, velocity, force, weight, acceleration, momentum, electric field strength and gravitational field strength.
 
 ### Key Statements
 
