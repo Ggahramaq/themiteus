@@ -7,4 +7,4 @@
 - **Subjects:** unique pathway/subject combinations with at least one qualifying topic. For example, DIM French and IGCSE French are distinct courses, while the IGCSE grading variants of a subject are not separate subjects.
 - **Exam pathways:** unique pathways containing at least one qualifying topic. Currently these are IGCSE and DIM Year 9; unreleased SAT and DIM Year 11 notes are excluded.
 
-Practice-question and past-paper totals are not displayed: the collections refer to externally hosted papers and their current availability has not been independently verified. In particular, the multiple-choice banks are designed to show questions in linked PDFs rather than contain their text, and unverified records are also present. Do not infer availability from the number of indexed links.
+The displayed **4,059 past papers** and **1,000+ hours spent on notes** are manually maintained figures supplied by the project owner; they are not computed or independently verified by this registry. The past papers include externally hosted resources, whose availability may change. Update the figures in `resource-statistics-strip.tsx` when needed.

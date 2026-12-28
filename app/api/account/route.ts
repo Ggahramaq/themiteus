@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
     if (!hasVerifiedGoogleIdentity(user)) return NextResponse.json({ status: "identity_not_allowed" }, { status: 403, headers });
     const metadata = user.user_metadata;
     const name = [metadata?.themiteus_display_name, metadata?.full_name, metadata?.name, metadata?.user_name].find((value): value is string => typeof value === "string" && value.trim().length > 0) ?? "";
-    return NextResponse.json({ status: "signed_in", id: user.id, name: name.slice(0, 100), providers: user.identities?.map((item) => item.provider) ?? [] }, { headers });
+    return NextResponse.json({ status: "signed_in", id: user.id, name: name.slice(0, 100), email: user.email, providers: user.identities?.map((item) => item.provider) ?? [] }, { headers });
   } catch { return NextResponse.json({ status: "unavailable" }, { status: 503, headers }); }
 }
 

@@ -17,11 +17,11 @@ import mathsNotes from "./revision-notes/maths/notes.json";
 import { topics as physics } from "./revision-notes/physics/data";
 import physicsNotes from "./revision-notes/physics/notes.json";
 import { topics as dimMaths } from "./revision-notes/dim/math/data";
-import dimMathsNotes from "./revision-notes/dim/math/notes.json";
+import dimMathsNotes from "./revision-notes/dim/math/notes.en-2027.json";
 import { topics as dimAzerbaijani } from "./revision-notes/dim/azerbaijan-language/data";
-import dimAzerbaijaniNotes from "./revision-notes/dim/azerbaijan-language/notes.json";
+import dimAzerbaijaniNotes from "./revision-notes/dim/azerbaijan-language/notes.en-2027.json";
 import { topics as dimFrench } from "./revision-notes/dim/french/data";
-import dimFrenchNotes from "./revision-notes/dim/french/notes.json";
+import dimFrenchNotes from "./revision-notes/dim/french/notes.en-2027.json";
 
 type Topic = { slug: string };
 type Note = { slug: string; content: string };
@@ -37,9 +37,9 @@ const collections: Collection[] = [
   { pathway: "IGCSE", subject: "french", topics: french, notes: frenchNotes, pdfDirectory: "igcse-french-pdfs" },
   { pathway: "IGCSE", subject: "maths", topics: maths, notes: mathsNotes, pdfDirectory: "igcse-maths-extended-pdfs" },
   { pathway: "IGCSE", subject: "physics", topics: physics, notes: physicsNotes, pdfDirectory: "physics-pdfs" },
-  { pathway: "DIM Year 9", subject: "maths", topics: dimMaths, notes: dimMathsNotes, pdfDirectory: "dim-mathematics-pdfs" },
-  { pathway: "DIM Year 9", subject: "azerbaijani", topics: dimAzerbaijani, notes: dimAzerbaijaniNotes, pdfDirectory: "dim-azerbaijani-pdfs" },
-  { pathway: "DIM Year 9", subject: "french", topics: dimFrench, notes: dimFrenchNotes, pdfDirectory: "dim-french-pdfs" },
+  { pathway: "DIM Year 9", subject: "maths", topics: dimMaths, notes: dimMathsNotes, pdfDirectory: "dim-math-en-2027-pdfs" },
+  { pathway: "DIM Year 9", subject: "azerbaijani", topics: dimAzerbaijani, notes: dimAzerbaijaniNotes, pdfDirectory: "dim-azerbaijan-language-en-2027-pdfs" },
+  { pathway: "DIM Year 9", subject: "french", topics: dimFrench, notes: dimFrenchNotes, pdfDirectory: "dim-french-en-2027-pdfs" },
 ];
 
 export type ResourceStatistics = { revisionTopics: number; downloadableNotes: number; subjects: number; pathways: number };

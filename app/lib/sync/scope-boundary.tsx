@@ -14,6 +14,7 @@ import { appendStudySession } from "../../dashboard/workspace-data";
 import { tabSlot, renewTabSlot } from "./tab-slot";
 import { ConflictDialog, GuestImport, type ConflictReview } from "./sync-tools";
 import { drainOrphanQueues } from "./orphan-queues";
+import { clearDeletedAccount, deletionMarker } from "./account-deletion";
 
 const copy = {
  en: {checking:"Checking your session and saved progress...", unavailable:"Your session or saved progress could not be verified. Your data remains on this device.", retry:"Try again", account:"Account settings", synced:"Saved to cloud", saving:"Saving to cloud...", pending:"Changes saved on this device; waiting to sync.", conflict:"Changes need review. Reopen this workspace to check for updates; local changes are preserved.", storageError:"A change could not be saved on this device. Check browser storage and try again.", busy:"This account is open in another tab. Close that tab, then try again."},
@@ -90,7 +91,16 @@ export default function DataScopeBoundary({children,localTestPossible}:{children
   const checkAuth=()=>{if(authCheck)return;const serial=generation;const check=async()=>{let response=await fetch("/api/account",{cache:"no-store"});let body=await response.json() as {status?:string;id?:string};if(response.status===401 && body.status==="signed_out"){await new Promise(resolve=>window.setTimeout(resolve,500));if(!active||serial!==generation)return;response=await fetch("/api/account",{cache:"no-store"});body=await response.json() as {status?:string;id?:string};}if(!active||serial!==generation)return;if((response.status===401 && (body.status==="invalid_session" || body.status==="signed_out"))||(response.status===403 && body.status==="identity_not_allowed")||(response.ok && body.status==="signed_in" && body.id?.toLowerCase()!==verifiedOwner))verify();};authCheck=check().catch(()=>{if(active&&serial===generation&&!storageFailed)setStatus("pending");}).finally(()=>{authCheck=null;});};
   const {data:{subscription}}=client.auth.onAuthStateChange((event,session)=>{const action=authEventAction(event,verifiedOwner,session?.user?.id??null);if(action==="switch"){if(mounted){stopTimersForAccountChange();setDataScope({kind:"locked"});setState("checking");mounted=false;}if(timer)window.clearTimeout(timer);timer=window.setTimeout(()=>verify(),0);}else if(action==="background" && event==="SIGNED_OUT")window.setTimeout(checkAuth,0);else if(action==="background" && Date.now()-lastCheck>15000)window.setTimeout(run,0);});
   const onVisible=()=>{if(document.visibilityState==="visible" && Date.now()-lastCheck>15000)run();}; const onOnline=()=>{failures=0;run();}; const onStorageError=()=>{storageFailed=true;setStatus("storageError");};
-  const onStorage=(event:StorageEvent)=>{if(verifiedOwner && event.key?.startsWith(`themiteus-account-v1:${verifiedOwner}:`) && !event.key.endsWith(`:${slot}`)){failures=0;conflicted=false;if(timer)window.clearTimeout(timer);timer=window.setTimeout(run,900);}};
+  const onStorage=(event:StorageEvent)=>{
+   if(verifiedOwner && event.key===deletionMarker(verifiedOwner) && event.newValue){
+    const deleted=verifiedOwner;generation++;runEpoch++;running=false;queued=false;mounted=false;stop();
+    try{clearDeletedAccount(localStorage,deleted,sessionStorage);}catch{/* Keep the tombstone; late writes remain blocked. */}
+    setDataScope({kind:"locked"});bindAccountAdapter(null);setIntegration(null);setState("checking");
+    void fetch("/api/account",{cache:"no-store"}).then(async response=>{const body=await response.json() as {status?:string;id?:string;fingerprint?:string};if(!active)return;if(response.ok&&body.status==="signed_in"&&body.id?.toLowerCase()!==deleted){verify();return;}if(response.status===401&&body.status==="invalid_session"&&body.fingerprint){const result=await recoverInvalidSession(body.fingerprint);if(result==="changed"){verify();return;}if(result!=="cleared")throw Error("Cleanup unavailable");}else if(response.status!==401||body.status!=="signed_out")throw Error("Session unavailable");window.location.replace("/");}).catch(()=>{if(active)setState("error");});
+    return;
+   }
+   if(verifiedOwner && event.key?.startsWith(`themiteus-account-v1:${verifiedOwner}:`) && !event.key.endsWith(`:${slot}`)){failures=0;conflicted=false;if(timer)window.clearTimeout(timer);timer=window.setTimeout(run,900);}
+  };
   document.addEventListener("visibilitychange",onVisible);window.addEventListener("online",onOnline);window.addEventListener("storage",onStorage);window.addEventListener("themiteus-storage-failed",onStorageError);verify();
   return()=>{active=false;generation++;setDataScope({kind:"locked"});stop();bindAccountAdapter(null);setDataScope({kind:"guest"});subscription.unsubscribe();document.removeEventListener("visibilitychange",onVisible);window.removeEventListener("online",onOnline);window.removeEventListener("storage",onStorage);window.removeEventListener("themiteus-storage-failed",onStorageError);};
  },[localTestPossible,retry]);

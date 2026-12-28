@@ -7,6 +7,8 @@ import { questions, subjects, type PracticeQuestion } from "./questions";
 import MultipleChoice from "./multiple-choice";
 import { localWorkspaceRepository } from "../../dashboard/workspace-data";
 import { scopedStorage, scopedKey, scopeIdentity } from "../../lib/sync/scope";
+import { normalizePracticeHistory } from "../../lib/sync/practice-history";
+import type { Json } from "../../lib/sync/merge";
 
 type Attempt = { attemptId?: string; questionId: string; answer: string; missed: string; remember: string; understood: boolean; score: string; stage: "answer" | "review" };
 type Result = Attempt & { id?: string; completedAt: string; maxMarks: number; chapter: string; subject?: string; syllabusCode?: string; correctAnswer?: string };
@@ -15,6 +17,14 @@ const draftKey = "themiteus-mark-scheme-draft-v1";
 const historyKey = "themiteus-mark-scheme-history-v1";
 const sessionKey = "themiteus-mark-scheme-session-v1";
 const browseKey = "themiteus-mark-scheme-browsing-v1";
+function loadHistory(): Result[] {
+  const raw = scopedStorage.getItem(historyKey);
+  const parsed = JSON.parse(raw || "[]");
+  if (!Array.isArray(parsed)) throw new Error("Invalid practice history");
+  const normalized = normalizePracticeHistory(parsed as Json[]);
+  if (JSON.stringify(parsed) !== JSON.stringify(normalized)) scopedStorage.setItem(historyKey, JSON.stringify(normalized));
+  return normalized as Result[];
+}
 const fresh = (questionId: string): Attempt => ({ attemptId: crypto.randomUUID(), questionId, answer: "", missed: "", remember: "", understood: false, score: "", stage: "answer" });
 const link = (url: string, page: number) => { try { const parsed = new URL(url); return parsed.protocol === "https:" ? (parsed.hash ? url : `${url}#page=${page}`) : ""; } catch { return ""; } };
 
@@ -44,7 +54,7 @@ export default function Tester() {
   useEffect(() => {
     try {
       const saved = JSON.parse(scopedStorage.getItem(draftKey) || "null") as Attempt | null;
-      const savedHistory = JSON.parse(scopedStorage.getItem(historyKey) || "[]") as Result[];
+      const savedHistory = loadHistory();
       const savedSession = JSON.parse(scopedStorage.getItem(sessionKey) || "null") as Session | null;
       if (saved && questions.some(q => q.id === saved.questionId)) { setAttempt(saved); const q = questions.find(q => q.id === saved.questionId)!; setSubjectId(q.subject); setChapterId(q.chapterId); }
       if (Array.isArray(savedHistory)) setHistory(savedHistory);
@@ -60,7 +70,7 @@ export default function Tester() {
   }, [attempt, ready]);
   useEffect(() => { if (!ready) return; try { if (session) scopedStorage.setItem(sessionKey, JSON.stringify(session)); else scopedStorage.removeItem(sessionKey); } catch { setNotice("Local storage is unavailable. Your work may not be saved on this device."); } }, [session, ready]);
   useEffect(() => { if (!ready) return; try { if (attempt && browsing) scopedStorage.setItem(browseKey, "true"); else scopedStorage.removeItem(browseKey); } catch { setNotice("Local storage is unavailable. Your work may not be saved on this device."); } }, [attempt, browsing, ready]);
-  useEffect(() => { const refresh=()=>{try{const updated=JSON.parse(scopedStorage.getItem(historyKey)||"[]") as Result[];if(Array.isArray(updated))setHistory(updated);}catch{setNotice("Could not refresh practice history.");}};window.addEventListener("themiteus-cloud-update",refresh);return()=>window.removeEventListener("themiteus-cloud-update",refresh);},[]);
+  useEffect(() => { const refresh=()=>{try{setHistory(loadHistory());}catch{setNotice("Could not refresh practice history.");}};window.addEventListener("themiteus-cloud-update",refresh);return()=>window.removeEventListener("themiteus-cloud-update",refresh);},[]);
   /* eslint-enable react-hooks/set-state-in-effect */
   const update = (changes: Partial<Attempt>) => setAttempt(current => current ? { ...current, ...changes } : null);
   const start = (list: PracticeQuestion[], exclude?: string) => {
@@ -81,7 +91,7 @@ export default function Tester() {
     const correct = attempt.answer === question.answer;
     const completed: Attempt = { ...attempt, stage: "review", score: correct ? String(question.marks) : "0" };
     const result: Result = { ...completed, id: attempt.attemptId ?? crypto.randomUUID(), completedAt: new Date().toISOString(), maxMarks: question.marks, chapter: questionChapter.title, subject: question.subject, syllabusCode: question.syllabusCode, correctAnswer: question.answer };
-    let currentHistory=history;try{const saved=JSON.parse(scopedStorage.getItem(historyKey)||"[]") as Result[];if(Array.isArray(saved))currentHistory=saved;}catch{/* Keep the visible history if storage is unavailable. */}const next = [result, ...currentHistory.filter(item=>item.id!==result.id)];
+    let currentHistory=history;try{currentHistory=loadHistory();}catch{/* Keep the visible history if storage is unavailable. */}const next = [result, ...currentHistory.filter(item=>item.id!==result.id)];
     try { scopedStorage.setItem(historyKey, JSON.stringify(next)); setHistory(next); } catch { setNotice("Could not save this attempt. Check your browser's storage settings."); }
     if (!correct) {
       try {
@@ -99,7 +109,7 @@ export default function Tester() {
     const score = Number(attempt.score);
     if (!Number.isInteger(score) || score < 0 || score > question.marks) { setNotice(`Enter a whole number between 0 and ${question.marks}.`); return; }
     const result: Result = { ...attempt, id: attempt.attemptId ?? crypto.randomUUID(), score: String(score), completedAt: new Date().toISOString(), maxMarks: question.marks, chapter: questionChapter.title, subject: question.subject, syllabusCode: question.syllabusCode };
-    let currentHistory=history;try{const saved=JSON.parse(scopedStorage.getItem(historyKey)||"[]") as Result[];if(Array.isArray(saved))currentHistory=saved;}catch{/* Keep the visible history if storage is unavailable. */}const next = [result, ...currentHistory.filter(item=>item.id!==result.id)];
+    let currentHistory=history;try{currentHistory=loadHistory();}catch{/* Keep the visible history if storage is unavailable. */}const next = [result, ...currentHistory.filter(item=>item.id!==result.id)];
     try { scopedStorage.setItem(historyKey, JSON.stringify(next)); setHistory(next); setNotice("Attempt saved on this device."); }
     catch { setNotice("Could not save this attempt. Check your browser's storage settings."); }
   };

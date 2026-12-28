@@ -1,4 +1,5 @@
 const ru: Record<string, string> = {
+  "Hours spent on notes": "Часов работы над конспектами",
   "We focus on impact of our work. Not profit made.": "Для нас важен результат нашей работы, а не прибыль.",
   "Because academic goals matter. And so does a way to achieve them.": "Образовательные цели важны, как и путь к их достижению.",
   "Build your understanding.": "Развивайте понимание.",

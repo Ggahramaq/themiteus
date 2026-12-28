@@ -15,27 +15,29 @@ export default function ResourceStatisticsStrip({ statistics }: { statistics: Re
   const completedRef = useRef(false);
   const inView = useInView(sectionRef, { once: true, amount: 0.45 });
   const reducedMotion = useReducedMotion();
-  const { revisionTopics, downloadableNotes, subjects, pathways } = statistics;
+  const { revisionTopics, subjects } = statistics;
+  const pastPapers = 4059;
+  const hoursOnNotes = 1000;
   const entries = [
+    { value: pastPapers, label: "Past Papers", suffix: "" },
+    { value: hoursOnNotes, label: "Hours spent on notes", suffix: "+" },
     { value: revisionTopics, label: "Revision topics" },
-    { value: downloadableNotes, label: "Downloadable topic PDFs" },
     { value: subjects, label: "Subjects" },
-    { value: pathways, label: "Exam pathways" },
   ];
   const locale = language === "az" ? "az-AZ" : language === "ru" ? "ru-RU" : "en-US";
   const finalFormatter = new Intl.NumberFormat(locale);
 
   useEffect(() => {
     formatterRef.current = new Intl.NumberFormat(locale);
-    [revisionTopics, downloadableNotes, subjects, pathways].forEach((value, index) => {
+    [pastPapers, hoursOnNotes, revisionTopics, subjects].forEach((value, index) => {
       const element = numbersRef.current[index];
       if (element) element.textContent = formatterRef.current.format(Math.round(value * progressRef.current));
     });
-  }, [locale, revisionTopics, downloadableNotes, subjects, pathways]);
+  }, [locale, revisionTopics, subjects]);
 
   useEffect(() => {
     if (!inView || reducedMotion === null || completedRef.current) return;
-    const values = [revisionTopics, downloadableNotes, subjects, pathways];
+    const values = [pastPapers, hoursOnNotes, revisionTopics, subjects];
     if (reducedMotion) {
       progressRef.current = 1;
       completedRef.current = true;
@@ -58,12 +60,12 @@ export default function ResourceStatisticsStrip({ statistics }: { statistics: Re
       onComplete: () => { progressRef.current = 1; completedRef.current = true; },
     });
     return () => controls.stop();
-  }, [inView, reducedMotion, revisionTopics, downloadableNotes, subjects, pathways]);
+  }, [inView, reducedMotion, revisionTopics, subjects]);
 
   return <section ref={sectionRef} className="resource-statistics" aria-label={t("Available educational resources")}>
     <dl className="shell resource-statistics-grid">{entries.map((entry, index) => <div className="resource-statistics-item" key={entry.label}>
       <dt>{t(entry.label)}</dt>
-      <dd><span className="sr-only">{finalFormatter.format(entry.value)}</span><span aria-hidden="true" ref={element => { numbersRef.current[index] = element; }}>{finalFormatter.format(entry.value)}</span></dd>
+      <dd><span className="sr-only">{finalFormatter.format(entry.value)}{entry.suffix}</span><span aria-hidden="true"><span ref={element => { numbersRef.current[index] = element; }}>{finalFormatter.format(entry.value)}</span>{entry.suffix}</span></dd>
     </div>)}</dl>
   </section>;
 }

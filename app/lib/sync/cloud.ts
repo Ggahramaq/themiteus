@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { mergeThreeWay, type Json, type MergeConflict } from "./merge";
 import { hasVerifiedGoogleIdentity } from "../supabase/identity-policy";
+import { isDeletedAccount } from "./account-deletion";
 
 export type CloudDocument = { schemaVersion: 1; workspace: { [key: string]: Json }; insights: { [key: string]: Json }; preferences: { [key: string]: Json }; tester: { [key: string]: Json } };
 export type CloudRow = { revision: number; data: CloudDocument };
@@ -28,7 +29,7 @@ export function createAccountStorage(storage: Storage,slot?:string): AccountStor
   const key = (owner: string) => { validateOwner(owner); return `themiteus-account-v1:${owner.toLowerCase()}${slot?`:${slot.toLowerCase()}`:""}`; };
   return {
     load(owner) { const raw = storage.getItem(key(owner)); if (!raw) return null; const copy = JSON.parse(raw) as LocalAccountCopy; if (copy.version !== 1 || typeof copy.owner !== "string" || copy.owner.toLowerCase() !== owner.toLowerCase() || !Number.isSafeInteger(copy.baseRevision) || copy.baseRevision < -1 || (copy.baseRevision === -1) !== (copy.base === null) || !validDocument(copy.data) || (copy.base !== null && !validDocument(copy.base)) || typeof copy.dirty !== "boolean") throw new Error("Invalid account cache"); return copy; },
-    save(owner, copy) { validateOwner(owner); if (copy.owner.toLowerCase() !== owner.toLowerCase() || !validDocument(copy.data) || (copy.base !== null && !validDocument(copy.base)) || !Number.isSafeInteger(copy.baseRevision) || copy.baseRevision < -1 || (copy.baseRevision === -1) !== (copy.base === null) || typeof copy.dirty !== "boolean") throw new Error("Invalid account cache"); storage.setItem(key(owner), JSON.stringify(copy)); },
+    save(owner, copy) { validateOwner(owner); if(isDeletedAccount(storage,owner))throw new Error("Account deleted"); if (copy.owner.toLowerCase() !== owner.toLowerCase() || !validDocument(copy.data) || (copy.base !== null && !validDocument(copy.base)) || !Number.isSafeInteger(copy.baseRevision) || copy.baseRevision < -1 || (copy.baseRevision === -1) !== (copy.base === null) || typeof copy.dirty !== "boolean") throw new Error("Invalid account cache"); const target=key(owner);storage.setItem(target, JSON.stringify(copy));if(isDeletedAccount(storage,owner)){storage.removeItem(target);throw new Error("Account deleted");} },
   };
 }
 /** RLS enforces access; the RPC also compares the account identity atomically. */

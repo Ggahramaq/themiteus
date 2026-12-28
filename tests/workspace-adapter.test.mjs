@@ -7,9 +7,21 @@ const dir = process.env.THEMITEUS_SYNC_BUILD;
 if (!dir) throw Error("Set THEMITEUS_SYNC_BUILD to the compiled synchronization modules");
 const { accountAdapter, synchronizedKeys } = require(path.join(dir,"workspace-adapter.js"));
 const { syncAccount } = require(path.join(dir,"cloud.js"));
+const { clearDeletedAccount } = require(path.join(dir,"account-deletion.js"));
 const A="11111111-1111-4111-8111-111111111111", B="22222222-2222-4222-8222-222222222222";
 const storage=()=>{const values=new Map();return {getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)}};
 function gateway(){const rows=new Map();return {rows,async read(id){return rows.get(id)??null},async compareAndSet(id,rev,data){const old=rows.get(id);if((old?.revision??-1)!==rev)return {written:false,revision:old?.revision??null};const row={revision:rev+1,data:structuredClone(data)};rows.set(id,row);return {written:true,revision:row.revision}}};}
+test("deleted-account tombstones block late synchronized and timer writes",async()=>{
+ const values=new Map(),disk={get length(){return values.size},key:i=>[...values.keys()][i]??null,getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
+ const a=accountAdapter(disk,()=>{}),cloud=gateway();await a.initialize(A,cloud);const copy=a.copies.load(A);clearDeletedAccount(disk,A);
+ assert.throws(()=>a.copies.save(A,copy));assert.throws(()=>a.set(A,"themiteus-focus-timer-v1",'{}'));assert.equal(disk.getItem(`themiteus-account-v1:${A}`),null);
+});
+test("a deletion racing with a pending cache write removes that late write",async()=>{
+ const values=new Map(),disk={get length(){return values.size},key:i=>[...values.keys()][i]??null,getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
+ const a=accountAdapter(disk,()=>{});await a.initialize(A,gateway());const copy=a.copies.load(A),original=disk.setItem;
+ disk.setItem=(key,value)=>{original(key,value);if(key===`themiteus-account-v1:${A}`)original(`themiteus-deleted-account:${A}`,"1")};
+ assert.throws(()=>a.copies.save(A,copy));assert.equal(disk.getItem(`themiteus-account-v1:${A}`),null);
+});
 test("all learning paths synchronize, restore and stay account scoped",async()=>{
  const cloud=gateway(), disk=storage();let notifications=0;const one=accountAdapter(disk,()=>notifications++);
  disk.setItem("themiteus-learning-workspace-v1",JSON.stringify({privateGuest:true}));
@@ -45,6 +57,21 @@ test("cloud preferences restore without importing guest browser defaults",async(
  const cloud=gateway(),a=accountAdapter(storage(),()=>{});await a.initialize(A,cloud);a.set(A,"themiteus-theme","dark");a.set(A,"themiteus-language","az");await syncAccount(A,a.copies,cloud);
  const disk=storage();disk.setItem("themiteus-theme","light");disk.setItem("themiteus-language","ru");const b=accountAdapter(disk,()=>{});await b.initialize(A,cloud);assert.equal(b.get(A,"themiteus-theme"),"dark");assert.equal(b.get(A,"themiteus-language"),"az");assert.equal(b.copies.load(A).dirty,false);assert.equal(disk.getItem("themiteus-theme"),"light");
  b.set(A,"themiteus-language","en");await syncAccount(A,b.copies,cloud);await syncAccount(A,a.copies,cloud);assert.equal(a.get(A,"themiteus-language"),"en");
+});
+test("explicit theme choices persist in the account queue and synchronize",async()=>{
+ const cloud=gateway(),disk=storage(),a=accountAdapter(disk,()=>{});await a.initialize(A,cloud);
+ a.set(A,"themiteus-theme","dark");assert.equal(a.copies.load(A).data.preferences.theme,"dark");assert.equal(a.copies.load(A).dirty,true);
+ await syncAccount(A,a.copies,cloud);assert.equal(cloud.rows.get(A).data.preferences.theme,"dark");
+ const b=accountAdapter(storage(),()=>{});await b.initialize(A,cloud);assert.equal(b.get(A,"themiteus-theme"),"dark");
+ b.set(A,"themiteus-theme","light");await syncAccount(A,b.copies,cloud);await syncAccount(A,a.copies,cloud);assert.equal(a.get(A,"themiteus-theme"),"light");
+});
+test("legacy cloud practice history is normalized and saved without losing duplicates",async()=>{
+ const cloud=gateway(),record={questionId:"one",answer:"A",completedAt:"2026-01-01T00:00:00Z"};
+ cloud.rows.set(A,{revision:0,data:{schemaVersion:1,workspace:{},insights:{},preferences:{},tester:{history:[record,record]}}});
+ const a=accountAdapter(storage(),()=>{});await a.initialize(A,cloud);const local=JSON.parse(a.get(A,"themiteus-mark-scheme-history-v1"));
+ assert.equal(local.length,2);assert.equal(new Set(local.map(x=>x.id)).size,2);assert.equal(a.copies.load(A).dirty,true);
+ assert.equal((await syncAccount(A,a.copies,cloud)).status,"synced");assert.deepEqual(cloud.rows.get(A).data.tester.history,local);
+ const b=accountAdapter(storage(),()=>{});await b.initialize(A,cloud);assert.deepEqual(JSON.parse(b.get(A,"themiteus-mark-scheme-history-v1")),local);assert.equal(b.copies.load(A).dirty,false);
 });
 test("different edits to one attempt remain a conflict",async()=>{
  const cloud=gateway(),a=accountAdapter(storage(),()=>{});await a.initialize(A,cloud);a.set(A,"themiteus-mark-scheme-history-v1",JSON.stringify([{id:"same",answer:"original"}]));await syncAccount(A,a.copies,cloud);

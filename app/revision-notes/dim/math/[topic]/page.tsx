@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { Translate } from "../../../../i18n/language";
 import { MathTitle, MathNote, MathDownloads } from "../localized";
 import { basePath, topics } from "../data";
-import notes from "../notes.json";
+import notes from "../notes.en-2027.json";
 import russianNotes from "../notes.ru.json";
 import legacyData from "../legacy.json";
 

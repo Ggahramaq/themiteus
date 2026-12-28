@@ -1,5 +1,6 @@
 /** Three-way merge; identifiable collections merge by ID, genuine conflicts remain explicit. */
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
+import { normalizePracticeHistory } from "./practice-history";
 export type MergeConflict = { path: string; base: Json | undefined; local: Json | undefined; remote: Json | undefined };
 export type MergeResult = { value: Json | undefined; conflicts: MergeConflict[] };
 function canonical(value: Json | undefined): string {
@@ -11,6 +12,11 @@ function canonical(value: Json | undefined): string {
 function equal(a: Json | undefined, b: Json | undefined) { return canonical(a) === canonical(b); }
 function object(value: Json | undefined): value is { [key: string]: Json } { return !!value && typeof value === "object" && !Array.isArray(value); }
 export function mergeThreeWay(base: Json | undefined, local: Json | undefined, remote: Json | undefined, path = "", choices:Record<string,"local"|"remote">={}): MergeResult {
+  if (path === "/tester/history") {
+    if (Array.isArray(base)) base = normalizePracticeHistory(base);
+    if (Array.isArray(local)) local = normalizePracticeHistory(local);
+    if (Array.isArray(remote)) remote = normalizePracticeHistory(remote);
+  }
   if (equal(local, remote)) return { value: local, conflicts: [] };
   if (equal(base, local)) return { value: remote, conflicts: [] };
   if (equal(base, remote)) return { value: local, conflicts: [] };

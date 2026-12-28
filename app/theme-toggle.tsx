@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useLanguage } from "./i18n/language";
 import { matchesScopedKey, scopedStorage } from "./lib/sync/scope";
+import { persistThemeSelection } from "./lib/sync/theme-selection";
 
 const themeEvent = "themiteus-theme-change";
 
@@ -45,7 +46,7 @@ export default function ThemeToggle() {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.classList.add("theme-switching");
     root.dataset.theme = next;
-    try { scopedStorage.setItem("themiteus-theme", next); } catch { /* Keep the current session usable. */ }
+    void persistThemeSelection(next).catch(() => window.dispatchEvent(new Event("themiteus-storage-failed")));
     window.dispatchEvent(new Event(themeEvent));
     window.setTimeout(() => root.classList.remove("theme-switching"), 300);
   }

@@ -2,6 +2,7 @@ import type { CloudDocument, CloudRow } from "./cloud";
 import type { Json } from "./merge";
 import { mergeThreeWay } from "./merge";
 import { validDocument } from "./cloud";
+import { normalizePracticeHistory } from "./practice-history";
 
 type Reader = Pick<Storage, "getItem">;
 export type GuestSnapshot = { document: CloudDocument; sourceKeys: string[] };
@@ -13,7 +14,8 @@ export function readGuestSnapshot(storage: Reader): GuestSnapshot {
   const workspace = readJson("themiteus-learning-workspace-v1", {});
   const insights = readJson("themiteus-learning-insights-v1", {});
   if (!rootObject(workspace) || !rootObject(insights)) throw new Error("Invalid guest data; nothing was removed");
-  const tester = { history: readJson("themiteus-mark-scheme-history-v1", []) };
+  const history = readJson("themiteus-mark-scheme-history-v1", []);
+  const tester = { history: Array.isArray(history) ? normalizePracticeHistory(history) : history };
   return {document:{schemaVersion:1,workspace,insights,preferences:{},tester},sourceKeys};
 }
 /** Existing account data is never automatically replaced by an import. */

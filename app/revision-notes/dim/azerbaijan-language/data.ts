@@ -1,7 +1,3 @@
+import notes from "./notes.en-2027.json";
 export const basePath = "/revision-notes/dim/azerbaijan-language";
-export const topics = [
-  { slug: "fonetika", title: "Fonetika", number: 1 },
-  { slug: "orfoepiya", title: "Orfoepiya", number: 2 },
-  { slug: "leksika", title: "Leksika", number: 3 },
-  { slug: "morfologiya-isim", title: "Morfologiya - İsim", number: 4 },
-];
+export const topics = notes.map(({ slug, title, number }) => ({ slug, title, number }));
