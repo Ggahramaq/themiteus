@@ -2,13 +2,13 @@ HAQQIMIZDA
 
 # İki insan. Bir missiya.
 
-Biz {{founder1}} və {{founder2}}. Biz Themiteus Prep-i yaradan şagirdlərik. Məqsədimiz Azərbaycanda şagirdlər üçün faydalı hazırlıq materiallarını və gələcək imkanlar haqqında aydın məlumatı daha əlçatan etməkdir.
+Biz {{founder1}} və {{founder2}}, Themiteus Prep-i yaradan şagirdlərik. İnanırıq ki, hər bir şagird yaşadığı yerdən və ailəsinin maliyyə imkanlarından asılı olmayaraq strukturlaşdırılmış, yüksək keyfiyyətli imtahan hazırlığına çıxış əldə etməlidir.
 
 ---
 
 HEKAYƏMİZ
 
-## Hər şey öz hazırlığımızla başladı
+## Hər şey öz çətin təcrübəmizlə başladı
 
 Themiteus 2026-cı ilin sentyabrında, özümüz milli və beynəlxalq imtahanlara hazırlaşarkən yarandı. Materiallar müxtəlif dərsliklərə və saytlara səpələnmişdi, imtahan proqramına uyğun aydın və sistemli izahlar tapmaq isə həmişə asan deyildi.
 
@@ -84,7 +84,9 @@ MİSSİYAMIZ
 
 ## Missiyamız
 
-Şagirdlərin mənşəyindən və maliyyə vəziyyətindən asılı olmayaraq faydalı hazırlıq materiallarına çıxışını və gələcəkləri barədə daha məlumatlı qərarlar verməsini dəstəkləmək istəyirik.
+Hazırkı missiyamız yüksək keyfiyyətli imtahan hazırlığını və universitet seçimi üzrə istiqamətləndirməni maliyyə vəziyyətindən və yaşadığı yerdən asılı olmayaraq hər bir şagird üçün əlçatan etməklə Azərbaycanda təhsil bərabərsizliyini azaltmaqdır. Gələcəkdə fəaliyyətimizi genişləndirərək digər ölkələrdəki şagirdlərə də kömək etməyə ümid edirik.
+
+Şagirdlərin öz rifahlarından, ailələrinin maliyyə sabitliyindən və sevdikləri işlərdən imtina etmədən məqsədlərinə çata biləcəyi bir gələcək arzulayırıq.
 
 ### Əlçatan hazırlıq
 

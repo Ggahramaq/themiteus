@@ -1,4 +1,13 @@
 const az: Record<string, string> = {
+  "We focus on impact of our work. Not profit made.": "Bizim üçün qazanc deyil, işimizin təsiri önəmlidir.",
+  "Because academic goals matter. And so does a way to achieve them.": "Təhsil məqsədləri də, onlara aparan yol da önəmlidir.",
+  "Build your understanding.": "Biliklərinizi möhkəmləndirin.",
+  "Test your knowledge.": "Biliklərinizi yoxlayın.",
+  "Turn mistakes into high scores.": "Səhvlərinizi yüksək nəticələrə çevirin.",
+  "Choose your exam and subjects. Study our syllabus-aligned revision notes and make sure you understand the key concepts.": "İmtahanınızı və fənlərinizi seçin. Tədris proqramına uyğun qeydlərimizi öyrənin və əsas anlayışları mənimsəyin.",
+  "Practise topic-based questions and compare your answers to marking scheme, understand your mistakes and save difficult topics in the dashboard.": "Mövzular üzrə sualları həll edin, cavablarınızı qiymətləndirmə meyarları ilə müqayisə edin, səhvlərinizi anlayın və çətin mövzuları idarə panelində saxlayın.",
+  "Consistent practice of pastpapers and mistakes analysis will give returns. Grader predictor will help you identify your estimated grade before the official exam. ": "Əvvəlki imtahan tapşırıqları ilə müntəzəm məşq etmək və səhvləri təhlil etmək nəticənizi yaxşılaşdırmağa kömək edir. Qiymət proqnozu rəsmi imtahandan əvvəl təxmini nəticənizi görməyə imkan verir.",
+  "Students spend countless hours preparing for important exams. Yet many still struggle with what exactly to learn and what examiners expect from their answers. Themiteus Prep brings together syllabus-aligned revisions notes, practice tools and personalised preparation to help students from Azerbaijan and all around the world achieve their academic ambitions with less pressure and more time for the things they love.": "Şagirdlər vacib imtahanlara hazırlaşmağa çox vaxt sərf edirlər. Buna baxmayaraq, bəzən nəyi öyrənməli olduqlarını və imtahançıların cavablardan nə gözlədiyini müəyyənləşdirməkdə çətinlik çəkirlər. Themiteus Prep tədris proqramına uyğun qeydləri, məşq alətlərini və fərdi hazırlığı bir araya gətirərək Azərbaycanda və bütün dünyada şagirdlərə məqsədlərinə daha az gərginliklə çatmağa və sevdikləri işlərə daha çox vaxt ayırmağa kömək edir.",
   "Statistics": "Statistika",
   "Probability": "Ehtimal",
   "Transformations and vectors": "Çevrilmələr və vektorlar",

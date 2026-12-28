@@ -53,6 +53,8 @@ Textbooks, revision notes, examination questions and marking schemes often live 
 
 An exam is only one part of a student's journey. Accessible information about universities, admission requirements, estimated costs and other pathways, including vocational education, can help students make informed choices.
 
+---
+
 WHAT WE ARE BUILDING
 
 ## A more connected path through preparation

@@ -1,4 +1,13 @@
 const ru: Record<string, string> = {
+  "We focus on impact of our work. Not profit made.": "Для нас важен результат нашей работы, а не прибыль.",
+  "Because academic goals matter. And so does a way to achieve them.": "Образовательные цели важны, как и путь к их достижению.",
+  "Build your understanding.": "Развивайте понимание.",
+  "Test your knowledge.": "Проверяйте свои знания.",
+  "Turn mistakes into high scores.": "Превращайте ошибки в высокие результаты.",
+  "Choose your exam and subjects. Study our syllabus-aligned revision notes and make sure you understand the key concepts.": "Выберите экзамен и предметы. Изучайте наши конспекты по программе и разбирайтесь в основных понятиях.",
+  "Practise topic-based questions and compare your answers to marking scheme, understand your mistakes and save difficult topics in the dashboard.": "Решайте задания по темам, сравнивайте ответы с критериями оценивания, разбирайте ошибки и сохраняйте сложные темы в личном кабинете.",
+  "Consistent practice of pastpapers and mistakes analysis will give returns. Grader predictor will help you identify your estimated grade before the official exam. ": "Регулярное решение экзаменационных заданий и анализ ошибок помогут улучшить результат. Прогноз оценки поможет оценить свой уровень до экзамена.",
+  "Students spend countless hours preparing for important exams. Yet many still struggle with what exactly to learn and what examiners expect from their answers. Themiteus Prep brings together syllabus-aligned revisions notes, practice tools and personalised preparation to help students from Azerbaijan and all around the world achieve their academic ambitions with less pressure and more time for the things they love.": "Ученики проводят много часов за подготовкой к важным экзаменам, но не всегда понимают, что именно изучать и чего экзаменаторы ждут от ответов. Themiteus Prep объединяет конспекты по программе, инструменты для практики и персональную подготовку, чтобы помочь учащимся Азербайджана и всего мира достигать своих целей с меньшим стрессом и находить время для любимых занятий.",
   "La Morphologie": "Французский язык - 13 тем",
   "Boolean logic": "Булева логика",
   "Databases": "Базы данных",

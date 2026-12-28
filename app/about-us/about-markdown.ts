@@ -6,6 +6,14 @@ export type AboutSection = {
 };
 export type AboutContentData = AboutSection[];
 
+/** Statistics and challenge may appear in either order in translated source files. */
+export function selectAboutSections(content: AboutContentData) {
+  const [intro, story, third, fourth, solution, mission, name, team, journey] = content;
+  const thirdIsStats = third.items.every(item => /^\d[\d,\s\u00a0\u202f]*$/.test(item.title));
+  const [stats, challenge] = thirdIsStats ? [third, fourth] : [fourth, third];
+  return { intro, story, challenge, stats, solution, mission, name, team, journey };
+}
+
 /** Section order is the layout contract; displayed copy lives in Markdown. */
 export function parseAboutMarkdown(markdown: string): AboutContentData {
   const sections = markdown.replace(/\r\n?/g, "\n").split(/^---\s*$/m);

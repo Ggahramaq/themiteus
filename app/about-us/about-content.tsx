@@ -3,7 +3,7 @@
 import { useLanguage, type Language } from "../i18n/language";
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
-import type { AboutContentData, AboutSection } from "./about-markdown";
+import { selectAboutSections, type AboutContentData, type AboutSection } from "./about-markdown";
 import { InlineMarkdown } from "./inline-markdown";
 
 const reveal = {
@@ -63,7 +63,7 @@ export function nextFounderOrder(storage: Pick<Storage, "getItem" | "setItem"> |
 
 export default function AboutContent({ content }: { content: Record<Language, AboutContentData> }) {
   const { language } = useLanguage();
-  const [intro, story, challenge, stats, solution, mission, name, team, journey] = content[language];
+  const { intro, story, challenge, stats, solution, mission, name, team, journey } = selectAboutSections(content[language]);
   const [founderOrder, setFounderOrder] = useState<FounderOrder | null>(null);
   const orderInitialized = useRef(false);
   useEffect(() => {
@@ -93,9 +93,9 @@ export default function AboutContent({ content }: { content: Record<Language, Ab
       <div className="about-story-copy"><Copy paragraphs={story.paragraphs} /></div>
     </motion.section>
     <motion.section className="about-section about-reveal" {...reveal} aria-labelledby="challenge-title">
+      <Statistics section={stats} />
       <Heading section={challenge} id="challenge-title" />
       <div className="about-problems">{challenge.items.map((item, index) => <article key={index}><span className="about-number">0{index + 1}</span><h3><InlineMarkdown text={item.title} /></h3><Copy paragraphs={item.paragraphs} /></article>)}</div>
-      <Statistics section={stats} />
     </motion.section>
     <motion.section className="about-section about-reveal" {...reveal} aria-labelledby="solution-title">
       <Heading section={solution} id="solution-title" />

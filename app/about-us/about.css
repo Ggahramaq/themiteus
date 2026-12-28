@@ -23,6 +23,8 @@
 .about-problems h3 { margin: 24px 0 10px; }
 .about-problems p, .about-stages p, .about-objectives p, .about-figures p, .about-timeline p { margin: 0; font-size: 15px; }
 .about-statistics { margin-top: 64px; padding: clamp(24px, 4vw, 44px); background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; }
+.about-statistics:first-child { margin-top: 0; }
+.about-statistics + .about-heading { margin-top: 64px; }
 .about-statistics .about-heading h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
 .about-statistics .about-heading > p:not(.about-eyebrow) { margin-top: 14px; font-size: 14px; }
 .about-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 32px; }
