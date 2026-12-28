@@ -67,11 +67,7 @@ export default function Home({ statistics }: { statistics: ResourceStatistics })
           <motion.p className="hero-redesign-label hero-enter hero-enter-label">DİM · CAMBRIDGE IGCSE · DIGITAL SAT · PERSONALIZED PREPARATION · UNIVERSITY MATCHER </motion.p>
           <h1 className="hero-redesign-title"><motion.span className="hero-title-word hero-enter hero-enter-first">{t("Prepare.")}</motion.span>{" "}<motion.span className="hero-title-word hero-enter hero-enter-second">{t("Advance.")}</motion.span>{" "}<motion.span className="hero-title-word hero-title-accent hero-enter hero-enter-third">{t("Achieve.")}</motion.span></h1>
           <motion.p className="hero-redesign-subtitle hero-enter hero-enter-subtitle"><Translate text="From structured exam preparation to successful university admissions" /></motion.p>
-          <motion.p className="hero-redesign-description hero-enter hero-enter-description"><Translate text="Students spend countless hours preparing for exams that could shape their future. Yet many still struggle to understand what to focus on and what examiners expect from their answers.
-
-            That’s why we’re building THEMITEUS Prep, a free educational platform that brings together syllabus-aligned revision notes, topic-based past paper questions and intelligent exam tools.
-
-            Our mission is to help students achieve their academic ambitions with less pressure and more time for the things they love." /></motion.p>
+          <motion.p className="hero-redesign-description hero-enter hero-enter-description"><Translate text="Students spend countless hours preparing for important exams. Yet many still struggle with what exactly to learn and what examiners expect from their answers. Themiteus Prep brings together syllabus-aligned revisions notes, practice tools and personalized preparation to help students achieve their academic ambitions with less pressure and more time for the things they love." /></motion.p>
           <motion.div className="hero-redesign-actions hero-enter hero-enter-actions">
             <Link className="hero-redesign-button hero-redesign-primary" href="/#exams"><Translate text="Start preparing for free" /><ArrowRight size={17} aria-hidden="true" /></Link>
             <Link className="hero-redesign-button hero-redesign-secondary" href="/revision-notes"><Translate text="Explore resources" /></Link>
