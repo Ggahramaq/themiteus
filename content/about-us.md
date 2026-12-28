@@ -2,13 +2,13 @@ ABOUT US
 
 # Two people. One mission.
 
-We are {{founder1}} and {{founder2}}, the students building Themiteus Prep. We want useful preparation and clear information about future opportunities to be more accessible to students across Azerbaijan.
+We are {{founder1}} and {{founder2}}, two students building Themiteus Prep who believe that every student deserves access to structured, high-quality exam preparation, regardless of where they live or what their family can afford.
 
 ---
 
 OUR STORY
 
-## It started with our own preparation
+## It started with our own unpleasant experience
 
 Themiteus began in September 2026, when we were preparing for national and international examinations ourselves. Resources were scattered across textbooks and websites, and finding clear, structured explanations aligned with a syllabus was not always easy.
 
@@ -33,28 +33,6 @@ Textbooks, revision notes, examination questions and marking schemes often live 
 ### Limited guidance on pathways
 
 An exam is only one part of a student's journey. Accessible information about universities, admission requirements, estimated costs and other pathways, including vocational education, can help students make informed choices.
-
----
-
-THE CONTEXT
-
-## Three figures, different groups
-
-These figures describe different populations and show how many 2026 school graduates entered university. Placement participants include candidates from other years and sub-bachelor graduates.
-
-### 87,146
-
-Candidates in the first university placement competition in 2026. [State Examination Center (DİM), 27 August 2026](https://dim.gov.az/az/metbuat/xeberler/ali-tehsil-muessiselerine-qebulun-neticelerine-dair-bezi-statistik-melumatlar-i-merheleden-sonra-3).
-
-### 58,947
-
-Candidates admitted at that first placement stage, including 4,215 sub-bachelor graduates. [DİM, 27 August 2026](https://dim.gov.az/az/metbuat/xeberler/ali-tehsil-muessiselerine-qebulun-neticelerine-dair-bezi-statistik-melumatlar-i-merheleden-sonra-3).
-
-### 116,550
-
-Grade 11 graduates in the 2025–2026 school year. [Ministry of Science and Education, June 2026](https://edu.gov.az/accessibility/news-and-updates/23166-1).
-
----
 
 WHAT WE ARE BUILDING
 
@@ -84,7 +62,9 @@ OUR MISSION
 
 ## Our mission
 
-We want to help students access useful educational preparation and make more informed decisions about their futures, regardless of their background or financial circumstances.
+Our current mission is to reduce educational inequality in Azerbaijan by making high-quality exam preparation and university guidance accessible to every student, regardless of their financial circumstances or geographical location. In future, we are hoping to expand and help international students as well. 
+
+We envision a future where students can pursue their ambitions without sacrificing their well-being, their family's financial stability or the things they love.
 
 ### Accessible preparation
 
@@ -132,7 +112,7 @@ Co-founder
 
 ### Teymur Soltanov
 
-Co-founder
+Co-founder 
 
 ---
 
