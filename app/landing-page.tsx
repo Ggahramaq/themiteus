@@ -69,9 +69,9 @@ export default function Home({ statistics }: { statistics: ResourceStatistics })
           <motion.p className="hero-redesign-subtitle hero-enter hero-enter-subtitle"><Translate text="From structured exam preparation to successful university admissions" /></motion.p>
           <motion.p className="hero-redesign-description hero-enter hero-enter-description"><Translate text="Students spend countless hours preparing for exams that could shape their future. Yet many still struggle to understand what to focus on and what examiners expect from their answers.
 
-That’s why we’re building THEMITEUS Prep, a free educational platform that brings together syllabus-aligned revision notes, topic-based past paper questions and intelligent exam tools.
+            That’s why we’re building THEMITEUS Prep, a free educational platform that brings together syllabus-aligned revision notes, topic-based past paper questions and intelligent exam tools.
 
-Our mission is to help students achieve their academic ambitions with less pressure and more time for the things they love." /></motion.p>
+            Our mission is to help students achieve their academic ambitions with less pressure and more time for the things they love." /></motion.p>
           <motion.div className="hero-redesign-actions hero-enter hero-enter-actions">
             <Link className="hero-redesign-button hero-redesign-primary" href="/#exams"><Translate text="Start preparing for free" /><ArrowRight size={17} aria-hidden="true" /></Link>
             <Link className="hero-redesign-button hero-redesign-secondary" href="/revision-notes"><Translate text="Explore resources" /></Link>
