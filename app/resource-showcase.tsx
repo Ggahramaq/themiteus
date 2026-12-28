@@ -28,7 +28,7 @@ export default function ResourceShowcase() {
           </div>
         </article>
         <article className="showcase-card showcase-secondary showcase-enter showcase-enter-papers">
-          <div className="showcase-copy"><p className="showcase-category"><Translate text="Past Papers" /></p><h3><Translate text="Practise with confidence." /></h3><p><Translate text="Find pastpapers with mark schemes for different subjects and years. Easily acessible and organised for consistent practice." /></p></div>
+          <div className="showcase-copy"><p className="showcase-category"><Translate text="Past Papers" /></p><h3><Translate text="Practise learned materials." /></h3><p><Translate text="Find pastpapers with mark schemes for different subjects and years. Easily acessible and organised for consistent practice." /></p></div>
           <div className="showcase-preview showcase-papers-preview" aria-hidden="true">
             <div className="showcase-preview-top"><span>IGCSE · <Translate text="Chemistry" /> 0620</span><span>2026</span></div>
             <div className="showcase-papers-session"><Translate text="May / June" /></div>
