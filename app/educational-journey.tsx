@@ -18,7 +18,7 @@ export default function EducationalJourney() {
   const animate = inView && !reduced;
   return <section id="journey" ref={ref} className="education-journey" aria-labelledby="education-journey-heading">
     <div className="shell">
-      <div className="education-journey-heading"><h2 id="education-journey-heading"><Translate text="More than an exam." /></h2><p><Translate text="Because education is a journey, not a destination." /></p></div>
+      <div className="education-journey-heading"><h2 id="education-journey-heading"><Translate text="We focus on impact of our work. Not profit made" /></h2><p><Translate text="Because academic goals matter. And so does a way to achieve them." /></p></div>
       <div className="education-journey-timeline">
         <motion.div aria-hidden="true" className="education-journey-line" initial={false} animate={animate ? { scaleX: [0, 1] } : { scaleX: 1 }} transition={reduced ? { duration: 0 } : { duration: 1.4, delay: 0.15, ease: [0.22, 1, 0.36, 1] }} />
         <ol className="education-journey-stages">{stages.map((stage, index) => <motion.li key={stage.number} className="education-journey-stage" initial={false} animate={animate ? { opacity: [0, 1], y: [12, 0] } : { opacity: 1, y: 0 }} transition={reduced ? { duration: 0 } : { duration: 0.55, delay: index * 0.55, ease: [0.22, 1, 0.36, 1] }}>
@@ -27,7 +27,8 @@ export default function EducationalJourney() {
           <div className="education-journey-copy"><h3><Translate text={stage.title} /></h3><p className="education-journey-subtitle"><Translate text={stage.subtitle} /></p><p className="education-journey-description"><Translate text={stage.description} /></p></div>
         </motion.li>)}</ol>
       </div>
-      <p className="education-journey-closing"><Translate text="From school examinations to higher education, every step matters." /></p>
+      <!--className="education-journey-closing"><Translate text="From school examinations to higher education, every step matters." -->
+      
     </div>
   </section>;
 }
