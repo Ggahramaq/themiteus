@@ -15,6 +15,25 @@ Themiteus began in September 2026, when we were preparing for national and inter
 We had to bring revision notes, past papers and marking schemes together ourselves, while figuring out how to prepare effectively. We started building Themiteus to make that process more connected and accessible for other students.
 
 ---
+THE CONTEXT
+
+## Three figures, different groups
+
+These figures describe different populations and show how many 2026 school graduates entered university. Placement participants include candidates from other years and sub-bachelor graduates.
+
+### 87,146
+
+Candidates in the first university placement competition in 2026. [State Examination Center (DİM), 27 August 2026](https://dim.gov.az/az/metbuat/xeberler/ali-tehsil-muessiselerine-qebulun-neticelerine-dair-bezi-statistik-melumatlar-i-merheleden-sonra-3).
+
+### 58,947
+
+Candidates admitted at that first placement stage, including 4,215 sub-bachelor graduates. [DİM, 27 August 2026](https://dim.gov.az/az/metbuat/xeberler/ali-tehsil-muessiselerine-qebulun-neticelerine-dair-bezi-statistik-melumatlar-i-merheleden-sonra-3).
+
+### 116,550
+
+Grade 11 graduates in the 2025–2026 school year. [Ministry of Science and Education, June 2026](https://edu.gov.az/accessibility/news-and-updates/23166-1).
+
+---
 
 THE CHALLENGE
 
