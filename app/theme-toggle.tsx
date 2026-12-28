@@ -3,20 +3,27 @@
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useLanguage } from "./i18n/language";
+import { matchesScopedKey, scopedStorage } from "./lib/sync/scope";
 
 const themeEvent = "themiteus-theme-change";
 
 function subscribe(callback: () => void) {
   function syncStoredTheme(event: StorageEvent) {
-    if (event.key === "themiteus-theme" || event.key === null) {
+    if (matchesScopedKey(event.key, "themiteus-theme")) {
       document.documentElement.dataset.theme = event.newValue === "dark" ? "dark" : "light";
       callback();
     }
   }
+  function syncScopeTheme() {
+    try { document.documentElement.dataset.theme = scopedStorage.getItem("themiteus-theme") === "dark" ? "dark" : "light"; } catch { return; }
+    callback();
+  }
   window.addEventListener(themeEvent, callback);
+  window.addEventListener("themiteus-data-scope", syncScopeTheme);
   window.addEventListener("storage", syncStoredTheme);
   return () => {
     window.removeEventListener(themeEvent, callback);
+    window.removeEventListener("themiteus-data-scope", syncScopeTheme);
     window.removeEventListener("storage", syncStoredTheme);
   };
 }
@@ -38,7 +45,7 @@ export default function ThemeToggle() {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.classList.add("theme-switching");
     root.dataset.theme = next;
-    try { localStorage.setItem("themiteus-theme", next); } catch { /* Keep the current session usable. */ }
+    try { scopedStorage.setItem("themiteus-theme", next); } catch { /* Keep the current session usable. */ }
     window.dispatchEvent(new Event(themeEvent));
     window.setTimeout(() => root.classList.remove("theme-switching"), 300);
   }

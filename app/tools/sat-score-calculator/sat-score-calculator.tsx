@@ -6,6 +6,7 @@ import { useLanguage } from "../../i18n/language";
 import { copy } from "./sat-copy";
 import { estimateSection, normalize, toCorrect, type Difficulty, type Estimate, type Section } from "./sat-scoring";
 import SatExtras from "./sat-extras";
+import { scopedStorage } from "../../lib/sync/scope";
 
 type Labels = { [K in keyof typeof copy.en]: string };
 type Mode = "correct" | "incorrect";
@@ -19,7 +20,7 @@ const interfaceCopy = {
 } as const;
 function loadState(): State {
   try {
-    const raw = JSON.parse(localStorage.getItem(storageKey) || "null");
+    const raw = JSON.parse(scopedStorage.getItem(storageKey) || "null");
     if (!raw || !Array.isArray(raw.values) || raw.values.length !== 4 || !raw.values.every((v: unknown, i: number) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= (i < 2 ? 27 : 22))) return initial;
     if (!["auto", "lower", "higher"].includes(raw.reading) || !["auto", "lower", "higher"].includes(raw.math) || !["correct", "incorrect"].includes(raw.mode)) return initial;
     return raw as State;
@@ -66,7 +67,7 @@ export default function SatScoreCalculator() {
   const ui = interfaceCopy[language];
   const [state, setState] = useState<State>(initial); const [ready, setReady] = useState(false); const [message, setMessage] = useState("");
   useEffect(() => { const id = requestAnimationFrame(() => { setState(loadState()); setReady(true); }); return () => cancelAnimationFrame(id); }, []);
-  useEffect(() => { if (ready) { try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* Storage is optional. */ } } }, [state, ready]);
+  useEffect(() => { if (ready) { try { scopedStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* Storage is optional. */ } } }, [state, ready]);
   const reading = estimateSection("reading", state.values[0], state.values[1], state.reading);
   const math = estimateSection("math", state.values[2], state.values[3], state.math);
   function updateValue(index: number, value: number) { setState(s => { const values: State["values"] = [...s.values]; values[index] = value; return { ...s, values }; }); }

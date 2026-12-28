@@ -1,171 +1,124 @@
 "use client";
 
-import { Translate, useLanguage } from "../i18n/language";
-
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowRight, BookOpen, CalendarDays, Check, ChevronRight, CircleHelp, ClipboardList, Compass, GraduationCap, LayoutGrid, LibraryBig, Menu, PanelLeftClose, X } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { examGroups, resourceHref } from "../exam-groups";
+import Image from "next/image";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, BarChart3, Bell, BookOpen, Bookmark, CalendarDays, Check, ChevronLeft, ChevronRight, CircleHelp, Clock3, ClipboardList, ExternalLink, LayoutGrid, Menu, NotebookPen, Pencil, Plus, Search, Settings, UserRound, X } from "lucide-react";
 import ThemeToggle from "../theme-toggle";
 import LanguageSelector from "../language-selector";
+import { useLanguage } from "../i18n/language";
+import { appendStudySession, emptyWorkspace, localWorkspaceRepository, workspaceResources, type WorkspaceResource, type WorkspaceState, type StudyTask } from "./workspace-data";
+import { translateDashboard } from "./translations";
+import LearningInsights from "./learning-insights";
+import AccountScreen from "../account/screen";
+import { learningStore, selectRecommendation } from "./learning-data";
+import { useLocalAuthTest } from "../lib/supabase/use-local-auth";
+import { accountDisplayName, matchesScopedKey, scopeIdentity } from "../lib/sync/scope";
+import { elapsedSeconds, loadStudyTimer, startStudyTimer, stopStudyTimer, toggleStudyTimer, settleFocusTimer, TimerConflictError, type StudyTimer } from "./timer-data";
 
-const storageKey = "themiteus-dashboard-onboarding-v1";
-const storageEvent = "themiteus-dashboard-update";
-const emptyState = '{"checked":[],"dismissed":false}';
-let memoryState = emptyState;
+const eventName = "themiteus-workspace-change";
+let snapshot: WorkspaceState | undefined;
+let snapshotScope = "";
+const initial = emptyWorkspace();
+function subscribe(cb: () => void) { window.addEventListener(eventName, cb); window.addEventListener("storage", cb); return () => { window.removeEventListener(eventName, cb); window.removeEventListener("storage", cb); }; }
+function getSnapshot() { const current=scopeIdentity(); if(snapshotScope!==current){snapshot=undefined;snapshotScope=current;} if (!snapshot) snapshot = localWorkspaceRepository.load(); return snapshot; }
+function updateState(next: WorkspaceState) { snapshot = next; try { localWorkspaceRepository.save(next); } catch { /* Keep this tab usable if storage is unavailable. */ } window.dispatchEvent(new Event(eventName)); }
+const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const shiftDay = (day: string, amount: number) => { const date = new Date(`${day}T12:00:00`); date.setDate(date.getDate() + amount); return dayKey(date); };
+const makeId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
+type View = "dashboard" | "planner" | "mistakes" | "progress" | "saved" | "insights" | "account";
+type Dialog = "onboarding" | "task" | "search" | "mistake" | "shortcuts" | "notifications" | null;
+const shortcutOptions = ["Revision notes", "Past papers", "Practice questions", "Study planner", "Mistake book", "Progress", "Saved resources"] as const;
 
-type ChecklistState = { checked: string[]; dismissed: boolean };
-const tasks = [
-  { id: "notes", title: "Explore revision notes", description: "Find a subject to begin with.", href: "/revision-notes", icon: BookOpen },
-  { id: "exams", title: "Choose an examination", description: "Explore DIM, IGCSE and SAT.", href: "#exams", icon: Compass },
-  { id: "subject", title: "Find your first subject", description: "See the subjects available to explore.", href: "#exams", icon: GraduationCap },
-  { id: "papers", title: "Explore past papers", description: "Find your exam and subject.", href: "/past-papers", icon: ClipboardList },
-] as const;
-
-function subscribe(callback: () => void) {
-  window.addEventListener(storageEvent, callback);
-  window.addEventListener("storage", callback);
-  return () => { window.removeEventListener(storageEvent, callback); window.removeEventListener("storage", callback); };
-}
-function readState() {
-  try { return localStorage.getItem(storageKey) || memoryState; } catch { return memoryState; }
-}
-function parseState(value: string): ChecklistState {
-  try {
-    const parsed = JSON.parse(value);
-    return { checked: Array.isArray(parsed.checked) ? parsed.checked.filter((item: unknown): item is string => typeof item === "string") : [], dismissed: parsed.dismissed === true };
-  } catch { return { checked: [], dismissed: false }; }
-}
-function saveState(value: ChecklistState) {
-  memoryState = JSON.stringify(value);
-  try { localStorage.setItem(storageKey, memoryState); } catch { /* Retain the checklist for this session. */ }
-  window.dispatchEvent(new Event(storageEvent));
-}
-
-function Sidebar({ open, close, sidebarRef, closeRef }: { open: boolean; close: () => void; sidebarRef: React.RefObject<HTMLElement | null>; closeRef: React.RefObject<HTMLButtonElement | null> }) {
-  const { t } = useLanguage();
-  return <>
-    {open && <button className="dash-backdrop" aria-label={t("Close navigation")} aria-hidden="true" tabIndex={-1} onClick={close} />}
-    <aside ref={sidebarRef} className={`dash-sidebar${open ? " is-open" : ""}`} id="dashboard-navigation" aria-label={t("Dashboard navigation")} role={open ? "dialog" : undefined} aria-modal={open ? true : undefined}>
-      <div className="dash-brand-row">
-        <Link className="brand-logo brand-logo-themed dash-brand" href="/" aria-label="Themiteus prep home" onClick={close}>
-          <Image className="brand-logo-light" src="/assets/themiteus-prep-logo.png" alt="" width={2172} height={724} sizes="155px" priority />
-          <Image className="brand-logo-dark" src="/assets/themiteus-prep-logo-dark.png" alt="" width={2172} height={724} sizes="155px" />
-        </Link>
-        <button ref={closeRef} className="dash-close" aria-label={t("Close navigation")} onClick={close}><PanelLeftClose size={19} /></button>
-      </div>
-      <nav className="dash-nav" aria-label={t("Student workspace")}>
-        <p className="dash-nav-label"><Translate text={"Overview"} /></p>
-        <Link href="/dashboard" className="dash-nav-link is-active" aria-current="page" onClick={close}><LayoutGrid size={17} /><Translate text={"Dashboard"} /></Link>
-        <p className="dash-nav-label"><Translate text={"Study"} /></p>
-        <Link href="/revision-notes" className="dash-nav-link" onClick={close}><BookOpen size={17} /><Translate text={"Revision Notes"} /></Link>
-        <Link href="/past-papers" className="dash-nav-link" onClick={close}><ClipboardList size={17} /><Translate text={"Past Papers"} /></Link>
-        <a href="#exams" className="dash-nav-link" onClick={close}><Compass size={17} /><Translate text={"Exams"} /></a>
-      </nav>
-    </aside>
-  </>;
-}
-
-function GettingStarted() {
-  const { t } = useLanguage();
-  const state = parseState(useSyncExternalStore(subscribe, readState, () => emptyState));
-  const [reviewCompleted, setReviewCompleted] = useState(false);
-  const completed = tasks.filter((task) => state.checked.includes(task.id)).length;
-  if (state.dismissed) return <button className="dash-restore" onClick={() => saveState({ ...state, dismissed: false })}><Translate text={"Show getting started"} />{" "}<ChevronRight size={15} /></button>;
-  if (completed === tasks.length && !reviewCompleted) return <button className="dash-restore" onClick={() => setReviewCompleted(true)}><Check size={15} /> <Translate text={"Getting started complete · Review steps"} />{" "}<ChevronRight size={15} /></button>;
-  function toggle(id: string) {
-    saveState({ ...state, checked: state.checked.includes(id) ? state.checked.filter((item) => item !== id) : [...state.checked, id] });
-  }
-  return <section className="dash-card dash-onboarding" aria-labelledby="getting-started-title">
-    <div className="dash-card-heading dash-onboarding-heading">
-      <div><h2 id="getting-started-title"><Translate text={"Getting started"} /></h2><p><Translate text={"Everything you need to begin preparing with confidence."} /></p></div>
-      <div className="dash-onboarding-actions"><span className="dash-progress-label">{completed} <Translate text={"of"} />{" "}{tasks.length} <Translate text={"complete"} /></span><button className="dash-icon-button" aria-label={t("Dismiss getting started")} onClick={() => saveState({ ...state, dismissed: true })}><X size={17} /></button></div>
-    </div>
-    <div className="dash-progress-track" role="progressbar" aria-label={t("Getting started completion")} aria-valuemin={0} aria-valuemax={tasks.length} aria-valuenow={completed}><span style={{ width: `${completed / tasks.length * 100}%` }} /></div>
-    <div className="dash-tasks">
-      {tasks.map(({ id, title, description, href, icon: Icon }) => <div className="dash-task" key={id}>
-        <button className={`dash-check${state.checked.includes(id) ? " is-checked" : ""}`} type="button" role="checkbox" aria-checked={state.checked.includes(id)} aria-label={`${t(state.checked.includes(id) ? "Mark incomplete" : "Mark complete")}: ${t(title)}`} onClick={() => toggle(id)}>{state.checked.includes(id) && <Check size={13} />}</button>
-        <Link href={href} className="dash-task-link"><span className="dash-task-title"><Icon size={15} />{t(title)}<ArrowRight size={15} /></span><span>{t(description)}</span></Link>
-      </div>)}
-    </div>
-    <p className="dash-check-hint"><Translate text={"Check off each step when you have completed it. Saved on this device."} /></p>
-  </section>;
-}
-
-function StudyActivity() {
-  const { language, t } = useLanguage();
-  const localDay = useSyncExternalStore(() => () => {}, () => {
-    const now = new Date();
-    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  }, () => "");
-  const date = localDay ? new Date(`${localDay}T12:00:00`) : null;
-  const year = date?.getFullYear() ?? 2000;
-  const month = date?.getMonth() ?? 0;
-  const first = (new Date(year, month, 1).getDay() + 6) % 7;
-  const days = new Date(year, month + 1, 0).getDate();
-  const slots = Math.ceil((first + days) / 7) * 7;
-  return <section className="dash-card dash-activity" aria-labelledby="activity-title">
-    <div className="dash-card-heading dash-card-heading-border"><div><h2 id="activity-title"><Translate text={"Study activity"} /></h2><p><Translate text={"A little progress adds up."} /></p></div><CalendarDays size={17} aria-hidden="true" /></div>
-    <div className="dash-activity-body">
-      <div className="dash-calendar-top"><strong>{date ? date.toLocaleDateString(language, { month: "long", year: "numeric" }) : t("This month")}</strong><span><Translate text={"Activity calendar"} /></span></div>
-      <div className="dash-calendar" aria-label={t("Activity tracking is not available yet.")}>
-        {["M", "T", "W", "T", "F", "S", "S"].map((day, index) => <span className="dash-weekday" key={`${day}-${index}`}>{day}</span>)}
-        {Array.from({ length: slots }, (_, index) => { const day = index - first + 1; return <span key={index} className={`dash-calendar-cell${day < 1 || day > days || !date ? " is-blank" : ""}${date && day === date.getDate() ? " is-today" : ""}`} aria-hidden="true" />; })}
-      </div>
-      <p className="dash-activity-note"><Translate text={"Activity tracking is not available yet."} /></p>
-    </div>
-  </section>;
-}
-
-export default function Dashboard() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
-  const closeButton = useRef<HTMLButtonElement>(null);
-  const sidebar = useRef<HTMLElement>(null);
-  const wasOpen = useRef(false);
-  useEffect(() => {
-    if (!menuOpen) {
-      if (wasOpen.current) menuButton.current?.focus();
-      wasOpen.current = false;
-      return;
-    }
-    wasOpen.current = true;
-    closeButton.current?.focus();
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") { setMenuOpen(false); return; }
-      if (event.key !== "Tab") return;
-      const focusable = sidebar.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
-      if (!focusable?.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!sidebar.current?.contains(document.activeElement)) { event.preventDefault(); (event.shiftKey ? last : first).focus(); }
-      else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    }
-    function onResize() { if (window.matchMedia("(min-width: 821px)").matches) setMenuOpen(false); }
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("resize", onResize);
-    return () => { window.removeEventListener("keydown", onKeyDown); window.removeEventListener("resize", onResize); };
-  }, [menuOpen]);
-
-  return <div className="dashboard-app">
-    <a className="skip-link" href="#dashboard-main"><Translate text={"Skip to content"} /></a>
-    <Sidebar open={menuOpen} close={() => setMenuOpen(false)} sidebarRef={sidebar} closeRef={closeButton} />
-    <div className="dash-workspace" inert={menuOpen || undefined}>
-      <header className="dash-topbar"><div className="dash-topbar-title"><button ref={menuButton} className="dash-menu-button" aria-label="Open navigation" aria-expanded={menuOpen} aria-controls="dashboard-navigation" onClick={() => setMenuOpen(true)}><Menu size={21} /></button><LayoutGrid size={17} /><span><Translate text={"Dashboard"} /></span></div><div className="dash-topbar-actions"><ThemeToggle /><LanguageSelector /></div></header>
-      <main id="dashboard-main" className="dash-main">
-        <div className="dash-welcome"><div><span className="dash-eyebrow"><span /> <Translate text={"YOUR LEARNING SPACE"} /></span><h1><Translate text={"Welcome to your learning space"} /><span className="dash-title-dot">.</span></h1><p><Translate text={"Find your next step and make space for progress."} /></p></div><Link href="/revision-notes" className="dash-primary"><Translate text={"Continue studying"} />{" "}<ArrowRight size={16} /></Link></div>
-        <GettingStarted />
-        <div className="dash-content-grid">
-          <section className="dash-card dash-study-card"><div className="dash-card-heading dash-card-heading-border"><div><h2><Translate text={"Today’s plan"} /></h2><p><Translate text={"A good place to start."} /></p></div><CalendarDays size={17} /></div><div className="dash-card-body"><span className="dash-empty-icon"><CalendarDays size={20} /></span><h3><Translate text={"Your study plan starts here"} /></h3><p><Translate text={"Planning tools aren’t available yet. For now, explore a subject at your own pace."} /></p><Link className="dash-text-link" href="/revision-notes"><Translate text={"Explore revision notes"} />{" "}<ArrowRight size={15} /></Link></div></section>
-          <section className="dash-card dash-study-card"><div className="dash-card-heading dash-card-heading-border"><div><h2><Translate text={"Continue learning"} /></h2><p><Translate text={"Find your next starting point."} /></p></div><BookOpen size={17} /></div><div className="dash-card-body"><span className="dash-empty-icon"><LibraryBig size={20} /></span><h3><Translate text={"Start with a subject"} /></h3><p><Translate text={"Choose an exam and explore the revision notes and past paper pages for its subjects."} /></p><a className="dash-text-link" href="#exams"><Translate text={"Explore exams"} />{" "}<ArrowRight size={15} /></a></div></section>
-          <StudyActivity />
-        </div>
-        <section className="dash-exams-section" id="exams" aria-labelledby="exams-title"><div className="dash-section-title"><div><span className="dash-eyebrow"><Translate text={"FIND YOUR PATH"} /></span><h2 id="exams-title"><Translate text={"Explore by exam"} /></h2><p><Translate text={"Choose a subject to find its resource pages."} /></p></div><span className="dash-section-count"><Translate text={"4 exam pathways"} /></span></div><div className="dash-exam-grid">{examGroups.map((group, index) => <article className="dash-card dash-exam-card" key={group.slug}><div className="dash-exam-top"><span className="dash-exam-number">0{index + 1}</span><ArrowDownRight size={17} /></div><h3><Translate text={group.name} /></h3><p>{group.subjects.length} <Translate text={"subjects to explore"} /></p><div className="dash-exam-subjects">{group.subjects.map((subject) => <div className="dash-exam-subject" key={subject.slug}><span><Translate text={subject.name} /></span><div><Link href={resourceHref("revision-notes", group, subject)} aria-label={`${group.name}: ${subject.resourceLabel} revision notes`}><Translate text={"Notes"} /></Link><Link href={resourceHref("past-papers", group, subject)} aria-label={`${group.name}: ${subject.resourceLabel} past papers`}><Translate text={"Papers"} /></Link></div></div>)}</div></article>)}</div><p className="dash-availability"><CircleHelp size={15} /> <Translate text={"Resource pages are available to explore; learning materials are being prepared."} /></p></section>
-        <section className="dash-quick-section" aria-labelledby="quick-title"><div className="dash-section-title"><div><span className="dash-eyebrow"><Translate text={"PICK UP AND GO"} /></span><h2 id="quick-title"><Translate text={"Quick access"} /></h2></div></div><div className="dash-quick-grid"><Link className="dash-card dash-quick-link" href="/revision-notes"><span className="dash-quick-icon"><BookOpen size={19} /></span><span><strong><Translate text={"Revision Notes"} /></strong><small><Translate text={"Explore notes by subject"} /></small></span><ArrowRight size={17} /></Link><Link className="dash-card dash-quick-link" href="/past-papers"><span className="dash-quick-icon"><ClipboardList size={19} /></span><span><strong><Translate text={"Past Papers"} /></strong><small><Translate text={"Find your exam and subject"} /></small></span><ArrowRight size={17} /></Link><Link className="dash-card dash-quick-link" href="/"><span className="dash-quick-icon"><Compass size={19} /></span><span><strong>Themiteus prep</strong><small><Translate text={"Return to the main site"} /></small></span><ArrowRight size={17} /></Link></div></section>
-        <footer className="dash-footer"><span>Themiteus prep</span><span><Translate text={"Thoughtful preparation, made accessible."} /></span></footer>
-      </main>
-    </div>
+export default function Dashboard({ initialView = "dashboard" }: { initialView?: View }) {
+  const { language, t: existingT } = useLanguage();
+  const authEnabled = useLocalAuthTest();
+  const tr = (s: string) => { const translated = translateDashboard(language, s); return translated === s ? existingT(s) : translated; };
+  const state = useSyncExternalStore(subscribe, getSnapshot, () => initial);
+  const learning = useSyncExternalStore(learningStore.subscribe, learningStore.getSnapshot, learningStore.getServerSnapshot);
+  const [view, setView] = useState<View>(initialView);
+  const [dialog, setDialog] = useState<Dialog>(null);
+  const [onboardingStep, setOnboardingStep] = useState(0);
+  const [draft, setDraft] = useState<WorkspaceState>(initial);
+  const [selectedDay, setSelectedDay] = useState("");
+  const [weekOffset, setWeekOffset] = useState(0);
+  const [time, setTime] = useState(30);
+  const [menu, setMenu] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [query, setQuery] = useState("");
+  const [editing, setEditing] = useState<StudyTask | null>(null);
+  const [taskForm, setTaskForm] = useState({ resourceId: "", title: "", date: "", minutes: 30 });
+  const [mistakeForm, setMistakeForm] = useState({ resourceId: "", questionReference: "", answer: "", correction: "" });
+  const [timer, setTimer] = useState<StudyTimer | null>(null);
+  const [timerReady, setTimerReady] = useState(false);
+  const [timerError, setTimerError] = useState(false);
+  const [timerConflict, setTimerConflict] = useState(false);
+  const [seconds, setSeconds] = useState(0);
+  const [clock, setClock] = useState<Date | null>(null);
+  const today = clock ? dayKey(clock) : "";
+  const currentDay = selectedDay || today;
+  const displayName = state.name || accountDisplayName();
+  const resources = workspaceResources;
+  const resource = (id: string) => resources.find((r) => r.id === id);
+  const subjects = useMemo(() => resources.filter((r) => r.exam === draft.exam && r.kind === "revision-notes" && r.id.split(":").length === 3), [draft.exam, resources]);
+  const plan = state.tasks.filter((task) => task.date === currentDay);
+  const suggested = today ? selectRecommendation(state, learning, today, time) : null;
+  const recommendation = state.tasks.find((task) => task.id === suggested?.taskId);
+  const recommendationResource = suggested ? resource(suggested.resourceId) : undefined;
+  const days = today && clock ? Array.from({ length: 7 }, (_, i) => shiftDay(today, weekOffset * 7 + i - (clock.getDay() + 6) % 7)) : [];
+  const weeklySessions = state.sessions.filter((s) => days.includes(dayKey(new Date(s.startedAt))));
+  const upcoming = Object.entries(state.examDates).filter(([, date]) => date >= today && !!date).sort((a, b) => a[1].localeCompare(b[1]));
+  const shortcuts = state.shortcuts.length ? state.shortcuts : ["Revision notes", "Past papers", "Study planner"];
+  const save = (patch: Partial<WorkspaceState>) => updateState({ ...state, ...patch });
+  const recordSession = useCallback((session: import("./workspace-data").StudySession) => { appendStudySession(session);snapshot=localWorkspaceRepository.load();window.dispatchEvent(new Event(eventName)); }, []);
+  const setPage = (v: View) => { setView(v); setMenu(false); };
+  const openProfile = () => { setDraft({ ...state }); setOnboardingStep(0); setDialog("onboarding"); setMenu(false); };
+  const openTask = (task?: StudyTask, date = currentDay || today) => { setEditing(task ?? null); setTaskForm(task ? { resourceId: task.resourceId, title: task.title, date: task.date, minutes: task.minutes } : { resourceId: "", title: "", date, minutes: 30 }); setDialog("task"); };
+  const toggleBookmark = (id: string) => save({ bookmarks: state.bookmarks.includes(id) ? state.bookmarks.filter((x) => x !== id) : [...state.bookmarks, id] });
+  const openResource = (r: WorkspaceResource) => { window.open(r.href, "_blank", "noopener,noreferrer"); };
+  useEffect(() => { const id = window.setTimeout(() => setClock(new Date()), 0); const interval = window.setInterval(() => setClock(new Date()), 60000); return () => { clearTimeout(id); clearInterval(interval); }; }, []);
+  useEffect(() => { if (!dialog) return; const previous = document.activeElement as HTMLElement | null; const modal = document.querySelector<HTMLElement>(".ws-dialog"); const focusable = () => Array.from(modal?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])') ?? []); const id = window.setTimeout(() => (modal?.querySelector<HTMLElement>("[autofocus]") ?? focusable()[0])?.focus(), 0); const trap = (event: KeyboardEvent) => { if (event.key !== "Tab") return; const items = focusable(); if (!items.length) return; const first = items[0], last = items[items.length - 1]; if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); } }; document.addEventListener("keydown", trap); return () => { clearTimeout(id); document.removeEventListener("keydown", trap); previous?.focus(); }; }, [dialog]);
+  useEffect(() => { const onKey = (event: KeyboardEvent) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setQuery(""); setDialog("search"); } if (event.key === "Escape") { setDialog(null); setMenu(false); } }; window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey); }, []);
+  useEffect(() => { const onStorage = (event: StorageEvent) => { if (matchesScopedKey(event.key, "themiteus-learning-workspace-v1")) { snapshot = localWorkspaceRepository.load(); window.dispatchEvent(new Event(eventName)); } }; window.addEventListener("storage", onStorage); return () => window.removeEventListener("storage", onStorage); }, []);
+  useEffect(()=>{const id=window.setTimeout(()=>{setTimer(loadStudyTimer());setTimerReady(true);},0);return()=>clearTimeout(id);},[]);
+  useEffect(()=>{if(!timer)return;const tick=()=>setSeconds(elapsedSeconds(timer.accumulatedSeconds,timer.segmentStartedAt??timer.startedAt,timer.running));tick();const interval=window.setInterval(tick,1000);return()=>clearInterval(interval);},[timer]);
+  useEffect(()=>{const tick=()=>{try{settleFocusTimer(recordSession);}catch{setTimerError(true);}};tick();const interval=window.setInterval(tick,1000);return()=>clearInterval(interval);},[recordSession]);
+  const stopTimer = () => {try{stopStudyTimer(recordSession);setTimer(null);setSeconds(0);setTimerError(false);setTimerConflict(false);}catch{setTimerError(true);}};
+  const finishOnboarding = () => {
+    const ordered = [...draft.prioritySubjects, ...draft.subjects.filter((s) => !draft.prioritySubjects.includes(s))];
+    const additions = ordered.map((subject, index) => { const r = resources.find((item) => item.exam === draft.exam && item.subject === subject && item.kind === "revision-notes" && item.id.split(":").length > 3) ?? resources.find((item) => item.exam === draft.exam && item.subject === subject && item.kind === "revision-notes"); return r ? { id: makeId(), resourceId: r.id, title: r.title, date: shiftDay(today, Math.floor(index / Math.max(1, Math.floor(draft.dailyGoalMinutes / 15)))), minutes: 15 } : null; }).filter((task): task is StudyTask => task !== null);
+    updateState({ ...draft, onboardingComplete: true, tasks: [...state.tasks, ...additions.filter((task) => !state.tasks.some((old) => old.resourceId === task.resourceId && !old.completedAt))] }); setDialog(null);
+  };
+  const saveTask = () => { if (!taskForm.resourceId || !taskForm.date) return; const r = resource(taskForm.resourceId); const task: StudyTask = { id: editing?.id ?? makeId(), ...taskForm, title: taskForm.title.trim() || r?.title || "", completedAt: editing?.completedAt }; save({ tasks: editing ? state.tasks.map((x) => x.id === task.id ? task : x) : [...state.tasks, task] }); setDialog(null); };
+  const taskRow = (task: StudyTask) => { const r = resource(task.resourceId); return <div className="ws-task" key={task.id}><button className={`ws-check ${task.completedAt ? "checked" : ""}`} aria-label={tr(task.completedAt ? "Mark incomplete" : "Mark complete")} onClick={() => save({ tasks: state.tasks.map((x) => x.id === task.id ? { ...x, completedAt: x.completedAt ? undefined : new Date().toISOString() } : x) })}>{task.completedAt && <Check size={14}/>}</button><button className="ws-task-title" onClick={() => r && openResource(r)}><strong>{task.title}</strong><small>{r ? `${tr(r.subjectName)} · ${tr(r.kind === "revision-notes" ? "Revision notes" : "Past papers")}` : ""}</small></button><span className="ws-muted">{task.minutes} min</span><button className="ws-icon" aria-label={tr("Edit")} onClick={() => openTask(task)}><Pencil size={16}/></button></div>; };
+  const navigateShortcut = (name: string) => { if (name === "Study planner") setPage("planner"); else if (name === "Mistake book") setPage("mistakes"); else if (name === "Progress") setPage("progress"); else if (name === "Saved resources") setPage("saved"); else window.location.assign(name === "Revision notes" ? "/revision-notes" : name === "Past papers" ? "/past-papers" : "/tools/mark-scheme-tester"); };
+  const calendar = <section className="ws-card"><div className="ws-between"><h2>{tr("This week")}</h2><div><button className="ws-icon" aria-label="Previous week" onClick={() => setWeekOffset(weekOffset - 1)}><ChevronLeft size={18}/></button><button className="ws-icon" aria-label="Next week" onClick={() => setWeekOffset(weekOffset + 1)}><ChevronRight size={18}/></button></div></div><div className="ws-week">{days.map((day) => { const d = new Date(`${day}T12:00:00`); return <button key={day} className={day === currentDay ? "active" : ""} onClick={() => { setSelectedDay(day); setPage("planner"); }} aria-label={d.toLocaleDateString(language, { dateStyle: "full" })}><span>{d.toLocaleDateString(language, { weekday: "short" })}</span><strong>{d.getDate()}</strong><i className={state.tasks.some((task) => task.date === day) ? "has" : ""}/></button>; })}</div><div className="ws-rule"><h3>{tr("Upcoming examinations")}</h3>{upcoming.length ? upcoming.slice(0, 3).map(([subject, date]) => <div className="ws-exam" key={subject}><strong>{tr(resources.find((r) => r.subject === subject && r.exam === state.exam)?.subjectName ?? subject)}</strong><small>{new Date(`${date}T12:00:00`).toLocaleDateString(language, { dateStyle: "medium" })} · {Math.max(0, Math.round((new Date(`${date}T12:00:00`).getTime() - new Date(`${today}T12:00:00`).getTime()) / 86400000))} {tr("days remaining")}</small></div>) : <p className="ws-muted">{tr("Add exam dates in settings.")}</p>}<button className="ws-link" onClick={openProfile}>{tr("Settings")} <ArrowRight size={15}/></button></div><button className="ws-link" onClick={() => setPage("planner")}>{tr("Open planner")} <ArrowRight size={15}/></button></section>;
+  const stats = <section className="ws-card"><div className="ws-between"><h2>{tr("Weekly study")}</h2><button className="ws-icon" aria-label={tr("Progress")} onClick={() => setPage("progress")}><BarChart3 size={18}/></button></div><div className="ws-stats"><div><strong>{Math.floor(weeklySessions.reduce((total, s) => total + s.durationSeconds, 0) / 60)}</strong><small>{tr("minutes")}</small></div><div><strong>{weeklySessions.length}</strong><small>{tr("sessions")}</small></div></div><div className="ws-bars">{days.map((day) => { const secondsOnDay = weeklySessions.filter((s) => dayKey(new Date(s.startedAt)) === day).reduce((a, b) => a + b.durationSeconds, 0); return <div key={day}><span style={{ height: `${Math.min(100, secondsOnDay / Math.max(1, state.dailyGoalMinutes * 60) * 100)}%` }} /><small>{new Date(`${day}T12:00:00`).toLocaleDateString(language, { weekday: "short" })}</small></div>; })}</div></section>;
+  return <div className={`workspace ${collapsed ? "ws-collapsed" : ""}`}>
+    {menu && <button className="ws-scrim" aria-label={tr("Close")} onClick={() => setMenu(false)}/>}
+    <aside inert={dialog ? true : undefined} className={`ws-sidebar ${menu ? "open" : ""}`}><div className="ws-brand"><Link className="brand-logo brand-logo-themed ws-brand-logo" href="/" aria-label="Themiteus prep home"><Image className="brand-logo-light" src="/assets/themiteus-prep-logo.png" alt="" width={2172} height={724} sizes="150px" priority/><Image className="brand-logo-dark" src="/assets/themiteus-prep-logo-dark.png" alt="" width={2172} height={724} sizes="150px" priority/></Link><button className="ws-icon" aria-label="Toggle sidebar" onClick={() => { setCollapsed(!collapsed); setMenu(false); }}><Menu size={19}/></button></div><nav>
+      <div className="ws-label">{tr("Overview")}</div>{([["Dashboard", "dashboard", LayoutGrid], ["Study planner", "planner", CalendarDays], ["Mistake book", "mistakes", NotebookPen], ["Progress", "progress", BarChart3], ["Learning insights", "insights", BarChart3]] as const).map(([label, target, Icon]) => <button title={tr(label)} className={view === target ? "active" : ""} key={target} onClick={() => setPage(target)}><Icon size={18}/><span>{tr(label)}</span></button>)}
+      <div className="ws-label">{tr("Library")}</div><Link href="/revision-notes"><BookOpen size={18}/><span>{tr("Revision notes")}</span></Link><Link href="/past-papers"><ClipboardList size={18}/><span>{tr("Past papers")}</span></Link><Link href="/tools/mark-scheme-tester"><NotebookPen size={18}/><span>{tr("Practice questions")}</span></Link><button onClick={() => setPage("saved")}><Bookmark size={18}/><span>{tr("Saved resources")}</span></button>
+      <div className="ws-label">{tr("My subjects")}</div>{state.subjects.map((slug) => { const r = resources.find((x) => x.exam === state.exam && x.subject === slug && x.id.split(":").length === 3); return r && <Link href={r.href} key={slug}><span className="ws-dot"/><span>{tr(r.subjectName)}</span></Link>; })}<button onClick={openProfile}><Plus size={18}/><span>{tr("Add or manage subjects")}</span></button>
+      <div className="ws-label">{tr("Other")}</div><Link href="/tools/mark-scheme-tester"><ClipboardList size={18}/><span>{tr("Practice questions")}</span></Link><Link href="/tools/sat-score-calculator"><ClipboardList size={18}/><span>SAT Score Calculator</span></Link><Link href="/tools/grade-predictor"><BarChart3 size={18}/><span>Grade Predictor</span></Link><button onClick={openProfile}><Settings size={18}/><span>{tr("Settings")}</span></button><Link href="/support"><CircleHelp size={18}/><span>{tr("Help and feedback")}</span></Link><Link href="/"><ExternalLink size={18}/><span>{tr("Return to website")}</span></Link>
+    </nav><button className="ws-user" onClick={openProfile}><span className="ws-avatar">{(displayName || "G").slice(0, 1).toUpperCase()}</span><span>{displayName || tr("Guest")}<small>{tr("Your data is saved on this device.")}</small></span></button></aside>
+    <div className="ws-body" inert={dialog ? true : undefined}><div className="ws-top"><button className="ws-icon" aria-label="Toggle navigation" onClick={() => { if (window.innerWidth <= 900) setMenu(true); else setCollapsed(!collapsed); }}><Menu size={20}/></button><button className="ws-exam-select" onClick={openProfile}>{state.exam === "igcse" ? "Cambridge IGCSE" : state.exam === "dim" ? "DİM Year 9" : tr("No examination selected")}</button><div className="ws-top-spacer"/><button className="ws-search" onClick={() => { setQuery(""); setDialog("search"); }}><Search size={17}/><span>{tr("Search resources")}</span><kbd>Ctrl K</kbd></button><button className="ws-icon" aria-label={tr("Notifications")} onClick={() => setDialog("notifications")}><Bell size={19}/></button><ThemeToggle/><LanguageSelector/>{authEnabled && <Link className="ws-icon" href="/dashboard/account" aria-label={language === "ru" ? "Аккаунт" : language === "az" ? "Hesab" : "Account"}><UserRound size={19}/></Link>}<button className="ws-avatar ws-account" onClick={openProfile} aria-label={tr("Settings")}>{(displayName || "G").slice(0,1).toUpperCase()}</button></div>
+    <main className="ws-main">{view === "dashboard" ? <><header className="ws-header"><div><h1>{clock ? tr(clock.getHours() < 12 ? "Good morning" : clock.getHours() < 18 ? "Good afternoon" : "Good evening") : tr("Your learning space")}{displayName ? `, ${displayName}` : ""}</h1><p>{clock?.toLocaleDateString(language, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p></div><div className="ws-time"><Clock3 size={18}/><span>{tr("Time available")}</span><div className="ws-segment">{[15,30,45,60].map((n) => <button key={n} className={time === n ? "active" : ""} onClick={() => setTime(n)}>{n} min</button>)}</div></div></header>
+      <div className="ws-grid"><div className="ws-stack"><motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .25 }} className="ws-hero ws-card"><span className="ws-hero-label">{tr("Continue studying")}</span><h2>{recommendation?.title ?? recommendationResource?.title ?? tr("Choose your first session")}</h2><p>{recommendationResource ? `${tr(recommendationResource.subjectName)} · ${tr(recommendationResource.kind === "revision-notes" ? "Revision notes" : "Past papers")} · ${recommendation?.minutes ?? 15} min` : tr("Create a plan based on your subjects and goals.")}</p>{suggested && suggested.reason !== "plan" && <p>{tr(suggested.reason === "review" ? "Review is due" : suggested.reason === "mistakes" ? "Review an earlier mistake" : "Build confidence in this topic")}</p>}{recommendationResource ? <button className="ws-primary" onClick={() => suggested?.reason === "mistakes" ? setPage("mistakes") : openResource(recommendationResource)}>{tr(suggested?.reason === "mistakes" ? "Mistake book" : "Open resource")} <ArrowRight size={17}/></button> : <button className="ws-primary" onClick={openProfile}>{tr("Set up my plan")} <ArrowRight size={17}/></button>}{(recommendationResource || timer) && <div className="ws-timer"><button disabled={!timerReady} onClick={() => timer ? stopTimer() : (()=>{try{setTimer(startStudyTimer(recommendationResource!.id));setTimerError(false);setTimerConflict(false);}catch(error){setTimerConflict(error instanceof TimerConflictError);setTimerError(!(error instanceof TimerConflictError));}})()}>{tr(timer ? "Stop timer" : "Start timer")}{timer ? ` ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,"0")}` : ""}</button>{timer && <button onClick={()=>{try{setTimer(toggleStudyTimer());setTimerError(false);setTimerConflict(false);}catch(error){setTimerConflict(error instanceof TimerConflictError);setTimerError(!(error instanceof TimerConflictError));}}}>{tr(timer.running?"Pause timer":"Resume timer")}</button>}<small>{tr(timer && !timer.running ? "Timer is paused." : "Timer keeps running when you switch tabs.")}</small>{timerError && <small role="alert">{tr("Could not save. Check browser storage settings.")}</small>}{timerConflict && <small role="alert">{tr("Pause or stop the other timer first.")}</small>}</div>}</motion.section>
+      <section className="ws-card"><div className="ws-between"><h2>{tr("Today's plan")} <small>{state.tasks.filter((x) => x.date === today && x.completedAt).length} / {state.tasks.filter((x) => x.date === today).length}</small></h2><button className="ws-link" onClick={() => { setSelectedDay(today); openTask(undefined, today); }}><Plus size={16}/>{tr("Add session")}</button></div>{state.tasks.filter((task) => task.date === today).map(taskRow)}{!state.tasks.some((task) => task.date === today) && <p className="ws-empty">{tr("No sessions planned for this day.")}</p>}</section>
+      <LearningInsights state={state} update={save} today={today} recordSession={recordSession} summary openDetails={() => setPage("insights")}/>
+      <section className="ws-card"><div className="ws-between"><h2>{tr("Quick access")}</h2><button className="ws-icon" aria-label={tr("Edit")} onClick={() => { setDraft({ ...state, shortcuts }); setDialog("shortcuts"); }}><Pencil size={17}/></button></div><div className="ws-shortcuts">{shortcuts.map((name) => <button key={name} onClick={() => navigateShortcut(name)}>{tr(name)} <ArrowRight size={16}/></button>)}</div></section>
+      <section className="ws-card"><h2>{tr("Recent activity")}</h2>{state.sessions.slice(-3).reverse().map((session) => <div className="ws-exam" key={session.id}><strong>{resource(session.resourceId)?.title}</strong><small>{new Date(session.startedAt).toLocaleDateString(language)} · {Math.floor(session.durationSeconds / 60)} {tr("minutes")}</small></div>)}{!state.sessions.length && <p className="ws-empty">{tr("No activity recorded yet.")}</p>}</section></div><div className="ws-stack">{calendar}{stats}<section className="ws-card"><h2>{tr("Subject progress")}</h2>{state.subjects.map((subject) => { const tasks = resources.filter((r) => r.exam === state.exam && r.subject === subject && r.kind === "revision-notes" && r.id.split(":").length > 3); const finished = tasks.filter((r) => !!learning.topics[r.id]?.completedAt).length; return <div className="ws-progress" key={subject}><div className="ws-between"><span>{tr(resources.find((r) => r.exam === state.exam && r.subject === subject)?.subjectName ?? subject)}</span><small>{finished}/{tasks.length}</small></div><div><i style={{ width: `${tasks.length ? 100 * finished / tasks.length : 0}%` }}/></div></div>; })}{!state.subjects.length && <p className="ws-empty">{tr("No completed sessions yet.")}</p>}</section><section className="ws-card"><div className="ws-between"><h2>{tr("Bookmarks")}</h2><button className="ws-link" onClick={() => setPage("saved")}>{tr("Saved resources")}</button></div>{state.bookmarks.slice(0,3).map((id) => { const r = resource(id); return r && <div className="ws-exam" key={id}><Link href={r.href}>{r.title}</Link><small>{tr(r.subjectName)}</small></div>; })}{!state.bookmarks.length && <p className="ws-empty">{tr("No saved resources yet.")}</p>}<button className="ws-link" onClick={() => { setQuery(""); setDialog("search"); }}>{tr("Search resources")} <ArrowRight size={15}/></button></section></div></div></> : <><header className="ws-header"><div><button className="ws-link" onClick={() => setPage("dashboard")}><ArrowLeft size={16}/> {tr("Dashboard")}</button><h1>{tr(view === "planner" ? "Study planner" : view === "mistakes" ? "Mistake book" : view === "progress" ? "Progress" : view === "insights" ? "Learning insights" : view === "account" ? "Account" : "Saved resources")}</h1></div></header><div className={view === "account" ? "ws-account-grid" : "ws-grid"}><div className="ws-stack">{view === "account" && <AccountScreen embedded/>}{view === "insights" && <LearningInsights state={state} update={save} today={today} recordSession={recordSession}/>} {view === "planner" && <section className="ws-card"><div className="ws-between"><h2>{currentDay ? new Date(`${currentDay}T12:00:00`).toLocaleDateString(language, { dateStyle:"full" }) : tr("Selected day")}</h2><button className="ws-link" onClick={() => openTask()}><Plus size={16}/>{tr("Add session")}</button></div>{plan.map(taskRow)}{!plan.length && <p className="ws-empty">{tr("No sessions planned for this day.")}</p>}</section>}{view === "mistakes" && <section className="ws-card"><div className="ws-between"><h2>{tr("Mistake book")}</h2><button className="ws-link" onClick={() => { setMistakeForm({ resourceId:"",questionReference:"",answer:"",correction:"" }); setDialog("mistake"); }}><Plus size={16}/>{tr("Record a mistake")}</button></div>{state.mistakes.map((m) => <div className="ws-mistake" key={m.id}><strong>{m.questionReference}</strong><p>{m.answer} → {m.correction}</p><small>{resource(m.resourceId)?.title}</small>{m.questionUrl && <a className="ws-link" href={m.questionUrl} target="_blank" rel="noopener noreferrer">{tr("Open resource")} <ExternalLink size={14}/></a>}<div><button className="ws-link" onClick={() => save({ mistakes: state.mistakes.map((x) => x.id === m.id ? { ...x, reviewedAt: x.reviewedAt ? undefined : new Date().toISOString() } : x) })}>{tr(m.reviewedAt ? "Reviewed" : "Review")}</button><button className="ws-link" onClick={() => save({ mistakes: state.mistakes.filter((x) => x.id !== m.id) })}>{tr("Remove")}</button></div></div>)}{!state.mistakes.length && <p className="ws-empty">{tr("No mistakes recorded yet.")}</p>}</section>}{view === "progress" && <section className="ws-card"><h2>{tr("Completed sessions")}</h2>{state.tasks.filter((task) => task.completedAt).map(taskRow)}{!state.tasks.some((task) => task.completedAt) && <p className="ws-empty">{tr("No completed sessions yet.")}</p>}</section>}{view === "saved" && <section className="ws-card"><h2>{tr("Saved resources")}</h2>{state.bookmarks.map((id) => { const r = resource(id); return r && <div className="ws-resource" key={id}><Link href={r.href}><strong>{r.title}</strong><small>{tr(r.subjectName)}</small></Link><button className="ws-icon" aria-label={tr("Remove bookmark")} onClick={() => toggleBookmark(id)}><Bookmark fill="currentColor" size={17}/></button></div>; })}{!state.bookmarks.length && <p className="ws-empty">{tr("No saved resources yet.")}</p>}<button className="ws-link" onClick={() => setDialog("search")}>{tr("Search resources")}</button></section>}</div>{view !== "account" && <div className="ws-stack">{calendar}{stats}</div>}</div></>}</main></div>
+    {dialog && <div className="ws-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) setDialog(null); }}><div className="ws-dialog" role="dialog" aria-modal="true" aria-labelledby="ws-dialog-title"><div className="ws-between"><h2 id="ws-dialog-title">{tr(dialog === "onboarding" ? "Study preferences" : dialog === "task" ? "Plan a session" : dialog === "search" ? "Search resources" : dialog === "mistake" ? "Record a mistake" : dialog === "shortcuts" ? "Choose shortcuts" : "Notifications")}</h2><button className="ws-icon" aria-label={tr("Close")} onClick={() => setDialog(null)}><X size={19}/></button></div>
+      {dialog === "onboarding" && <><p className="ws-muted">{tr("Personalise your workspace")} · {onboardingStep + 1}/3</p>{onboardingStep === 0 && <><label>{tr("Name or nickname")}<input maxLength={40} value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })}/></label><label>{tr("Examination")}<select value={draft.exam ?? ""} onChange={(e) => setDraft({ ...draft, exam: e.target.value as WorkspaceState["exam"], subjects: [], prioritySubjects: [], examDates: {} })}><option value="">{tr("No examination selected")}</option><option value="igcse">Cambridge IGCSE</option><option value="dim">DİM Year 9</option></select></label></>}{onboardingStep === 1 && <><h3>{tr("Choose your subjects")}</h3><div className="ws-choices">{subjects.map((r) => <label className="ws-choice" key={r.id}><input type="checkbox" checked={draft.subjects.includes(r.subject)} onChange={(e) => setDraft({ ...draft, subjects: e.target.checked ? [...draft.subjects, r.subject] : draft.subjects.filter((x) => x !== r.subject), prioritySubjects: e.target.checked ? draft.prioritySubjects : draft.prioritySubjects.filter((x) => x !== r.subject) })}/>{tr(r.subjectName)}</label>)}</div></>}{onboardingStep === 2 && <><h3>{tr("Priority subjects")}</h3><div className="ws-choices">{subjects.filter((r) => draft.subjects.includes(r.subject)).map((r) => <label className="ws-choice" key={r.id}><input type="checkbox" checked={draft.prioritySubjects.includes(r.subject)} onChange={(e) => setDraft({ ...draft, prioritySubjects: e.target.checked ? [...draft.prioritySubjects, r.subject] : draft.prioritySubjects.filter((x) => x !== r.subject) })}/>{tr(r.subjectName)}</label>)}</div><label>{tr("Daily study goal")}<select value={draft.dailyGoalMinutes} onChange={(e) => setDraft({ ...draft, dailyGoalMinutes: Number(e.target.value) })}>{[15,30,45,60].map((n) => <option value={n} key={n}>{n} min</option>)}</select></label><h3>{tr("Exam dates, if known")}</h3>{subjects.filter((r) => draft.subjects.includes(r.subject)).map((r) => <label key={r.id}>{tr(r.subjectName)}<input type="date" value={draft.examDates[r.subject] ?? ""} onChange={(e) => setDraft({ ...draft, examDates: { ...draft.examDates, [r.subject]: e.target.value } })}/></label>)}</>}
+      <div className="ws-actions">{onboardingStep > 0 && <button className="ws-secondary" onClick={() => setOnboardingStep(onboardingStep - 1)}>{tr("Back")}</button>}<button className="ws-secondary" onClick={() => { if (!state.onboardingComplete) save({ onboardingComplete: true }); setDialog(null); }}>{tr("Skip")}</button>{onboardingStep < 2 ? <button className="ws-primary" disabled={onboardingStep === 0 ? !draft.exam : !draft.subjects.length} onClick={() => setOnboardingStep(onboardingStep + 1)}>{tr("Next")}</button> : <button className="ws-primary" onClick={finishOnboarding}>{tr(state.onboardingComplete ? "Save preferences" : "Create plan")}</button>}</div></>}
+      {dialog === "task" && <form onSubmit={(e) => { e.preventDefault(); saveTask(); }}><label>{tr("Resource")}<select required value={taskForm.resourceId} onChange={(e) => setTaskForm({ ...taskForm, resourceId: e.target.value, title: resource(e.target.value)?.title ?? "" })}><option value="">{tr("Choose a resource")}</option>{resources.filter((r) => !state.exam || r.exam === state.exam).map((r) => <option value={r.id} key={r.id}>{tr(r.subjectName)} · {r.title} · {tr(r.kind === "revision-notes" ? "Revision notes" : "Past papers")}</option>)}</select></label><label>{tr("Title")}<input required maxLength={140} value={taskForm.title} onChange={(e) => setTaskForm({ ...taskForm, title: e.target.value })}/></label><label>{tr("Date")}<input required type="date" value={taskForm.date} onChange={(e) => setTaskForm({ ...taskForm, date: e.target.value })}/></label><label>{tr("Duration")}<select value={taskForm.minutes} onChange={(e) => setTaskForm({ ...taskForm, minutes: Number(e.target.value) })}>{[15,30,45,60].map((n) => <option value={n} key={n}>{n} min</option>)}</select></label><div className="ws-actions">{editing && <button type="button" className="ws-secondary" onClick={() => { save({ tasks: state.tasks.filter((task) => task.id !== editing.id) }); setDialog(null); }}>{tr("Remove")}</button>}<button className="ws-primary" type="submit">{tr("Save session")}</button></div></form>}
+      {dialog === "search" && <><label>{tr("Search")}<input type="search" autoFocus value={query} onChange={(e) => setQuery(e.target.value)}/></label><div className="ws-results">{resources.filter((r) => `${r.title} ${r.subjectName} ${tr(r.subjectName)} ${r.kind} ${r.exam}`.toLowerCase().includes(query.toLowerCase())).map((r) => <div className="ws-resource" key={r.id}><Link href={r.href}><strong>{r.title}</strong><small>{tr(r.subjectName)} · {r.exam === "igcse" ? "IGCSE" : "DİM Year 9"} · {tr(r.kind === "revision-notes" ? "Revision notes" : "Past papers")}</small></Link><button className="ws-icon" aria-label={tr(state.bookmarks.includes(r.id) ? "Remove bookmark" : "Save resource")} onClick={() => toggleBookmark(r.id)}><Bookmark size={18} fill={state.bookmarks.includes(r.id) ? "currentColor" : "none"}/></button></div>)}</div>{!resources.some((r) => `${r.title} ${r.subjectName} ${tr(r.subjectName)} ${r.kind} ${r.exam}`.toLowerCase().includes(query.toLowerCase())) && <p>{tr("No matching resources.")}</p>}</>}
+      {dialog === "mistake" && <form onSubmit={(e) => { e.preventDefault(); if (!mistakeForm.resourceId) return; save({ mistakes: [...state.mistakes, { id: makeId(), ...mistakeForm }] }); setDialog(null); }}><label>{tr("Resource")}<select required value={mistakeForm.resourceId} onChange={(e) => setMistakeForm({ ...mistakeForm, resourceId: e.target.value })}><option value="">{tr("Choose a resource")}</option>{resources.filter((r) => r.kind === "past-papers").map((r) => <option key={r.id} value={r.id}>{tr(r.subjectName)} · {tr("Past papers")}</option>)}</select></label>{(["questionReference", "answer", "correction"] as const).map((key) => <label key={key}>{tr(key === "questionReference" ? "Question reference" : key === "answer" ? "Your answer" : "Correction")}<input required value={mistakeForm[key]} onChange={(e) => setMistakeForm({ ...mistakeForm, [key]: e.target.value })}/></label>)}<div className="ws-actions"><button className="ws-primary">{tr("Save")}</button></div></form>}
+      {dialog === "shortcuts" && <><div className="ws-choices">{shortcutOptions.map((name) => <label className="ws-choice" key={name}><input type="checkbox" checked={draft.shortcuts.includes(name)} onChange={(e) => setDraft({ ...draft, shortcuts: e.target.checked ? [...draft.shortcuts, name] : draft.shortcuts.filter((x) => x !== name) })}/>{tr(name)}</label>)}</div><div className="ws-actions"><button className="ws-primary" onClick={() => { save({ shortcuts: draft.shortcuts }); setDialog(null); }}>{tr("Save")}</button></div></>}
+      {dialog === "notifications" && <p className="ws-empty">{upcoming.length ? `${upcoming.length} · ${tr("Upcoming examinations")}` : tr("No upcoming notifications.")}</p>}
+    </div></div>}
+    {!state.onboardingComplete && !dialog && <div className="ws-first"><span>{tr("Personalise your workspace")}</span><button className="ws-primary" onClick={openProfile}>{tr("Set up my plan")}</button><button className="ws-icon" aria-label={tr("Skip")} onClick={() => save({ onboardingComplete: true })}><X size={17}/></button></div>}
   </div>;
 }

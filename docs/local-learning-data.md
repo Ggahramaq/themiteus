@@ -1,0 +1,7 @@
+# Local learning data and future synchronization
+
+The existing dashboard workspace remains in `themiteus-learning-workspace-v1`. Phase 3 adds a separately versioned `themiteus-learning-insights-v1` document for weekly goals, topic confidence, notes, review schedules, completion timestamps and self-reported paper results. Study sessions remain in the existing workspace. No account or network synchronization is used. Both keys must be included in a future export and migration; avoid importing shared-device data into another account without consent.
+
+A future database migration must add versioned records for topic state and notes, review history/schedules, paper attempts, goals, and their timestamps, along with user ownership, conflict resolution and deletion handling. The existing Phase 2 SQL is only an untested foundation and does not yet implement this. Preserve a stable resource identifier, distinguish self-reported marks from verified answers, and keep scheduled durations separate from measured active study time. Merge and retry writes without silently overwriting concurrent edits; preserve records on migration failure.
+
+Streaks count only days with at least 60 seconds of recorded study sessions. The focus timer records work periods only, pauses when the page is hidden, and does not count breaks. Topic completion and paper marks are explicitly student-reported; they are not verified grades or an exam-readiness prediction. Review intervals are simple reminders, not a personalized learning model.

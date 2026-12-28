@@ -1240,3 +1240,21 @@ html.theme-switching .brand-logo-themed .brand-logo-light, html.theme-switching 
   .landing-page .hero-actions .text-link { font-size: 15px; }
   .landing-page .hero-product { padding-top: 36px; }
 }
+.scope-block{min-height:50vh;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:16px;padding:25px;color:var(--ink);background:var(--background);text-align:center}.scope-block button,.scope-block a{border:1px solid var(--border);border-radius:8px;padding:10px 16px;color:var(--ink);background:var(--surface)}
+.sync-status { position: fixed; z-index: 60; right: 1rem; bottom: 1rem; max-width: min(28rem, calc(100vw - 2rem)); padding: .55rem .8rem; border: 1px solid #7387a1; border-radius: .5rem; background: #152339; color: #fff; font-size: .8rem; box-shadow: 0 4px 16px #0003; }
+.sync-status button { color: inherit; text-decoration: underline; margin-left: .5rem; }
+.sync-import { position:fixed; z-index:59; right:1rem; bottom:4.2rem; max-width:min(28rem,calc(100vw - 2rem)); padding:.65rem .8rem; border:1px solid #7387a1; border-radius:.5rem; background:#152339; color:#fff; font-size:.8rem; }
+.sync-import button { color:inherit; text-decoration:underline; margin-left:.45rem; }
+.sync-review-overlay { position:fixed; z-index:110; inset:0; display:grid; place-items:center; padding:1rem; background:#0009; }
+.sync-review { width:min(46rem,100%); max-height:85vh; overflow:auto; padding:1.4rem; border:1px solid #7387a1; border-radius:.75rem; background:var(--background,#fff); color:var(--foreground,#172033); box-shadow:0 12px 40px #0005; }
+:root[data-theme="dark"] .sync-review { color:#f0f5ff; }
+.sync-review button { padding:.45rem .7rem; border:1px solid #7387a1; border-radius:.35rem; color:inherit; }
+.sync-review fieldset { margin:1rem 0; padding:.7rem; border:1px solid #7387a1; }
+.sync-review label { display:block; margin:.6rem 0; }
+.sync-review pre { max-height:12rem; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; padding:.5rem; background:#7387a122; }
+.sync-shell { display:grid; grid-template-columns: 220px minmax(0,1fr); min-height:100vh; background:var(--background, #101827); }
+.sync-shell aside { padding:1.5rem; border-right:1px solid #8291aa33; font-weight:700; }
+.sync-shell main { min-width:0; }
+.sync-shell-bar { height:58px; border-bottom:1px solid #8291aa33; }
+.sync-shell-content { padding:2rem; }
+@media (max-width:700px) { .sync-shell { grid-template-columns:1fr; } .sync-shell aside { border-right:0; border-bottom:1px solid #8291aa33; } }

@@ -4,6 +4,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import en from "./en";
 import ru from "./ru";
 import az from "./az";
+import { matchesScopedKey, scopedStorage } from "../lib/sync/scope";
 
 export type Language = "en" | "ru" | "az";
 const dictionaries: Record<Language, Record<string, string>> = { en, ru, az };
@@ -17,26 +18,27 @@ function valid(value: string | null): value is Language {
 
 function getLanguage(): Language {
   try {
-    const saved = localStorage.getItem(key);
+    const saved = scopedStorage.getItem(key);
     return valid(saved) ? saved : sessionLanguage;
   } catch { return sessionLanguage; }
 }
 
 function subscribe(callback: () => void) {
   const onStorage = (event: StorageEvent) => {
-    if (event.key === key || event.key === null) {
+    if (matchesScopedKey(event.key, key)) {
       sessionLanguage = valid(event.newValue) ? event.newValue : "en";
       callback();
     }
   };
   window.addEventListener(eventName, callback);
+  window.addEventListener("themiteus-data-scope", callback);
   window.addEventListener("storage", onStorage);
-  return () => { window.removeEventListener(eventName, callback); window.removeEventListener("storage", onStorage); };
+  return () => { window.removeEventListener(eventName, callback); window.removeEventListener("themiteus-data-scope", callback); window.removeEventListener("storage", onStorage); };
 }
 
 export function setLanguage(language: Language) {
   sessionLanguage = language;
-  try { localStorage.setItem(key, language); } catch { /* Retain the preference for this session. */ }
+  try { scopedStorage.setItem(key, language); } catch { /* Retain the preference for this session. */ }
   document.documentElement.lang = language;
   window.dispatchEvent(new Event(eventName));
 }

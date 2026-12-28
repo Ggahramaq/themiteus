@@ -5,15 +5,17 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { questions, subjects, type PracticeQuestion } from "./questions";
 import MultipleChoice from "./multiple-choice";
+import { localWorkspaceRepository } from "../../dashboard/workspace-data";
+import { scopedStorage, scopedKey, scopeIdentity } from "../../lib/sync/scope";
 
-type Attempt = { questionId: string; answer: string; missed: string; remember: string; understood: boolean; score: string; stage: "answer" | "review" };
-type Result = Attempt & { completedAt: string; maxMarks: number; chapter: string; subject?: string; syllabusCode?: string; correctAnswer?: string };
+type Attempt = { attemptId?: string; questionId: string; answer: string; missed: string; remember: string; understood: boolean; score: string; stage: "answer" | "review" };
+type Result = Attempt & { id?: string; completedAt: string; maxMarks: number; chapter: string; subject?: string; syllabusCode?: string; correctAnswer?: string };
 type Session = { subjectId?: string; chapterId: string; attempted: string[]; correct: number; incorrect: number };
 const draftKey = "themiteus-mark-scheme-draft-v1";
 const historyKey = "themiteus-mark-scheme-history-v1";
 const sessionKey = "themiteus-mark-scheme-session-v1";
 const browseKey = "themiteus-mark-scheme-browsing-v1";
-const fresh = (questionId: string): Attempt => ({ questionId, answer: "", missed: "", remember: "", understood: false, score: "", stage: "answer" });
+const fresh = (questionId: string): Attempt => ({ attemptId: crypto.randomUUID(), questionId, answer: "", missed: "", remember: "", understood: false, score: "", stage: "answer" });
 const link = (url: string, page: number) => { try { const parsed = new URL(url); return parsed.protocol === "https:" ? (parsed.hash ? url : `${url}#page=${page}`) : ""; } catch { return ""; } };
 
 export default function Tester() {
@@ -41,23 +43,24 @@ export default function Tester() {
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(draftKey) || "null") as Attempt | null;
-      const savedHistory = JSON.parse(localStorage.getItem(historyKey) || "[]") as Result[];
-      const savedSession = JSON.parse(localStorage.getItem(sessionKey) || "null") as Session | null;
+      const saved = JSON.parse(scopedStorage.getItem(draftKey) || "null") as Attempt | null;
+      const savedHistory = JSON.parse(scopedStorage.getItem(historyKey) || "[]") as Result[];
+      const savedSession = JSON.parse(scopedStorage.getItem(sessionKey) || "null") as Session | null;
       if (saved && questions.some(q => q.id === saved.questionId)) { setAttempt(saved); const q = questions.find(q => q.id === saved.questionId)!; setSubjectId(q.subject); setChapterId(q.chapterId); }
       if (Array.isArray(savedHistory)) setHistory(savedHistory);
       if (savedSession && Array.isArray(savedSession.attempted)) setSession(savedSession);
-      if (saved && localStorage.getItem(browseKey) === "true") setBrowsing(true);
+      if (saved && scopedStorage.getItem(browseKey) === "true") setBrowsing(true);
     } catch { setNotice("Local storage is unavailable. Your work may not be saved on this device."); }
     setReady(true);
   }, []);
   useEffect(() => {
     if (!ready) return;
-    try { if (attempt) localStorage.setItem(draftKey, JSON.stringify(attempt)); else localStorage.removeItem(draftKey); }
+    try { if (attempt) scopedStorage.setItem(draftKey, JSON.stringify(attempt)); else scopedStorage.removeItem(draftKey); }
     catch { setNotice("Local storage is unavailable. Your work may not be saved on this device."); }
   }, [attempt, ready]);
-  useEffect(() => { if (!ready) return; try { if (session) localStorage.setItem(sessionKey, JSON.stringify(session)); else localStorage.removeItem(sessionKey); } catch { setNotice("Local storage is unavailable. Your work may not be saved on this device."); } }, [session, ready]);
-  useEffect(() => { if (!ready) return; try { if (attempt && browsing) localStorage.setItem(browseKey, "true"); else localStorage.removeItem(browseKey); } catch { setNotice("Local storage is unavailable. Your work may not be saved on this device."); } }, [attempt, browsing, ready]);
+  useEffect(() => { if (!ready) return; try { if (session) scopedStorage.setItem(sessionKey, JSON.stringify(session)); else scopedStorage.removeItem(sessionKey); } catch { setNotice("Local storage is unavailable. Your work may not be saved on this device."); } }, [session, ready]);
+  useEffect(() => { if (!ready) return; try { if (attempt && browsing) scopedStorage.setItem(browseKey, "true"); else scopedStorage.removeItem(browseKey); } catch { setNotice("Local storage is unavailable. Your work may not be saved on this device."); } }, [attempt, browsing, ready]);
+  useEffect(() => { const refresh=()=>{try{const updated=JSON.parse(scopedStorage.getItem(historyKey)||"[]") as Result[];if(Array.isArray(updated))setHistory(updated);}catch{setNotice("Could not refresh practice history.");}};window.addEventListener("themiteus-cloud-update",refresh);return()=>window.removeEventListener("themiteus-cloud-update",refresh);},[]);
   /* eslint-enable react-hooks/set-state-in-effect */
   const update = (changes: Partial<Attempt>) => setAttempt(current => current ? { ...current, ...changes } : null);
   const start = (list: PracticeQuestion[], exclude?: string) => {
@@ -77,9 +80,17 @@ export default function Tester() {
     if (!attempt || !question || !questionChapter || !question.answer || !/^[ABCD]$/.test(attempt.answer)) return;
     const correct = attempt.answer === question.answer;
     const completed: Attempt = { ...attempt, stage: "review", score: correct ? String(question.marks) : "0" };
-    const result: Result = { ...completed, completedAt: new Date().toISOString(), maxMarks: question.marks, chapter: questionChapter.title, subject: question.subject, syllabusCode: question.syllabusCode, correctAnswer: question.answer };
-    const next = [result, ...history];
-    try { localStorage.setItem(historyKey, JSON.stringify(next)); setHistory(next); } catch { setNotice("Could not save this attempt. Check your browser's storage settings."); }
+    const result: Result = { ...completed, id: attempt.attemptId ?? crypto.randomUUID(), completedAt: new Date().toISOString(), maxMarks: question.marks, chapter: questionChapter.title, subject: question.subject, syllabusCode: question.syllabusCode, correctAnswer: question.answer };
+    let currentHistory=history;try{const saved=JSON.parse(scopedStorage.getItem(historyKey)||"[]") as Result[];if(Array.isArray(saved))currentHistory=saved;}catch{/* Keep the visible history if storage is unavailable. */}const next = [result, ...currentHistory.filter(item=>item.id!==result.id)];
+    try { scopedStorage.setItem(historyKey, JSON.stringify(next)); setHistory(next); } catch { setNotice("Could not save this attempt. Check your browser's storage settings."); }
+    if (!correct) {
+      try {
+        const workspace = localWorkspaceRepository.load();
+        const mistake = { id: `practice:${question.id}`, resourceId: `igcse:${question.subject}:past-papers`, questionReference: `${question.syllabusCode} · ${question.session} ${question.year} · ${question.paper} · Q${question.question}`, questionUrl: link(question.questionPaperUrl, question.questionPage), answer: attempt.answer, correction: question.answer };
+        localWorkspaceRepository.save({ ...workspace, mistakes: [...workspace.mistakes.filter((item) => item.id !== mistake.id), mistake] });
+        window.dispatchEvent(new StorageEvent("storage", { key: scopedKey("themiteus-learning-workspace-v1") }));
+      } catch { setNotice("The answer was recorded, but the mistake book could not be updated on this device."); }
+    }
     setSession(current => { const currentSession = current?.chapterId === question.chapterId && (!current.subjectId || current.subjectId === question.subject) ? current : { subjectId: question.subject, chapterId: question.chapterId, attempted: [], correct: 0, incorrect: 0 }; return { ...currentSession, subjectId: question.subject, attempted: [...currentSession.attempted, question.id], correct: currentSession.correct + (correct ? 1 : 0), incorrect: currentSession.incorrect + (correct ? 0 : 1) }; });
     setAttempt(completed);
   };
@@ -87,9 +98,9 @@ export default function Tester() {
     if (!attempt || !question || !questionChapter || attempt.score === "") return;
     const score = Number(attempt.score);
     if (!Number.isInteger(score) || score < 0 || score > question.marks) { setNotice(`Enter a whole number between 0 and ${question.marks}.`); return; }
-    const result: Result = { ...attempt, score: String(score), completedAt: new Date().toISOString(), maxMarks: question.marks, chapter: questionChapter.title, subject: question.subject, syllabusCode: question.syllabusCode };
-    const next = [result, ...history];
-    try { localStorage.setItem(historyKey, JSON.stringify(next)); setHistory(next); setNotice("Attempt saved on this device."); }
+    const result: Result = { ...attempt, id: attempt.attemptId ?? crypto.randomUUID(), score: String(score), completedAt: new Date().toISOString(), maxMarks: question.marks, chapter: questionChapter.title, subject: question.subject, syllabusCode: question.syllabusCode };
+    let currentHistory=history;try{const saved=JSON.parse(scopedStorage.getItem(historyKey)||"[]") as Result[];if(Array.isArray(saved))currentHistory=saved;}catch{/* Keep the visible history if storage is unavailable. */}const next = [result, ...currentHistory.filter(item=>item.id!==result.id)];
+    try { scopedStorage.setItem(historyKey, JSON.stringify(next)); setHistory(next); setNotice("Attempt saved on this device."); }
     catch { setNotice("Could not save this attempt. Check your browser's storage settings."); }
   };
   const steps = ["Choose Topic", "Question", "Answer", "Mark Scheme", "Review"];
@@ -123,6 +134,6 @@ export default function Tester() {
         <p className="mst-attribution">Original examination material: Cambridge International Education. Past-paper documents available through PapaCambridge. Themiteus Prep is an independent study platform and is not affiliated with, endorsed by, sponsored by, or approved by either organisation.</p>
       </>}
     </motion.div>
-    <section className="mst-history" aria-labelledby="mst-history"><h2 id="mst-history">Practice history</h2><p>Saved only in this browser on this device.</p>{history.length === 0 ? <p className="mst-small">Your saved attempts will appear here.</p> : history.map((result, index) => { const q = questions.find(item => item.id === result.questionId); return <details className="mst-history-item" key={`${result.completedAt}-${index}`}><summary>{result.chapter} · Question {q?.question ?? result.questionId} <strong>{result.score} / {result.maxMarks}</strong></summary><p className="mst-small">{new Date(result.completedAt).toLocaleString()}</p><h3>Your answer</h3><p className="mst-answer">{result.answer || "No answer submitted."}</p>{result.correctAnswer && <p>Correct answer: <strong>{result.correctAnswer}</strong></p>}{result.subject && <p className="mst-small">Subject: {subjects.find(s => s.id === result.subject)?.title ?? result.subject}</p>}{q?.format !== "multiple-choice" && !result.correctAnswer && <><h3>What did I miss?</h3><p className="mst-answer">{result.missed || "—"}</p><h3>Remember next time</h3><p className="mst-answer">{result.remember || "—"}</p></>}{q && <div className="mst-actions"><a className="mst-link" target="_blank" rel="noopener noreferrer" href={link(q.questionPaperUrl, q.questionPage)}>Original question <ExternalLink size={15} /></a><a className="mst-link" target="_blank" rel="noopener noreferrer" href={link(q.markSchemeUrl, q.markSchemePage)}>Original mark scheme <ExternalLink size={15} /></a></div>}</details>; })}</section>
+    <section className="mst-history" aria-labelledby="mst-history"><h2 id="mst-history">Practice history</h2><p>{scopeIdentity().startsWith("account:") ? "Practice history syncs to your account when online." : "Practice history is saved on this device."}</p>{history.length === 0 ? <p className="mst-small">Your saved attempts will appear here.</p> : history.map((result, index) => { const q = questions.find(item => item.id === result.questionId); return <details className="mst-history-item" key={`${result.completedAt}-${index}`}><summary>{result.chapter} · Question {q?.question ?? result.questionId} <strong>{result.score} / {result.maxMarks}</strong></summary><p className="mst-small">{new Date(result.completedAt).toLocaleString()}</p><h3>Your answer</h3><p className="mst-answer">{result.answer || "No answer submitted."}</p>{result.correctAnswer && <p>Correct answer: <strong>{result.correctAnswer}</strong></p>}{result.subject && <p className="mst-small">Subject: {subjects.find(s => s.id === result.subject)?.title ?? result.subject}</p>}{q?.format !== "multiple-choice" && !result.correctAnswer && <><h3>What did I miss?</h3><p className="mst-answer">{result.missed || "—"}</p><h3>Remember next time</h3><p className="mst-answer">{result.remember || "—"}</p></>}{q && <div className="mst-actions"><a className="mst-link" target="_blank" rel="noopener noreferrer" href={link(q.questionPaperUrl, q.questionPage)}>Original question <ExternalLink size={15} /></a><a className="mst-link" target="_blank" rel="noopener noreferrer" href={link(q.markSchemeUrl, q.markSchemePage)}>Original mark scheme <ExternalLink size={15} /></a></div>}</details>; })}</section>
   </main>;
 }

@@ -5,7 +5,7 @@ import { Translate } from "./i18n/language";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Calculator, ChartNoAxesCombined, ChevronDown, ClipboardCheck } from "lucide-react";
+import { Calculator, ChartNoAxesCombined, ChevronDown, ClipboardCheck, UserRound } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { examGroups, resourceHref, type ExamGroup } from "./exam-groups";
@@ -13,6 +13,7 @@ import ThemeToggle from "./theme-toggle";
 import LanguageSelector from "./language-selector";
 import { useLanguage } from "./i18n/language";
 import "./header-refinement.css";
+import { useLocalAuthTest } from "./lib/supabase/use-local-auth";
 
 const tools = [
   { href: "/tools/sat-score-calculator", title: "SAT Score Calculator", description: "Calculate your estimated SAT score based on your performance.", Icon: Calculator },
@@ -53,7 +54,8 @@ function HeaderWithPathname() {
 }
 
 function HeaderContent({ pathname }: { pathname: string | null }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const authEnabled = useLocalAuthTest();
   const [examsOpen, setExamsOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -151,7 +153,7 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
           <div className="exam-menu-footer"><Link href="/revision-notes" onClick={closeMenus}>{t("Explore all revision notes")}</Link><Link href="/past-papers" onClick={closeMenus}>{t("Explore all past papers")}</Link></div>
         </motion.nav>}
       </AnimatePresence>
-      <div className="header-controls"><ThemeToggle /><LanguageSelector /><Link className="header-action" href="/dashboard" onClick={closeMenus}>{t("Start preparing")}</Link><button ref={mobileRef} className="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}>{t(mobileOpen ? "Close" : "Menu")}</button></div>
+      <div className="header-controls"><ThemeToggle /><LanguageSelector />{authEnabled && <Link href="/dashboard/account" aria-label={language === "ru" ? "Аккаунт" : language === "az" ? "Hesab" : "Account"} title={language === "ru" ? "Аккаунт" : language === "az" ? "Hesab" : "Account"} onClick={closeMenus}><UserRound size={19}/></Link>}<Link className="header-action" href="/dashboard" onClick={closeMenus}>{t("Start preparing")}</Link><button ref={mobileRef} className="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}>{t(mobileOpen ? "Close" : "Menu")}</button></div>
     </div>
     <nav className="mobile-nav" id="mobile-nav" hidden={!mobileOpen} aria-label={t("Mobile navigation")}>
       <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={closeMenus}><Translate text={"Home"} /></Link>
