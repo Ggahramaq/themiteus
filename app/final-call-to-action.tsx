@@ -21,7 +21,7 @@ export default function FinalCallToAction() {
       <motion.h2 id="final-invitation-heading" {...entrance(0)}><Translate text="Start today. Build your tomorrow." /></motion.h2>
       <motion.p {...entrance(1)}><Translate text="Choose your subject and take the first step towards your next goal." /></motion.p>
       <motion.div className="final-invitation-action" {...entrance(2)}>
-        <a href="#exams" className="hero-redesign-button hero-redesign-primary"><Translate text="Explore your exam" /><ArrowRight size={17} aria-hidden="true" /></a>
+        <a href="#exams" className="hero-redesign-button hero-redesign-primary"><Translate text="Start Preparing" /><ArrowRight size={17} aria-hidden="true" /></a>
       </motion.div>
     </div>
   </section>;
