@@ -27,7 +27,6 @@ export default function EducationalJourney() {
           <div className="education-journey-copy"><h3><Translate text={stage.title} /></h3><p className="education-journey-subtitle"><Translate text={stage.subtitle} /></p><p className="education-journey-description"><Translate text={stage.description} /></p></div>
         </motion.li>)}</ol>
       </div>
-      <!--className="education-journey-closing"><Translate text="From school examinations to higher education, every step matters." -->
       
     </div>
   </section>;
