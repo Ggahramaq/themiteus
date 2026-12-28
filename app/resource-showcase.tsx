@@ -17,10 +17,10 @@ export default function ResourceShowcase() {
   const visible = useInView(ref, { once: true, amount: 0.12 });
   return <section ref={ref} className={`resource-showcase${visible ? " is-visible" : ""}`} aria-labelledby="showcase-heading">
     <div className="shell">
-      <div className="showcase-heading showcase-enter"><h2 id="showcase-heading"><Translate text="Less searching. More learning." /></h2><p><Translate text="Everything you need to prepare, organised around your syllabus." /></p></div>
+      <div className="showcase-heading showcase-enter"><h2 id="showcase-heading"><Translate text="Less studying time. More efficient preparation." /></h2><p><Translate text="Everything you need to prepare, organised around your syllabus." /></p></div>
       <div className="showcase-grid">
         <article className="showcase-card showcase-notes showcase-enter showcase-enter-notes">
-          <div className="showcase-copy"><p className="showcase-category"><Translate text="Revision Notes" /></p><h3><Translate text="Understand, don't just memorise." /></h3><p><Translate text="Structured revision notes, clear explanations, worked examples and downloadable PDFs." /></p><ShowcaseLink href="/revision-notes" text="Explore revision notes" /></div>
+          <div className="showcase-copy"><p className="showcase-category"><Translate text="Revision Notes" /></p><h3><Translate text="Your syllabus. Nothing extra." /></h3><p><Translate text="Study the right materials based on questions you are given in the official exam." /></p><ShowcaseLink href="/revision-notes" text="Explore revision notes" /></div>
           <div className="showcase-preview showcase-note-preview" aria-hidden="true">
             <div className="showcase-preview-top"><span>DIM · <Translate text="Mathematics" /></span><span><Translate text="Revision notes" /></span></div>
             <div className="showcase-note-body"><div><p className="showcase-preview-kicker"><Translate text="Real numbers" /></p><h4><Translate text="Prime factorisation" /></h4><p><Translate text="Express a number as a product of its prime factors." /></p><div className="showcase-formula">180 = 2² × 3² × 5</div></div><div className="showcase-diagram"><Image src="/dim-math-new-diagrams/factor_tree.png" alt="" width={1302} height={569} sizes="(max-width: 650px) 45vw, 320px" /></div></div>
