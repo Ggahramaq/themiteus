@@ -12,6 +12,12 @@ In Vercel Firewall, create separate **log-only** rules matching request method `
 
 Configure separate limits for Supabase Auth in the Supabase project, because callers can reach it without going through Vercel. Review provider-specific limits and test Google OAuth, refresh and sign-out without weakening them. CAPTCHA is a separate integration and must not be switched on until its client flow, accessibility, privacy and costs are tested. If a durable distributed limiter is needed beyond the platform's available controls, treat its selection and cost as a separate approval; do not add a paid service implicitly.
 
+### Public feedback form
+
+`POST /api/feedback` needs no account and sends one email per accepted request through the same Resend account that delivers deletion codes, so abuse could use up that quota. Add a per-IP Vercel Firewall rate limit for this exact path before enabling the form. The route itself checks the origin, body size and field lengths, uses a hidden field against simple bots, and only ever sends to the configured address.
+
+The form stays closed until the server-only `FEEDBACK_TO_EMAIL` is set alongside `RESEND_API_KEY` and `RESEND_FROM_EMAIL`. The page reads this at build time, so redeploy after changing it.
+
 ## Monitoring and response
 
 - Set alerts on request rates, 429/5xx rates, deletion-code send failures, Supabase Auth failures, suspicious account creation and Resend volume or quota consumption. Establish the normal range during staging instead of inventing production thresholds.

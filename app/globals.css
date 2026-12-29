@@ -211,6 +211,7 @@ a:focus-visible, button:focus-visible, input:focus-visible + span {
   color: #fff;
   font-size: 12px;
   font-weight: 620;
+  white-space: nowrap;
   transition: transform .18s ease, background .18s ease;
 }
 
@@ -1131,6 +1132,7 @@ html.theme-switching .brand-logo-themed .brand-logo-light, html.theme-switching 
 
 /* Shared header proportions and landing-page hero sizing. */
 @media (min-width: 1301px) {
+  .header-inner { column-gap: 32px; }
   .header-inner > .brand-logo { width: 192px; }
   .desktop-nav a, .desktop-nav .exams-trigger { font-size: 14.5px; }
   .header-controls .header-action { min-height: 42px; border-radius: 21px; padding: 0 17px; font-size: 13.5px; }
@@ -1200,8 +1202,8 @@ html.theme-switching .brand-logo-themed .brand-logo-light, html.theme-switching 
 }
 
 /* Tools use the same surface and motion as the exam navigation. */
-.tools-dropdown { position: relative; }
-.tools-menu { position: absolute; z-index: 12; top: calc(100% + 22px); left: 50%; translate: -50% 0; width: 360px; max-width: calc(100vw - 40px); border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--surface); box-shadow: 0 12px 24px rgba(30, 45, 75, .07); }
+.tools-dropdown { position: relative; display: flex; align-items: center; }
+.tools-menu { position: absolute; z-index: 12; top: calc(100% + 30px); left: 50%; translate: -50% 0; width: 360px; max-width: calc(100vw - 40px); border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--surface); box-shadow: 0 12px 24px rgba(30, 45, 75, .07); }
 .tool-links { display: grid; }
 .tool-link { display: flex; align-items: flex-start; gap: 12px; min-width: 0; border-radius: 8px; padding: 11px 12px; color: var(--ink-soft); transition: color .18s ease, background-color .18s ease; }
 .tool-link > svg { flex: none; margin-top: 2px; }

@@ -13,7 +13,6 @@ import ExamSelection from "./exam-selection";
 import ResourceShowcase from "./resource-showcase";
 import EducationalJourney from "./educational-journey";
 import EducatorTestimonials from "./educator-testimonials";
-import MissionSection from "./mission-section";
 import FrequentlyAskedQuestions from "./frequently-asked-questions";
 import FinalCallToAction from "./final-call-to-action";
 import type { ResourceStatistics } from "./resource-statistics";
@@ -80,7 +79,6 @@ export default function Home({ statistics }: { statistics: ResourceStatistics })
       <ResourceShowcase />
       <EducationalJourney />
       <EducatorTestimonials />
-      <MissionSection />
       <FrequentlyAskedQuestions />
       <FinalCallToAction />
     </main>
@@ -90,7 +88,7 @@ export default function Home({ statistics }: { statistics: ResourceStatistics })
         <div className="landing-footer-columns">
           <div><h2><Translate text="Examinations" /></h2><Link href="/revision-notes#directory-revision-notes-dim"><Translate text="DİM Year 9" /></Link><Link href="/revision-notes#directory-revision-notes-igcse">Cambridge IGCSE</Link></div>
           <div><h2><Translate text="Resources" /></h2><Link href="/revision-notes"><Translate text="Revision Notes" /></Link><Link href="/past-papers"><Translate text="Past Papers" /></Link><Link href="/past-papers"><Translate text="Mark Schemes" /></Link><a href="#sample"><Translate text="Exam Tools" /></a></div>
-          <div><h2>Themiteus</h2><Link href="/about-us"><Translate text="About Us" /></Link><a href="#mission"><Translate text="Our mission" /></a><Link href="/support"><Translate text="Support" /></Link></div>
+          <div><h2>Themiteus</h2><Link href="/about-us"><Translate text="About Us" /></Link><Link href="/about-us#mission-title"><Translate text="Our mission" /></Link><Link href="/support"><Translate text="Support" /></Link></div>
           <div><h2><Translate text="Legal" /></h2><Link href="/privacy"><Translate text="Privacy notice" /></Link><a href="#faq"><Translate text="Copyright and Attribution" /></a></div>
         </div>
       </div>
