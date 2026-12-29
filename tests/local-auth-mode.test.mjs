@@ -19,7 +19,7 @@ test("account entry points share the server gate and secure cookie configuration
  for(const file of ['../app/api/account/route.ts','../app/api/account/export/route.ts','../app/api/account/delete/route.ts','../app/api/account/delete/start/route.ts','../app/api/auth/recover/route.ts','../app/api/auth/config/route.ts','../app/auth/callback/route.ts','../proxy.ts']){
   const source=readFileSync(new URL(file,import.meta.url),'utf8');assert.match(source,/isAuthEnabled\(/,file);
  }
- for(const file of ['../app/dashboard/page.tsx','../app/dashboard/account/page.tsx','../app/account/page.tsx','../app/tools/mark-scheme-tester/page.tsx'])assert.match(readFileSync(new URL(file,import.meta.url),'utf8'),/authMayBeAvailable\(\)/,file);
+ for(const file of ['../app/dashboard/page.tsx','../app/dashboard/account/page.tsx','../app/account/page.tsx','../app/tools/questions-by-topics/page.tsx'])assert.match(readFileSync(new URL(file,import.meta.url),'utf8'),/authMayBeAvailable\(\)/,file);
  assert.match(readFileSync(new URL('../app/lib/sync/scope-boundary.tsx',import.meta.url),'utf8'),/body\.status==="disabled" && !accountActive/);
  assert.match(readFileSync(new URL('../app/lib/supabase/server.ts',import.meta.url),'utf8'),/secure:\s*process\.env\.NODE_ENV === "production"/);
  assert.match(readFileSync(new URL('../app/lib/supabase/browser.ts',import.meta.url),'utf8'),/window\.location\.protocol === "https:"/);

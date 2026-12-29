@@ -1,7 +1,7 @@
 """Extract private question images from the user-supplied 0478 PDF.
 
-Requires pdfplumber, pypdfium2 and Pillow. The output contains copyrighted
-material and must remain private. Mark totals deliberately require review.
+Requires pdfplumber, pypdfium2 and Pillow. The output is a working copy;
+the published crops and manifest live in public/topical-0478. Mark totals deliberately require review.
 """
 from pathlib import Path
 import json

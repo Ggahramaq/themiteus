@@ -25,7 +25,7 @@
 .DS_Store
 *.pem
 
-# Private source material pending publication permission
+# Source material for the published crops in public/topical-0478
 /0478_01_Data_Representation_Questions.pdf
 /0478_02_Data_Representation_Mark_Schemes .pdf
 /private/topical-0478/

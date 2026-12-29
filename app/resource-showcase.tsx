@@ -44,7 +44,7 @@ export default function ResourceShowcase() {
             <div className="showcase-tool-body"><strong><Translate text="Choose your topic" /></strong><div className="showcase-tool-fields"><span><small><Translate text="Subject" /></small><b>IGCSE <Translate text="Biology" /> (0610)<ChevronDown size={14} /></b></span><span><small><Translate text="Chapter" /></small><b><Translate text="Enzymes" /><ChevronDown size={14} /></b></span></div><span className="showcase-tool-button"><Translate text="Start Practice" /></span></div>
             <p className="showcase-preview-caption"><Translate text="Illustrative preview" /></p>
           </div>
-          <ShowcaseLink href="/tools/mark-scheme-tester" text="Explore exam tools" />
+          <ShowcaseLink href="/tools/questions-by-topics" text="Explore exam tools" />
         </article>
       </div>
     </div>
