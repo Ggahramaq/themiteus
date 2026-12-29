@@ -82,6 +82,33 @@
 
 html { scroll-behavior: smooth; }
 
+/* Page scrollbar: soft brand gradient that fades stronger on hover. Phones keep
+   their own. Scrollbar parts cannot transition, so html fades two registered
+   colours and the thumb inherits them. scrollbar-hover.tsx sets the attribute. */
+@property --scroll-top { syntax: "<color>"; inherits: false; initial-value: #9db1f3; }
+@property --scroll-bottom { syntax: "<color>"; inherits: false; initial-value: #93a5ee; }
+:root {
+  --scroll-from: #9db1f3; --scroll-to: #93a5ee;
+  --scroll-hover-from: #5975ec; --scroll-hover-to: #3455e8;
+}
+:root[data-theme="dark"] {
+  --scroll-from: #5d74c4; --scroll-to: #7d74bd;
+  --scroll-hover-from: #91adff; --scroll-hover-to: #c5b9ff;
+}
+@media (hover: hover) and (pointer: fine) {
+  /* Chrome only repaints the scrollbar when color changes too. body sets its own text colour. */
+  html { --scroll-top: var(--scroll-from); --scroll-bottom: var(--scroll-to); color: var(--scroll-top); transition: --scroll-top .2s ease, --scroll-bottom .2s ease; }
+  html[data-scrollbar-hover] { --scroll-top: var(--scroll-hover-from); --scroll-bottom: var(--scroll-hover-to); }
+  html::-webkit-scrollbar { width: 14px; height: 14px; }
+  html::-webkit-scrollbar-track, html::-webkit-scrollbar-corner { background: var(--background); }
+  html::-webkit-scrollbar-thumb { --scroll-top: inherit; --scroll-bottom: inherit; min-height: 48px; border: 3px solid transparent; border-radius: 999px; background: linear-gradient(180deg, var(--scroll-top), var(--scroll-bottom)) padding-box; }
+  /* Firefox only supports flat colours. Setting this in Chrome would switch the gradient off. */
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: var(--scroll-top) var(--background); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { transition: none; } }
+
 body {
   margin: 0;
   background: var(--surface);

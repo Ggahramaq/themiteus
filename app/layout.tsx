@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { LanguageDocument } from "./i18n/language";
+import ScrollbarHover from "./scrollbar-hover";
 
 const geist = localFont({
   src: "./fonts/geist-latin.woff2",
@@ -35,5 +36,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={geist.variable} data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem('themiteus-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}` }} /></head><body><LanguageDocument />{children}</body></html>;
+  return <html lang="en" className={geist.variable} data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem('themiteus-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}` }} /></head><body><LanguageDocument /><ScrollbarHover />{children}</body></html>;
 }
