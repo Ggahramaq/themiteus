@@ -4,6 +4,13 @@ import economicsLegacy from "./app/revision-notes/economics/legacy.json";
 import dimMathLegacy from "./app/revision-notes/dim/math/legacy.json";
 
 const nextConfig: NextConfig = {
+  headers() {
+    return [{ source: "/:path*", headers: [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+    ] }];
+  },
   redirects() {
     const physicsRedirects = Object.entries(physicsLegacy).map(([slug, target]) => ({
       source: `/physics-pdfs/${slug}.pdf`,

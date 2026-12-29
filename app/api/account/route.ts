@@ -4,6 +4,7 @@ import { createServerSupabase } from "../../lib/supabase/server";
 import { hasVerifiedGoogleIdentity } from "../../lib/supabase/identity-policy";
 import { isInvalidSessionError } from "../../lib/supabase/session-recovery";
 import { sessionCookies, sessionFingerprint } from "../../lib/supabase/session-cookies";
+import { readSmallJson } from "../../lib/supabase/request-body";
 
 export async function GET(request: NextRequest) {
   const headers = { "Cache-Control": "private, no-store" };
@@ -31,7 +32,7 @@ export async function PATCH(request: NextRequest) {
   const headers = { "Cache-Control": "private, no-store" };
   if (!isLocalAuthTest(request.nextUrl.origin) || request.headers.get("origin") !== request.nextUrl.origin) return NextResponse.json({status:"unavailable"},{status:403,headers});
   try {
-    const body: unknown = await request.json();
+    const body = await readSmallJson(request);
     if (!body || typeof body !== "object" || Array.isArray(body) || Object.keys(body).length !== 1 || typeof (body as {name?:unknown}).name !== "string") return NextResponse.json({status:"invalid"},{status:400,headers});
     const name=(body as {name:string}).name.trim();
     if (!name || name.length>100) return NextResponse.json({status:"invalid"},{status:400,headers});

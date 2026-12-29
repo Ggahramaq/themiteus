@@ -1,6 +1,9 @@
 import type { Language } from "../i18n/language";
 
 const words: Record<string, [string, string]> = {
+  "Previous week": ["Предыдущая неделя", "Əvvəlki həftə"],
+  "Next week": ["Следующая неделя", "Növbəti həftə"],
+  "Toggle sidebar": ["Показать или скрыть боковую панель", "Yan paneli aç və ya gizlət"],
   "Pause timer": ["Приостановить таймер", "Taymeri dayandır"],
   "Resume timer": ["Продолжить таймер", "Taymeri davam etdir"],
   "Timer is paused.": ["Таймер приостановлен.", "Taymer dayandırılıb."],

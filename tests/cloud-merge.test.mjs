@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mergeThreeWay } from "../app/lib/sync/merge.ts";
+import path from "node:path";
+import { createRequire } from "node:module";
+const require=createRequire(import.meta.url),dir=process.env.THEMITEUS_SYNC_BUILD;
+if(!dir)throw Error("Set THEMITEUS_SYNC_BUILD to compiled synchronization modules");
+const {mergeThreeWay}=require(path.join(dir,"merge.js"));
 test("merges non-overlapping edits",()=>{const result=mergeThreeWay({a:1,b:1},{a:2,b:1},{a:1,b:2});assert.deepEqual(result,{value:{a:2,b:2},conflicts:[]});});
 test("does not silently lose conflicting edits",()=>{const result=mergeThreeWay({note:"a"},{note:"local"},{note:"remote"});assert.equal(result.value.note,"local");assert.equal(result.conflicts.length,1);assert.equal(result.conflicts[0].remote,"remote");});
 test("concurrent array edits need a decision",()=>{assert.equal(mergeThreeWay({x:[]},{x:[1]},{x:[2]}).conflicts[0].path,"/x");});
