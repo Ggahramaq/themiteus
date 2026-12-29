@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os"),ts=require("typescript"),React=require("react");
+const { covers, css: coverCss } = require("./dim-pdf-covers.cjs");
 const {renderToStaticMarkup}=require("react-dom/server"),{spawnSync}=require("node:child_process"),{pathToFileURL}=require("node:url");
 const root=path.resolve(__dirname,".."), subject=process.argv[2];
 const configs={
@@ -26,6 +27,11 @@ function print(markup,dest) {
  const r=spawnSync(chrome,["--headless=new","--disable-gpu","--no-sandbox","--no-first-run","--no-pdf-header-footer","--user-data-dir="+path.join(temp,"profile"),"--print-to-pdf="+dest,pathToFileURL(file).href],{encoding:"utf8",timeout:120000,windowsHide:true});
  if(r.error||r.status!==0||!fs.existsSync(dest)||fs.statSync(dest).size<5000)throw Error("PDF generation failed: "+(r.error||r.stderr));
 }
-for(const note of notes){print(html([note]),path.join(output,note.slug+".pdf"));console.log(note.number,note.slug);}
-print(html(notes),combined);
+for (const note of notes) {
+  const { front, back } = covers("ru", note.title, note.number);
+  const document = html([note]).replace('</style>', coverCss + '</style>').replace(/<section class="cover">[\s\S]*?<\/section>/, front).replace('</main></html>', '</main>' + back + '</html>');
+  print(document, path.join(output, note.slug + ".pdf"));
+  console.log(note.number, note.slug);
+}
+if (!process.argv.includes("--chapters-only")) print(html(notes),combined);
 console.log("Generated Russian DİM PDFs:",subject);

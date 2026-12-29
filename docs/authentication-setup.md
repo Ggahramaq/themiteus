@@ -1,5 +1,7 @@
 # Authentication and sync: implementation prerequisites
 
+**Cutover update:** `themiteus-prep-dev` is intended to become production. Local and staging authentication now require a different nonproduction Supabase project and both project-reference variables. Follow [the current cutover checklist](./launch-checklist.md); older three-project and localhost-only notes below are historical where they conflict.
+
 ## Local-only account deletion verification
 
 Account deletion now uses a six-digit email code. See [deletion-email-setup.md](./deletion-email-setup.md) for the required development-only migration, Resend settings, secrets and manual tests. The previous Google `auth_time` callback and Google reauthentication credentials are no longer used.

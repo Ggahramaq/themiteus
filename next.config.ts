@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import physicsLegacy from "./app/revision-notes/physics/legacy.json";
 import economicsLegacy from "./app/revision-notes/economics/legacy.json";
 import dimMathLegacy from "./app/revision-notes/dim/math/legacy.json";
+import { enforcedBaselineContentSecurityPolicy, reportOnlyContentSecurityPolicy } from "./app/lib/content-security-policy";
 
 const nextConfig: NextConfig = {
   headers() {
@@ -9,7 +10,9 @@ const nextConfig: NextConfig = {
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "X-Frame-Options", value: "SAMEORIGIN" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-    ] }];
+      { key: "Content-Security-Policy", value: enforcedBaselineContentSecurityPolicy },
+      { key: "Content-Security-Policy-Report-Only", value: reportOnlyContentSecurityPolicy },
+    ] }, ...["/account/:path*", "/dashboard/:path*", "/auth/:path*", "/api/account/:path*", "/api/auth/:path*", "/tools/mark-scheme-tester/:path*"].map(source => ({source, headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"}]}))];
   },
   redirects() {
     const physicsRedirects = Object.entries(physicsLegacy).map(([slug, target]) => ({

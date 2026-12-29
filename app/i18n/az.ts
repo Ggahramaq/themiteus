@@ -1,4 +1,5 @@
 const az: Record<string, string> = {
+  "Privacy notice": "Məxfilik bildirişi",
   "Hours spent on notes": "Qeydlərə sərf edilən saat",
   "We focus on impact of our work. Not profit made.": "Bizim üçün qazanc deyil, işimizin təsiri önəmlidir.",
   "Because academic goals matter. And so does a way to achieve them.": "Təhsil məqsədləri də, onlara aparan yol da önəmlidir.",

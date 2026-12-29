@@ -9,6 +9,7 @@ const ts = require('typescript');
 const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 const root = path.resolve(__dirname, '..');
+const { covers, css: coverCss } = require('./dim-pdf-covers.cjs');
 require.extensions['.tsx'] = (module, filename) => module._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2020 } }).outputText, filename);
 const { NotesContent } = require('../app/revision-notes/biology/notes-content.tsx');
 const subjects = [
@@ -19,17 +20,19 @@ const subjects = [
 const chrome = [process.env.CHROME_PATH, 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', '/usr/bin/chromium', '/usr/bin/google-chrome'].find(f => f && fs.existsSync(f));
 if (!chrome) throw Error('Chrome or Chromium is required; set CHROME_PATH.');
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'dim-english-2027-'));
-const css = fs.readFileSync(path.join(root, 'scripts/economics-pdf.css'), 'utf8').replace('IGCSE ECONOMICS', 'DIM YEAR 9') + fs.readFileSync(path.join(root, 'app/revision-notes/physics/physics.css'), 'utf8') + '\n@page :first{margin:19mm 19mm 20mm} figure img{max-width:100%;max-height:150mm}figure{break-inside:avoid} table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:5px}';
+const css = fs.readFileSync(path.join(root, 'scripts/economics-pdf.css'), 'utf8').replace('IGCSE ECONOMICS', 'DIM YEAR 9') + fs.readFileSync(path.join(root, 'app/revision-notes/physics/physics.css'), 'utf8') + '\nfigure img{max-width:100%;max-height:150mm}figure{break-inside:avoid} table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:5px}';
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 for (const [subject, name, diagrams, fullPdf] of subjects) {
   const notes = require(`../app/revision-notes/dim/${subject}/notes.en-2027.json`);
   const output = path.join(root, 'public', `dim-${subject}-en-2027-pdfs`);
   fs.mkdirSync(output, { recursive: true });
-  fs.copyFileSync(path.join(root, 'public', fullPdf), path.join(output, 'full-subject.pdf'));
+  // Full-subject PDFs are maintained separately.
+  void fullPdf;
   for (const note of notes) {
     for (const match of note.content.matchAll(/!\[[^\]]*\]\(diagrams\/([^\)]+)\)/g)) if (!fs.existsSync(path.join(root, 'public', diagrams, match[1]))) throw Error(`Missing diagram: ${diagrams}/${match[1]}`);
     const body = renderToStaticMarkup(React.createElement(NotesContent, { content: note.content, diagramDirectory: diagrams })).replace(new RegExp(`/${diagrams}/([a-z0-9_-]+\\.png)`, 'g'), (_, filename) => `data:image/png;base64,${fs.readFileSync(path.join(root, 'public', diagrams, filename)).toString('base64')}`);
-    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css}</style></head><body><main><header class="article-header"><p class="eyebrow">DIM Year 9 ${esc(name)} - Topic ${note.number}</p><h1>${esc(note.title)}</h1></header>${body}</main></body></html>`;
+    const { front, back } = covers("en", note.title, note.number);
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css}${coverCss}</style></head><body>${front}<main><header class="article-header"><p class="eyebrow">DIM Year 9 ${esc(name)} - Topic ${note.number}</p><h1>${esc(note.title)}</h1></header>${body}</main>${back}</body></html>`;
     const input = path.join(temp, 'note.html'), outputFile = path.join(output, note.slug + '.pdf');
     fs.writeFileSync(input, html);
     const result = spawnSync(chrome, ['--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage', '--no-first-run', '--no-pdf-header-footer', '--user-data-dir=' + path.join(temp, 'profile'), '--print-to-pdf=' + outputFile, pathToFileURL(input).href], { encoding: 'utf8', timeout: 120000, windowsHide: true });

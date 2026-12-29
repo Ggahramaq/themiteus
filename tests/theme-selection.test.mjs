@@ -18,7 +18,7 @@ test("public-page theme changes synchronize to the verified account without chan
  const env=setup();try{
   env.storage.setItem("themiteus-theme","light");let row=null;
   const user={id:A,email:"student@example.com",email_confirmed_at:"2026-01-01",identities:[{provider:"google",identity_data:{email:"student@example.com",email_verified:true}}]};
-  browser.createBrowserSupabase=()=>({auth:{getUser:async()=>({data:{user},error:null})},from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:row,error:null})})})}),rpc:async(_name,args)=>{row={revision:args.expected_revision+1,data:args.document};return {data:[{written:true,revision:row.revision}],error:null};}});
+  browser.createBrowserSupabase=()=>({auth:{getUser:async()=>({data:{user},error:null}),getClaims:async()=>({data:{claims:{sub:A,role:"authenticated",session_id:"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",amr:[{method:"oauth"}]}},error:null})},from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:row,error:null})})})}),rpc:async(_name,args)=>{row={revision:args.expected_revision+1,data:args.document};return {data:[{written:true,revision:row.revision}],error:null};}});
   globalThis.fetch=async url=>url==="/api/auth/config"?{ok:true,json:async()=>({enabled:true})}:{ok:true,json:async()=>({status:"signed_in",id:A})};
   await persistThemeSelection("dark");assert.equal(row.data.preferences.theme,"dark");assert.equal(env.storage.getItem("themiteus-theme"),"light");
  }finally{env.restore();}
@@ -28,7 +28,7 @@ test("a guest theme remains local and an account change aborts the write",async(
   globalThis.fetch=async url=>url==="/api/auth/config"?{ok:true,json:async()=>({enabled:true})}:{status:401,ok:false,json:async()=>({status:"signed_out"})};
   await persistThemeSelection("light");assert.equal(env.storage.getItem("themiteus-theme"),"light");
   let checks=0;const user={id:A,email:"student@example.com",email_confirmed_at:"2026-01-01",identities:[{provider:"google",identity_data:{email:"student@example.com",email_verified:true}}]};
-  browser.createBrowserSupabase=()=>({auth:{getUser:async()=>({data:{user},error:null})},from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:null,error:null})})})})});
+  browser.createBrowserSupabase=()=>({auth:{getUser:async()=>({data:{user},error:null}),getClaims:async()=>({data:{claims:{sub:A,role:"authenticated",session_id:"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",amr:[{method:"oauth"}]}},error:null})},from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:null,error:null})})})})});
   globalThis.fetch=async url=>url==="/api/auth/config"?{ok:true,json:async()=>({enabled:true})}:{ok:true,json:async()=>({status:"signed_in",id:++checks===1?A:B})};
   await assert.rejects(persistThemeSelection("dark"));assert.equal(env.storage.getItem("themiteus-theme"),"light");
   assert.equal([...Array(env.storage.length)].map((_,i)=>env.storage.key(i)).some(k=>k.includes(B)),false);

@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { mergeThreeWay, type Json, type MergeConflict } from "./merge";
-import { hasVerifiedGoogleIdentity } from "../supabase/identity-policy";
+import { hasOAuthSessionClaims, hasVerifiedGoogleIdentity } from "../supabase/identity-policy";
 import { isDeletedAccount } from "./account-deletion";
 
 export type CloudDocument = { schemaVersion: 1; workspace: { [key: string]: Json }; insights: { [key: string]: Json }; preferences: { [key: string]: Json }; tester: { [key: string]: Json } };
@@ -34,7 +34,7 @@ export function createAccountStorage(storage: Storage,slot?:string): AccountStor
 }
 /** RLS enforces access; the RPC also compares the account identity atomically. */
 export function createSupabaseGateway(client: SupabaseClient): CloudGateway {
-  async function verify(owner: string) { validateOwner(owner); const {data,error} = await client.auth.getUser(); if (error) throw error; if (!data.user) throw {code:"session_not_found"}; if (!hasVerifiedGoogleIdentity(data.user) || data.user.id.toLowerCase() !== owner.toLowerCase()) throw new Error("Account changed or session unavailable"); }
+  async function verify(owner: string) { validateOwner(owner); const {data,error} = await client.auth.getUser(); if (error) throw error; if (!data.user) throw {code:"session_not_found"}; if (!hasVerifiedGoogleIdentity(data.user) || data.user.id.toLowerCase() !== owner.toLowerCase()) throw new Error("Account changed or session unavailable"); const claims=await client.auth.getClaims(); if(claims.error)throw claims.error; if(!hasOAuthSessionClaims(claims.data?.claims,data.user.id))throw new Error("Account changed or session unavailable"); }
   return {
     async read(owner) { await verify(owner); const {data,error} = await client.from("learning_workspaces").select("revision,data").eq("user_id",owner).maybeSingle(); if (error) throw error; if (!data) return null; if (!Number.isSafeInteger(data.revision) || data.revision < 0 || !validDocument(data.data)) throw new Error("Invalid cloud document"); return {revision:data.revision,data:data.data}; },
     async compareAndSet(owner, expectedRevision, document) { await verify(owner); if (!validDocument(document) || !Number.isSafeInteger(expectedRevision) || expectedRevision < -1) throw new Error("Invalid synchronization request"); const {data,error} = await client.rpc("compare_and_set_learning_workspace", { expected_user:owner, expected_revision:expectedRevision, document }); if (error) throw error; const result = Array.isArray(data) ? data[0] : null; if (!result || typeof result.written !== "boolean" || (result.written && (!Number.isSafeInteger(result.revision) || result.revision < 0))) throw new Error("Invalid synchronization response"); return {written:result.written,revision:result.revision}; },

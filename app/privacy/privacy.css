@@ -1,0 +1,5 @@
+.privacy-notice { max-width: 920px; padding-top: clamp(48px, 8vw, 96px); padding-bottom: 100px; }
+.privacy-notice h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 24px; }
+.privacy-notice h2 { font-size: 1.2rem; margin: 0 0 10px; }
+.privacy-notice p { color: var(--muted); line-height: 1.75; margin: 0; }
+.privacy-notice section { margin-top: 32px; }

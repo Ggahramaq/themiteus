@@ -1,5 +1,7 @@
 # Privacy and security review: Phase 4.5
 
+Update: a three-language `/privacy` notice is implemented. It intentionally states that the responsible organization, privacy contact, provider/backup retention and age/consent requirements remain to be confirmed before public accounts launch. The owner and qualified counsel must review and complete those details; this page is not a legal compliance determination. See `launch-checklist.md`.
+
 This is an engineering review, not a published privacy notice or a legal compliance determination. Authentication remains limited to local development.
 
 ## Current processing

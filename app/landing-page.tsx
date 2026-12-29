@@ -91,7 +91,7 @@ export default function Home({ statistics }: { statistics: ResourceStatistics })
           <div><h2><Translate text="Examinations" /></h2><Link href="/revision-notes#directory-revision-notes-dim"><Translate text="DİM Year 9" /></Link><Link href="/revision-notes#directory-revision-notes-igcse">Cambridge IGCSE</Link></div>
           <div><h2><Translate text="Resources" /></h2><Link href="/revision-notes"><Translate text="Revision Notes" /></Link><Link href="/past-papers"><Translate text="Past Papers" /></Link><Link href="/past-papers"><Translate text="Mark Schemes" /></Link><a href="#sample"><Translate text="Exam Tools" /></a></div>
           <div><h2>Themiteus</h2><Link href="/about-us"><Translate text="About Us" /></Link><a href="#mission"><Translate text="Our mission" /></a><Link href="/support"><Translate text="Support" /></Link></div>
-          <div><h2><Translate text="Legal" /></h2><a href="#faq"><Translate text="Copyright and Attribution" /></a></div>
+          <div><h2><Translate text="Legal" /></h2><Link href="/privacy"><Translate text="Privacy notice" /></Link><a href="#faq"><Translate text="Copyright and Attribution" /></a></div>
         </div>
       </div>
       <div className="shell landing-footer-bottom"><p><Translate text="Themiteus Prep is an independent educational initiative. It is not affiliated with any examination authority and does not claim ownership of third-party educational materials." /></p><span>© {copyrightYear} Themiteus Prep</span></div>

@@ -1,12 +1,12 @@
 import {NextResponse,type NextRequest} from "next/server";
-import {isLocalAuthTest} from "../../../lib/supabase/local-mode";
+import {isAuthEnabled} from "../../../lib/supabase/local-mode";
 import {cancelDeletion,deletionIdentity,verifyCodeAndDelete} from "../../../lib/supabase/deletion-server";
 import {sessionFingerprint} from "../../../lib/supabase/session-cookies";
 import {validChallengeId,validCode,validDeletionRequest} from "../../../lib/supabase/deletion-policy";
 import {readSmallJson} from "../../../lib/supabase/request-body";
 
 const headers={"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"};
-function allowed(request:NextRequest){return isLocalAuthTest(request.nextUrl.origin)&&validDeletionRequest(request.nextUrl.origin,request.headers.get("origin"),request.headers.get("content-type"));}
+function allowed(request:NextRequest){return isAuthEnabled(request.nextUrl.origin)&&validDeletionRequest(request.nextUrl.origin,request.headers.get("origin"),request.headers.get("content-type"));}
 async function parse(request:NextRequest){const body=await readSmallJson(request,1024);if(!body || typeof body!=="object" || Array.isArray(body))throw Error("Invalid request");return body as Record<string,unknown>;}
 export async function POST(request:NextRequest) {
   if(!allowed(request))return NextResponse.json({status:"unavailable"},{status:403,headers});

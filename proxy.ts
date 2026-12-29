@@ -1,13 +1,13 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { isLocalAuthTest } from "./app/lib/supabase/local-mode";
+import { isAuthEnabled } from "./app/lib/supabase/local-mode";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!isLocalAuthTest(request.nextUrl.origin) || !url || !key) return response;
-  const client = createServerClient(url, key, { cookies: {
+  if (!isAuthEnabled(request.nextUrl.origin) || !url || !key) return response;
+  const client = createServerClient(url, key, { cookieOptions: {path:"/",sameSite:"lax",secure:request.nextUrl.protocol==="https:"}, cookies: {
     getAll() { return request.cookies.getAll(); },
     setAll(values, headers) {
       for (const {name, value} of values) request.cookies.set(name, value);

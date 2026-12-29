@@ -3,7 +3,7 @@ import {randomInt, randomUUID} from "node:crypto";
 import {createClient} from "@supabase/supabase-js";
 import {createServerClient} from "@supabase/ssr";
 import {cookies} from "next/headers";
-import {hasVerifiedGoogleIdentity} from "./identity-policy";
+import {hasOAuthSessionClaims,hasVerifiedGoogleIdentity} from "./identity-policy";
 import {executeVerifiedDeletion, issueDeletionChallenge, validChallengeId, validCode, validDeletionEmailConfig, type DeletionIdentity, type Language} from "./deletion-policy";
 import {hashDeletionValue} from "./deletion-hash";
 
@@ -27,7 +27,7 @@ export async function deletionIdentity():Promise<DeletionIdentity> {
   if(error || !hasVerifiedGoogleIdentity(user))throw Error("Unauthorized");
   const {data:claims,error:claimsError}=await client.auth.getClaims();
   const email=user.email!.trim().toLowerCase();
-  if(claimsError || !claims || claims.claims.sub!==user.id || !validChallengeId(user.id) || !validChallengeId(claims.claims.session_id) || email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error("Unauthorized");
+  if(claimsError || !claims || !hasOAuthSessionClaims(claims.claims,user.id) || !validChallengeId(user.id) || !validChallengeId(claims.claims.session_id) || email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error("Unauthorized");
   return {uid:user.id.toLowerCase(),session:claims.claims.session_id.toLowerCase(),email};
 }
 

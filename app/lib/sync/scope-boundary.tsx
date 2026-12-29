@@ -44,6 +44,7 @@ export default function DataScopeBoundary({children,localTestPossible}:{children
    void (async()=>{
     const response=await fetch("/api/account",{cache:"no-store"});const body=await response.json() as {status?:string;id?:string;name?:string;fingerprint?:string};
     if(!active||serial!==generation)return;
+    if(response.status===503 && body.status==="disabled" && !accountActive){bindAccountAdapter(null);setDataScope({kind:"guest"});setState("ready");return;}
     if(response.status===401 && (body.status==="invalid_session" || (body.status==="signed_out" && (accountActive || hadPriorSession())))){
       if(typeof body.fingerprint!=="string")throw Error("Session recovery unavailable");
       markSessionActive();const outcome=await recoverInvalidSession(body.fingerprint);
