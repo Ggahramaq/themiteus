@@ -7,10 +7,10 @@ const physicsChapters = ["Motion, forces and energy", "Thermal physics", "Waves"
 const biologyChapters = ["Characteristics and classification of living organisms", "Organisation of the organism", "Movement into and out of cells", "Biological molecules", "Enzymes", "Plant nutrition", "Human nutrition", "Transport in plants", "Transport in animals", "Diseases and immunity", "Gas exchange in humans", "Respiration", "Excretion in humans", "Coordination and response", "Drugs", "Reproduction", "Inheritance", "Variation and selection", "Organisms and their environment", "Human influences on ecosystems", "Biotechnology and genetic modification"].map(title => ({ slug: title, title }));
 
 export const subjects = [
+  { id: "computer-science", title: "Computer Science", code: "0478", topics: computerScience.filter(topic => topic.slug === "data-representation") },
   { id: "biology", title: "Biology", code: "0610", topics: biologyChapters },
   { id: "physics", title: "Physics", code: "0625", topics: physicsChapters },
   { id: "economics", title: "Economics", code: "0455", topics: economics },
-  { id: "computer-science", title: "Computer Science", code: "0478", topics: computerScience },
 ] as const;
 
 export type PracticeQuestion = { id: string; subject: string; syllabusCode: string; chapterId: string; year: number; session: string; paper: string; question: string; marks: number; questionPage: number; markSchemePage: number; questionPaperUrl: string; markSchemeUrl: string; verified: boolean; format?: "multiple-choice"; answer?: string; topic?: string; attribution?: string };

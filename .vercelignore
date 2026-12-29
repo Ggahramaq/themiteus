@@ -1,0 +1,11 @@
+# Private exam source material is for local review only.
+private/topical-0478/
+0478_01_Data_Representation_Questions.pdf
+0478_02_Data_Representation_Mark_Schemes .pdf
+
+# Local configuration, dependencies and build output are not deployment inputs.
+.env*
+node_modules/
+.next/
+.next-*/
+.git/

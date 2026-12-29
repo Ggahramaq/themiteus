@@ -25,6 +25,11 @@
 .DS_Store
 *.pem
 
+# Private source material pending publication permission
+/0478_01_Data_Representation_Questions.pdf
+/0478_02_Data_Representation_Mark_Schemes .pdf
+/private/topical-0478/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

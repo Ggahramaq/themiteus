@@ -13,6 +13,8 @@ const fields: Record<string, ["workspace" | "insights" | "tester" | "preferences
 export const synchronizedKeys = Object.keys(fields);
 export const legacyMigrationKey=(owner:string)=>`themiteus-account-v1-migrated:${owner.toLowerCase()}`;
 const localFields: Record<string, [string, boolean]> = {
+  "themiteus-topical-practice-session-v1": ["topicalPracticeSession", true],
+  "themiteus-topical-private-0478-session-v1": ["private0478Session", true],
   "themiteus-mark-scheme-draft-v1": ["draft", true],
   "themiteus-mark-scheme-session-v1": ["session", true],
   "themiteus-mark-scheme-browsing-v1": ["browsing", false],

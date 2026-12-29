@@ -17,7 +17,7 @@ import { useLocalAuthTest } from "./lib/supabase/use-local-auth";
 
 const tools = [
   { href: "/tools/sat-score-calculator", title: "SAT Score Calculator", description: "Calculate your estimated SAT score based on your performance.", Icon: Calculator },
-  { href: "/tools/mark-scheme-tester", title: "Mark Scheme Tester", description: "Test your answers against exam mark schemes.", Icon: ClipboardCheck },
+  { href: "/tools/mark-scheme-tester", title: "Questions by Topics", description: "Practice exam questions organized by topic to strengthen your understanding.", Icon: ClipboardCheck },
   { href: "/tools/grade-predictor", title: "Grade Predictor", description: "Estimate your potential exam grade based on your performance.", Icon: ChartNoAxesCombined },
 ];
 

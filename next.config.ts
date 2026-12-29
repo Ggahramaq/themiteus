@@ -3,8 +3,17 @@ import physicsLegacy from "./app/revision-notes/physics/legacy.json";
 import economicsLegacy from "./app/revision-notes/economics/legacy.json";
 import dimMathLegacy from "./app/revision-notes/dim/math/legacy.json";
 import { enforcedBaselineContentSecurityPolicy, reportOnlyContentSecurityPolicy } from "./app/lib/content-security-policy";
+import path from "node:path";
+
+// The npm development command binds to loopback; custom server commands do not
+// enable the private collection implicitly.
+if (process.env.NODE_ENV === "development" && process.env.npm_lifecycle_event === "dev") {
+  process.env.THEMITEUS_PRIVATE_TOPICAL_ROOT ??= path.join(process.cwd(), "private", "topical-0478");
+}
 
 const nextConfig: NextConfig = {
+  // These locally supplied exam materials are not licensed for deployment.
+  outputFileTracingExcludes: { "/**": ["./private/topical-0478/**", "./0478_*.pdf"] },
   headers() {
     return [{ source: "/:path*", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },

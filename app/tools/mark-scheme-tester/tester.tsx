@@ -8,15 +8,17 @@ import MultipleChoice from "./multiple-choice";
 import { localWorkspaceRepository } from "../../dashboard/workspace-data";
 import { scopedStorage, scopedKey, scopeIdentity } from "../../lib/sync/scope";
 import { normalizePracticeHistory } from "../../lib/sync/practice-history";
+import { Translate, useLanguage } from "../../i18n/language";
 import type { Json } from "../../lib/sync/merge";
 
 type Attempt = { attemptId?: string; questionId: string; answer: string; missed: string; remember: string; understood: boolean; score: string; stage: "answer" | "review" };
 type Result = Attempt & { id?: string; completedAt: string; maxMarks: number; chapter: string; subject?: string; syllabusCode?: string; correctAnswer?: string };
 type Session = { subjectId?: string; chapterId: string; attempted: string[]; correct: number; incorrect: number };
-const draftKey = "themiteus-mark-scheme-draft-v1";
+// Keep previous subject drafts intact while this tool is limited to this chapter.
+const draftKey = "themiteus-data-representation-draft-v1";
 const historyKey = "themiteus-mark-scheme-history-v1";
-const sessionKey = "themiteus-mark-scheme-session-v1";
-const browseKey = "themiteus-mark-scheme-browsing-v1";
+const sessionKey = "themiteus-data-representation-session-v1";
+const browseKey = "themiteus-data-representation-browsing-v1";
 function loadHistory(): Result[] {
   const raw = scopedStorage.getItem(historyKey);
   const parsed = JSON.parse(raw || "[]");
@@ -29,8 +31,22 @@ const fresh = (questionId: string): Attempt => ({ attemptId: crypto.randomUUID()
 const link = (url: string, page: number) => { try { const parsed = new URL(url); return parsed.protocol === "https:" ? (parsed.hash ? url : `${url}#page=${page}`) : ""; } catch { return ""; } };
 
 export default function Tester() {
-  const [subjectId, setSubjectId] = useState("biology");
-  const [chapterId, setChapterId] = useState("");
+  const { t } = useLanguage();
+  const pageTitle = `${t("Questions by Topics")} | Themiteus Prep`;
+  const pageDescription = t("Practice exam questions organized by topic to strengthen your understanding.");
+  useEffect(() => {
+    const previousTitle = document.title;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const previousDescription = meta?.content;
+    document.title = pageTitle;
+    if (meta) meta.content = pageDescription;
+    return () => {
+      if (document.title === pageTitle) document.title = previousTitle;
+      if (meta && previousDescription !== undefined && meta.content === pageDescription) meta.content = previousDescription;
+    };
+  }, [pageTitle, pageDescription]);
+  const [subjectId, setSubjectId] = useState("computer-science");
+  const [chapterId, setChapterId] = useState("data-representation");
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [history, setHistory] = useState<Result[]>([]);
   const [session, setSession] = useState<Session | null>(null);
@@ -41,10 +57,10 @@ export default function Tester() {
   const subject = subjects.find(s => s.id === subjectId) ?? subjects[0];
   const chapter = subject.topics.find(t => t.slug === chapterId);
   const chapterHistory = history.filter(result => questions.some(q => q.id === result.questionId && q.subject === subject.id && q.chapterId === chapterId));
-  const eligible = (q: PracticeQuestion) => q.verified && !!link(q.questionPaperUrl, q.questionPage) && !!link(q.markSchemeUrl, q.markSchemePage);
-  const available = questions.filter(q => eligible(q) && q.subject === subject.id && q.chapterId === chapterId && (subject.id !== "biology" || q.format === "multiple-choice"));
-  const structured = questions.filter(q => eligible(q) && q.subject === subject.id && q.chapterId === chapterId && q.format !== "multiple-choice");
-  const question = questions.find(q => q.id === attempt?.questionId && q.verified);
+  const visibleHistory = history.filter(result => questions.some(q => q.id === result.questionId && q.subject === "computer-science" && q.chapterId === "data-representation"));
+  const eligible = (q: PracticeQuestion) => q.subject === "computer-science" && q.chapterId === "data-representation" && q.verified && !!link(q.questionPaperUrl, q.questionPage) && !!link(q.markSchemeUrl, q.markSchemePage);
+  const available = questions.filter(q => eligible(q) && q.subject === subject.id && q.chapterId === chapterId);
+  const question = questions.find(q => q.id === attempt?.questionId && eligible(q));
   const questionSubject = subjects.find(s => s.id === question?.subject);
   const questionChapter = questionSubject?.topics.find(t => t.slug === question?.chapterId);
   const canResumeSelectedBank = !!attempt && question?.subject === subject.id && question.chapterId === chapterId && question.format === available[0]?.format;
@@ -56,7 +72,7 @@ export default function Tester() {
       const saved = JSON.parse(scopedStorage.getItem(draftKey) || "null") as Attempt | null;
       const savedHistory = loadHistory();
       const savedSession = JSON.parse(scopedStorage.getItem(sessionKey) || "null") as Session | null;
-      if (saved && questions.some(q => q.id === saved.questionId)) { setAttempt(saved); const q = questions.find(q => q.id === saved.questionId)!; setSubjectId(q.subject); setChapterId(q.chapterId); }
+      if (saved && questions.some(q => q.id === saved.questionId && eligible(q))) { setAttempt(saved); const q = questions.find(q => q.id === saved.questionId)!; setSubjectId(q.subject); setChapterId(q.chapterId); }
       if (Array.isArray(savedHistory)) setHistory(savedHistory);
       if (savedSession && Array.isArray(savedSession.attempted)) setSession(savedSession);
       if (saved && scopedStorage.getItem(browseKey) === "true") setBrowsing(true);
@@ -113,21 +129,27 @@ export default function Tester() {
     try { scopedStorage.setItem(historyKey, JSON.stringify(next)); setHistory(next); setNotice("Attempt saved on this device."); }
     catch { setNotice("Could not save this attempt. Check your browser's storage settings."); }
   };
-  const steps = ["Choose Topic", "Question", "Answer", "Mark Scheme", "Review"];
-  const currentStep = !attempt || browsing ? 0 : attempt.stage === "answer" ? 2 : 4;
   return <main id="main" className="mst-page shell">
-    <header className="mst-heading"><p className="mst-eyebrow">THEMITEUS PREP TOOLS</p><h1>Mark Scheme Tester</h1><p>Practise with real examination questions, compare your response with the original marking guidance and learn from each attempt.</p></header>
-    <nav aria-label="Practice progress" className="mst-steps">{steps.map((step, index) => <span key={step} aria-current={index === currentStep ? "step" : undefined}><b>{index + 1}</b>{step}</span>)}</nav>
+    <header className="mst-heading"><p className="mst-eyebrow">THEMITEUS PREP TOOLS</p><h1><Translate text="Questions by Topics" /></h1><p><Translate text="Practice exam questions organized by topic to strengthen your understanding." /></p></header>
     {notice && <p className="mst-notice" role="status">{notice}</p>}
     <motion.div key={attempt && !browsing ? `${attempt.questionId}-${attempt.stage}` : "choose"} initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .3 }}>
-      {(!attempt || browsing) && <section className="mst-card" aria-labelledby="mst-choose"><p className="mst-eyebrow">START PRACTISING</p><h2 id="mst-choose">Choose your topic</h2><p>Select a subject and a chapter to see its available questions.</p>
-        <div className="mst-selects"><label>Subject<select value={subjectId} onChange={e => { setSubjectId(e.target.value); setChapterId(""); }} >{subjects.map(s => <option key={s.id} value={s.id}>IGCSE {s.title} ({s.code})</option>)}</select></label>
-          <label>Chapter<select value={chapterId} onChange={e => setChapterId(e.target.value)}><option value="">Select a chapter</option>{subject.topics.map(t => { const count = questions.filter(q => q.subject === subject.id && q.chapterId === t.slug && eligible(q) && (subject.id !== "biology" || q.format === "multiple-choice")).length; return <option key={t.slug} value={t.slug}>{t.title} ({count} {count === 1 ? "question" : "questions"})</option>; })}</select></label></div>
-        {chapter && <p className="mst-availability">{available.length ? `${available.length} verified question${available.length === 1 ? "" : "s"} available.` : "No verified questions are available for this chapter yet. Please choose another chapter."}</p>}
+      {(!attempt || browsing) && <section className="mst-card" aria-labelledby="mst-choose"><p className="mst-eyebrow">START PRACTISING</p><h2 id="mst-choose">Choose your topic</h2><p>Explore the available Computer Science topic.</p>
+        <div className="mst-browser">
+          <div className="mst-subject-list" role="group" aria-label="Subject">
+            {subjects.map(item => <button key={item.id} type="button" className="mst-subject" aria-pressed={subjectId === item.id} onClick={() => { setSubjectId(item.id); setChapterId("data-representation"); }}>IGCSE {item.title} <span>{item.code}</span></button>)}
+          </div>
+          <div className="mst-topic-list" role="group" aria-label={`${subject.title} topics`}>
+            {subject.topics.map(topic => {
+              const topicQuestions = questions.filter(q => q.subject === subject.id && q.chapterId === topic.slug && eligible(q));
+              const completed = new Set(history.filter(result => topicQuestions.some(q => q.id === result.questionId)).map(result => result.questionId)).size;
+              return <button type="button" key={topic.slug} className="mst-topic" aria-pressed={chapterId === topic.slug} onClick={() => setChapterId(topic.slug)}><strong>{topic.title}</strong><span>{topicQuestions.length} {topicQuestions.length === 1 ? "question" : "questions"}{topicQuestions.length > 0 ? ` · ${completed} completed` : ""}</span></button>;
+            })}
+          </div>
+        </div>
+        {chapter && <p className="mst-availability">{available.length ? `${available.length} verified question${available.length === 1 ? "" : "s"} available.` : "The Data Representation questions are not available yet."}</p>}
         {chapterHistory.length > 0 && <p className="mst-small">Chapter performance: {chapterHistory.length} completed {chapterHistory.length === 1 ? "attempt" : "attempts"} · {Math.round(chapterHistory.reduce((sum, result) => sum + Number(result.score || 0), 0) / chapterHistory.reduce((sum, result) => sum + result.maxMarks, 0) * 100)}% of marks earned</p>}
         {attempt && question && <p className="mst-small">Your current question in {questionChapter?.title} is saved on this device.</p>}
         <div className="mst-actions"><button className="mst-primary" disabled={!available.length} onClick={() => { if (canResumeSelectedBank) { setBrowsing(false); setNotice(""); return; } if (attempt && !window.confirm("Start a different question set? Your current question will be replaced.")) return; if (available[0]?.format === "multiple-choice") startMultipleChoice(available); else { setAttempt(null); setSession(null); const choice = available[Math.floor(Math.random() * available.length)]; if (choice) { setAttempt(fresh(choice.id)); setBrowsing(false); setNotice(""); } } }}>{canResumeSelectedBank ? "Resume Practice" : "Start Practice"}</button>{attempt && question && <button className="mst-secondary" onClick={() => { setSubjectId(question.subject); setChapterId(question.chapterId); setBrowsing(false); setNotice(""); }}>Return to Current Question</button>}</div>
-        {subject.id === "biology" && structured.length > 0 && <div className="mst-actions"><button className="mst-secondary" onClick={() => start(structured)}>Practise structured questions ({structured.length})</button></div>}
       </section>}
       {attempt && !browsing && question && questionSubject && questionChapter && <>
         <button className="mst-text mst-back" onClick={() => { setSubjectId(question.subject); setChapterId(question.chapterId); setBrowsing(true); setNotice(""); }}>← Back to chapters</button>
@@ -144,6 +166,6 @@ export default function Tester() {
         <p className="mst-attribution">Original examination material: Cambridge International Education. Past-paper documents available through PapaCambridge. Themiteus Prep is an independent study platform and is not affiliated with, endorsed by, sponsored by, or approved by either organisation.</p>
       </>}
     </motion.div>
-    <section className="mst-history" aria-labelledby="mst-history"><h2 id="mst-history">Practice history</h2><p>{scopeIdentity().startsWith("account:") ? "Practice history syncs to your account when online." : "Practice history is saved on this device."}</p>{history.length === 0 ? <p className="mst-small">Your saved attempts will appear here.</p> : history.map((result, index) => { const q = questions.find(item => item.id === result.questionId); return <details className="mst-history-item" key={`${result.completedAt}-${index}`}><summary>{result.chapter} · Question {q?.question ?? result.questionId} <strong>{result.score} / {result.maxMarks}</strong></summary><p className="mst-small">{new Date(result.completedAt).toLocaleString()}</p><h3>Your answer</h3><p className="mst-answer">{result.answer || "No answer submitted."}</p>{result.correctAnswer && <p>Correct answer: <strong>{result.correctAnswer}</strong></p>}{result.subject && <p className="mst-small">Subject: {subjects.find(s => s.id === result.subject)?.title ?? result.subject}</p>}{q?.format !== "multiple-choice" && !result.correctAnswer && <><h3>What did I miss?</h3><p className="mst-answer">{result.missed || "—"}</p><h3>Remember next time</h3><p className="mst-answer">{result.remember || "—"}</p></>}{q && <div className="mst-actions"><a className="mst-link" target="_blank" rel="noopener noreferrer" href={link(q.questionPaperUrl, q.questionPage)}>Original question <ExternalLink size={15} /></a><a className="mst-link" target="_blank" rel="noopener noreferrer" href={link(q.markSchemeUrl, q.markSchemePage)}>Original mark scheme <ExternalLink size={15} /></a></div>}</details>; })}</section>
+    <section className="mst-history" aria-labelledby="mst-history"><h2 id="mst-history">Practice history</h2><p>{scopeIdentity().startsWith("account:") ? "Practice history syncs to your account when online." : "Practice history is saved on this device."}</p>{visibleHistory.length === 0 ? <p className="mst-small">Your saved attempts will appear here.</p> : visibleHistory.map((result, index) => { const q = questions.find(item => item.id === result.questionId); return <details className="mst-history-item" key={`${result.completedAt}-${index}`}><summary>{result.chapter} · Question {q?.question ?? result.questionId} <strong>{result.score} / {result.maxMarks}</strong></summary><p className="mst-small">{new Date(result.completedAt).toLocaleString()}</p><h3>Your answer</h3><p className="mst-answer">{result.answer || "No answer submitted."}</p>{result.correctAnswer && <p>Correct answer: <strong>{result.correctAnswer}</strong></p>}{result.subject && <p className="mst-small">Subject: {subjects.find(s => s.id === result.subject)?.title ?? result.subject}</p>}{q?.format !== "multiple-choice" && !result.correctAnswer && <><h3>What did I miss?</h3><p className="mst-answer">{result.missed || "—"}</p><h3>Remember next time</h3><p className="mst-answer">{result.remember || "—"}</p></>}{q && <div className="mst-actions"><a className="mst-link" target="_blank" rel="noopener noreferrer" href={link(q.questionPaperUrl, q.questionPage)}>Original question <ExternalLink size={15} /></a><a className="mst-link" target="_blank" rel="noopener noreferrer" href={link(q.markSchemeUrl, q.markSchemePage)}>Original mark scheme <ExternalLink size={15} /></a></div>}</details>; })}</section>
   </main>;
 }

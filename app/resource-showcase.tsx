@@ -40,7 +40,7 @@ export default function ResourceShowcase() {
         <article id="sample" className="showcase-card showcase-secondary showcase-enter showcase-enter-tools">
           <div className="showcase-copy"><p className="showcase-category"><Translate text="Exam Tools" /></p><h3><Translate text="Know your academic level." /></h3><p><Translate text="Understand you current knowledge in a certain subject via practical examination tools." /></p></div>
           <div className="showcase-preview showcase-tool-preview" aria-hidden="true">
-            <div className="showcase-preview-top"><span><Translate text="Mark Scheme Tester" /></span><span><Translate text="Choose Topic" /></span></div>
+            <div className="showcase-preview-top"><span><Translate text="Questions by Topics" /></span><span><Translate text="Choose Topic" /></span></div>
             <div className="showcase-tool-body"><strong><Translate text="Choose your topic" /></strong><div className="showcase-tool-fields"><span><small><Translate text="Subject" /></small><b>IGCSE <Translate text="Biology" /> (0610)<ChevronDown size={14} /></b></span><span><small><Translate text="Chapter" /></small><b><Translate text="Enzymes" /><ChevronDown size={14} /></b></span></div><span className="showcase-tool-button"><Translate text="Start Practice" /></span></div>
             <p className="showcase-preview-caption"><Translate text="Illustrative preview" /></p>
           </div>
