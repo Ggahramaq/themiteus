@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { Quote } from "lucide-react";
+import { Suspense } from "react";
+import FeedbackForm from "../feedback/feedback-form";
 import { educatorTestimonials } from "../educator-testimonials-data";
 import { useLanguage } from "../i18n/language";
 import { studentReviews } from "./reviews-data";
@@ -12,7 +14,7 @@ const copy = {
   az: { eyebrow: "İcma", title: "Rəylər", intro: "Themiteus Prep-dən istifadə edən şagirdlərin və müəllimlərin səmimi fikirləri.", emptyTitle: "Hələ dərc olunmuş rəy yoxdur", emptyBody: "Yalnız həqiqi rəyləri və yalnız müəllifin razılığı ilə dərc edirik. Themiteus Prep sizə kömək edibsə, ilk rəy sizinki ola bilər.", inviteTitle: "Themiteus Prep-dən istifadə etmisiniz?", inviteBody: "Nəyin kömək etdiyini, nəyin etmədiyini yazın. Rəyi yalnız sizin razılığınızla dərc edirik.", action: "Rəy yazın" },
 } as const;
 
-export default function ReviewsContent() {
+export default function ReviewsContent({ reviewAvailable }: { reviewAvailable: boolean }) {
   const { language } = useLanguage();
   const t = copy[language];
   const reviews = [
@@ -34,7 +36,8 @@ export default function ReviewsContent() {
     <section className="community-section community-card reviews-empty">
       <h2>{reviews.length ? t.inviteTitle : t.emptyTitle}</h2>
       <p>{reviews.length ? t.inviteBody : t.emptyBody}</p>
-      <Link className="community-button" href="/feedback?type=review">{t.action}</Link>
+      <Link className="community-button" href="#write-review">{t.action}</Link>
     </section>
+    <section id="write-review">{reviewAvailable ? <Suspense fallback={null}><FeedbackForm reviewOnly /></Suspense> : <p>{language === "ru" ? "Форма отзывов временно недоступна." : language === "az" ? "Rəy forması müvəqqəti əlçatan deyil." : "The review form is temporarily unavailable."}</p>}</section>
   </main>;
 }

@@ -1,31 +1,13 @@
+import { createClient } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
-import { feedbackConfig, feedbackEmail, parseFeedback } from "../../lib/feedback";
-import { readSmallJson } from "../../lib/supabase/request-body";
+import { handleFeedback } from "../../lib/feedback-handler";
 
-function sameOrigin(request: NextRequest) {
-  try { return new URL(request.headers.get("origin") ?? "").host === request.headers.get("host"); } catch { return false; }
-}
-
-// Rate limits belong in the Vercel Firewall; see docs/security-operations.md.
 export async function POST(request: NextRequest) {
-  const reply = (status: string, code: number) => NextResponse.json({ status }, { status: code, headers: { "Cache-Control": "private, no-store" } });
-  if (!sameOrigin(request)) return reply("forbidden", 403);
-  const config = feedbackConfig(process.env);
-  if (!config) return reply("unavailable", 503);
-  let body: unknown;
-  try { body = await readSmallJson(request, 16384); } catch { return reply("invalid", 400); }
-  const feedback = parseFeedback(body);
-  if (!feedback) return reply("invalid", 400);
-  // Only automated form fillers complete the hidden field. Do not tell them it failed.
-  if ((body as { website?: unknown }).website) return reply("sent", 200);
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${config.apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify(feedbackEmail(feedback, config)),
-      cache: "no-store",
-      signal: AbortSignal.timeout(10000),
-    });
-    return response.ok ? reply("sent", 200) : reply("unavailable", 502);
-  } catch { return reply("unavailable", 502); }
+  const result = await handleFeedback(request, process.env, async (bucket, submission, url, secret) => {
+    const client = createClient(url, secret, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, global: { fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(10000) }) } });
+    const { data, error } = await client.rpc("submit_private_feedback", { p_bucket: bucket, p_category: submission.category, p_page_topic: submission.pageTopic, p_message: submission.message });
+    if (error) throw new Error("Feedback unavailable");
+    return data;
+  });
+  return NextResponse.json({ status: result.status }, { status: result.code, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...(result.code === 429 ? { "Retry-After": "600" } : {}) } });
 }

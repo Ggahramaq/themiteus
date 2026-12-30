@@ -14,9 +14,7 @@ Configure separate limits for Supabase Auth in the Supabase project, because cal
 
 ### Public feedback form
 
-`POST /api/feedback` needs no account and sends one email per accepted request through the same Resend account that delivers deletion codes, so abuse could use up that quota. Add a per-IP Vercel Firewall rate limit for this exact path before enabling the form. The route itself checks the origin, body size and field lengths, uses a hidden field against simple bots, and only ever sends to the configured address.
-
-The form stays closed until the server-only `FEEDBACK_TO_EMAIL` is set alongside `RESEND_API_KEY` and `RESEND_FROM_EMAIL`. The page reads this at build time, so redeploy after changing it.
+Feedback uses a server-only Supabase RPC with a durable per-network and global limit, a honeypot, bounded request bodies and exact-origin checks. Guest access stays disabled until an operator enables it and confirms the edge protections described in `docs/feedback-setup.md`. Configure and test Vercel Firewall controls before setting `FEEDBACK_ABUSE_CONTROLS_READY=1`. The separate review form continues to use Resend at `/api/reviews`; its public endpoint also needs an edge rate limit.
 
 ## Monitoring and response
 
