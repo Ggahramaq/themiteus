@@ -16,8 +16,6 @@
 .community-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 :root[data-theme="dark"] .community-eyebrow, :root[data-theme="dark"] .community-link { color: var(--accent); }
 
-.reviews-empty { display: grid; justify-items: start; max-width: 760px; }
-
 .feedback-form { display: grid; gap: 24px; max-width: 760px; }
 .feedback-form fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
 .feedback-form legend, .feedback-field label { padding: 0; color: var(--ink); font-size: 14px; font-weight: 620; }

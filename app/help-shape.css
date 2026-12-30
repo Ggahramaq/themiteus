@@ -1,0 +1,18 @@
+.landing-page .help-shape { padding: 94px 0 100px; background: var(--background); }
+.help-shape-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(48px, 8vw, 120px); align-items: center; }
+.help-shape-eyebrow { margin: 0 0 16px; color: var(--brand); font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+.help-shape h2 { max-width: 520px; margin: 0; color: var(--ink); font-size: clamp(2.3rem, 3.8vw, 3.35rem); font-weight: 620; letter-spacing: -.05em; line-height: 1.12; }
+.help-shape h2 span { color: var(--brand); }
+.help-shape-description { max-width: 500px; margin: 20px 0 0; color: var(--ink-soft); font-size: 16px; line-height: 1.7; }
+.help-shape-action { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 26px; padding: 0 20px; border-radius: 10px; background: var(--brand); color: #fff; font-size: 14px; font-weight: 620; text-decoration: none; transition: background .18s ease; }
+.help-shape-action:hover { background: var(--brand-deep); }
+.help-shape-links { display: grid; gap: 10px; }
+.help-shape-link { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .18s ease; }
+.help-shape-link:hover { border-color: var(--brand); }
+.help-shape-link > svg { flex: none; margin-top: 2px; color: var(--brand); }
+.help-shape-link > span { display: grid; gap: 5px; }
+.help-shape-link strong { font-size: 15px; font-weight: 620; line-height: 1.4; }
+.help-shape-link span span { color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
+.help-shape :is(a):focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+:root[data-theme="dark"] .help-shape-eyebrow, :root[data-theme="dark"] .help-shape h2 span, :root[data-theme="dark"] .help-shape-link > svg { color: var(--accent); }
+@media (max-width: 800px) { .landing-page .help-shape { padding: 76px 0 82px; } .help-shape-layout { grid-template-columns: 1fr; gap: 34px; } }

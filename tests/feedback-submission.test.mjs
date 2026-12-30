@@ -4,9 +4,14 @@ import { readFileSync } from "node:fs";
 import { allowedOrigin, parseSubmission } from "../app/lib/feedback-submission.ts";
 const valid = { category:"idea", pageTopic:"Biology", message:"A useful suggestion", website:"" };
 test("accepts only supported bounded submissions and rejects bots",()=>{
-  assert.deepEqual(parseSubmission(valid),{category:"idea",pageTopic:"Biology",message:"A useful suggestion"});
+  assert.deepEqual(parseSubmission(valid),{category:"idea",pageTopic:"Biology",message:"A useful suggestion",rating:null});
   for(const bad of [null,[],{...valid,category:"review"},{...valid,website:"bot"},{...valid,message:"short"},{...valid,message:"a".repeat(801)},{...valid,pageTopic:"a".repeat(201)},{...valid,message:"valid text\u0000bad"},{...valid,email:"private@example.com"}]) assert.equal(parseSubmission(bad),null);
   assert.equal(parseSubmission({...valid,message:"a".repeat(800)})?.message.length,800);
+});
+test("reviews require a topic and one to five stars, and allow longer text",()=>{
+ const review={...valid,category:"review",rating:5,message:"a".repeat(2000)};
+ assert.equal(parseSubmission(review)?.rating,5);
+ for(const bad of [{...review,pageTopic:"  "},{...review,rating:null},{...review,rating:0},{...review,rating:6},{...review,rating:2.5},{...review,message:"a".repeat(2001)},{...valid,rating:5}]) assert.equal(parseSubmission(bad),null);
 });
 test("requires an exact origin and explicit local testing",()=>{
   assert.equal(allowedOrigin("https://themiteus.study","themiteus.study",{NODE_ENV:"production",VERCEL:"1"}),true);

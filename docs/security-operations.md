@@ -14,7 +14,7 @@ Configure separate limits for Supabase Auth in the Supabase project, because cal
 
 ### Public feedback form
 
-Feedback uses a server-only Supabase RPC with a durable per-network and global limit, a honeypot, bounded request bodies and exact-origin checks. Guest access stays disabled until an operator enables it and confirms the edge protections described in `docs/feedback-setup.md`. Configure and test Vercel Firewall controls before setting `FEEDBACK_ABUSE_CONTROLS_READY=1`. The separate review form continues to use Resend at `/api/reviews`; its public endpoint also needs an edge rate limit.
+Feedback uses a server-only Supabase RPC with a durable per-network and global limit, a honeypot, bounded request bodies and exact-origin checks. Guest access stays disabled until an operator enables it and confirms the edge protections described in `docs/feedback-setup.md`. Configure and test Vercel Firewall controls before setting `FEEDBACK_ABUSE_CONTROLS_READY=1`. The review form at `/api/reviews` has the same kind of controls, its own limits and its own switches; configure an edge rule for it before setting `REVIEWS_ABUSE_CONTROLS_READY=1`, as described in `docs/reviews-setup.md`.
 
 ## Monitoring and response
 

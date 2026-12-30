@@ -14,7 +14,7 @@ export async function handleFeedback(request: Request, env: Env, save: (bucket: 
   const ip = local ? "127.0.0.1" : request.headers.get("x-vercel-forwarded-for")?.trim();
   if (!ip || !isIP(ip)) return { status: "unavailable", code: 503 };
   let submission;
-  try { submission = parseSubmission(await readSmallJson(request, 4096)); } catch { return { status: "invalid", code: 400 }; }
+  try { submission = parseSubmission(await readSmallJson(request, 16384)); } catch { return { status: "invalid", code: 400 }; }
   if (!submission) return { status: "invalid", code: 400 };
   const bucket = createHmac("sha256", rateSecret).update("feedback-rate-v1\0").update(ip).digest("hex");
   try {

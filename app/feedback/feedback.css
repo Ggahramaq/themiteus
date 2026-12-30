@@ -16,6 +16,40 @@
 .feedback-new-form select:focus-visible { outline:3px solid var(--brand); outline-offset:1px; }
 .feedback-new-form textarea { min-height:170px; }
 .feedback-counter { text-align:right; color:var(--ink-soft); font-size:12px; }
+.feedback-rating { border:0; padding:0; margin:0; text-align:center; }
+.feedback-rating legend { padding:0; text-align:left; }
+.feedback-rating > div { display:flex; justify-content:center; margin-top:10px; }
+.feedback-rating label { position:relative; display:grid; width:48px; height:48px; place-items:center; border-radius:8px; color:var(--muted); cursor:pointer; }
+.feedback-rating label.is-filled { color:var(--brand); }
+:root[data-theme="dark"] .feedback-rating label.is-filled { color:var(--accent); }
+.feedback-rating .is-filled svg { fill:currentColor; }
+.feedback-rating input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.feedback-rating label:has(input:focus-visible) { outline:3px solid var(--brand); outline-offset:-2px; }
+.feedback-rating-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.feedback-panel .feedback-rating-value { margin:4px 0 0; color:var(--ink); font-size:14px; line-height:1.5; }
+.feedback-new-form select[aria-invalid="true"] { border-color:var(--error); }
+.feedback-new-form h2:focus, .review-step h2:focus { outline:none; }
+.feedback-explore { display:inline-flex; align-items:center; gap:5px; margin-top:16px; }
+.feedback-modes { display:inline-flex; max-width:100%; gap:4px; margin-bottom:26px; border:1px solid var(--border); border-radius:12px; padding:4px; background:var(--background); }
+.feedback-modes button { position:relative; min-height:44px; border:0; border-radius:9px; padding:8px 16px; background:transparent; color:var(--ink-soft); font:inherit; font-size:14px; font-weight:600; line-height:1.3; cursor:pointer; transition:color .18s ease; }
+.feedback-modes button:hover, .feedback-modes button[aria-selected="true"] { color:var(--ink); }
+.feedback-modes button:focus-visible { outline:3px solid var(--brand); outline-offset:1px; }
+.feedback-modes-active { position:absolute; inset:0; border:1px solid var(--border-strong); border-radius:9px; background:var(--surface); }
+.feedback-modes button > span:last-child { position:relative; }
+.review-closed { border:1px solid var(--border-strong); border-radius:10px; padding:14px 16px; background:var(--surface-accent); }
+.feedback-panel .review-closed { margin:0; color:var(--ink); font-size:14px; line-height:1.6; }
+.review-step { display:grid; gap:20px; }
+.review-step > p { margin:0; }
+.review-preview { border-radius:14px; padding:clamp(14px,3vw,28px); background:var(--background); }
+.review-preview .review-card { width:100%; max-width:360px; height:auto; margin:0 auto; }
+.review-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.review-actions .community-button { margin-top:0; }
+.community-button[aria-disabled="true"] { opacity:.65; cursor:progress; }
+.review-actions .community-button:disabled { cursor:not-allowed; }
+.feedback-secondary { display:inline-flex; min-height:46px; align-items:center; justify-content:center; border:1px solid var(--border-strong); border-radius:10px; padding:0 20px; background:transparent; color:var(--ink); font:inherit; font-size:14px; font-weight:620; cursor:pointer; }
+.feedback-secondary:hover { border-color:var(--brand); }
+.feedback-secondary:focus-visible { outline:3px solid var(--brand); outline-offset:3px; }
 .feedback-new-form .community-button { width:100%; }
 .feedback-panel .feedback-privacy { margin:0; color:var(--ink-soft); font-size:13px; line-height:1.6; }
 @media(max-width:800px) { .feedback-page { grid-template-columns:1fr; gap:36px; padding-top:50px; } .feedback-introduction { max-width:none; } .feedback-reasons { margin-top:30px; } }
+@media(max-width:480px) { .feedback-modes { display:flex; } .feedback-modes button { flex:1; padding:8px 10px; } .review-actions { grid-template-columns:1fr; } }

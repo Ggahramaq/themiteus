@@ -28,6 +28,6 @@ export default function RoadmapContent() {
         </li>)}</ul>
       </section>)}
     </div>
-    <p className="roadmap-note"><span>{t.note}</span><Link className="community-link" href="/feedback?type=idea">{t.action} <span aria-hidden="true">→</span></Link></p>
+    <p className="roadmap-note"><span>{t.note}</span><Link className="community-link" href="/feedback?idea">{t.action} <span aria-hidden="true">→</span></Link></p>
   </main>;
 }

@@ -1,0 +1,15 @@
+.review-card { display: flex; min-width: 0; height: 100%; flex-direction: column; border: 1px solid var(--border); border-radius: 14px; padding: 26px; background: var(--surface); text-align: left; }
+.review-card-stars { display: flex; gap: 3px; color: var(--border-strong); }
+.review-card-stars .is-filled { color: var(--brand); fill: currentColor; }
+.review-card-text { margin: 18px 0 28px; }
+.review-card .review-card-text > p { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; white-space: pre-line; }
+.review-card-text button { min-height: 32px; margin-top: 6px; border: 0; padding: 0; background: none; color: var(--brand); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.review-card-text button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.review-card-text button:focus-visible { border-radius: 4px; outline: 3px solid var(--brand); outline-offset: 2px; }
+.review-card-person { display: flex; align-items: flex-start; gap: 12px; margin-top: auto; border-top: 1px solid var(--border); padding-top: 20px; }
+.review-card-person > div { min-width: 0; }
+.review-card-avatar { display: grid; width: 42px; height: 42px; flex: none; place-items: center; border-radius: 50%; background: var(--surface-accent); color: var(--brand); font-size: 16px; font-weight: 650; }
+.review-card .review-card-name { margin: 0; color: var(--ink); font-size: 14px; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; }
+.review-card .review-card-detail { display: block; margin: 2px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+:root[data-theme="dark"] .review-card-stars .is-filled, :root[data-theme="dark"] .review-card-avatar, :root[data-theme="dark"] .review-card-text button { color: var(--accent); }
+@media (max-width: 640px) { .review-card { padding: 22px; } }

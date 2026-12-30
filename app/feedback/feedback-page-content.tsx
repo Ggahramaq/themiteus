@@ -1,40 +1,56 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
+import { useRef, type KeyboardEvent } from "react";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "../i18n/language";
-import { categories, type Category } from "../lib/feedback-submission";
 import { feedbackPageCopy } from "./feedback-page-copy";
+import PrivateFeedbackForm from "./private-feedback-form";
+import ReviewForm from "./review-form";
 
-export default function FeedbackPageContent() {
+const modes = ["private", "review"] as const;
+type Mode = typeof modes[number];
+
+export default function FeedbackPageContent({ reviewsOpen }: { reviewsOpen: boolean }) {
   const { language } = useLanguage();
   const t = feedbackPageCopy[language];
-  const [category, setCategory] = useState<Category>("general");
-  const [pageTopic, setPageTopic] = useState("");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"ready" | "sending" | "sent" | "invalid" | "limited" | "unavailable" | "failed">("ready");
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (status === "sending") return;
-    if (message.trim().length < 10 || message.length > 800) { setStatus("invalid"); return; }
-    setStatus("sending");
-    try {
-      const trap = new FormData(event.currentTarget).get("website");
-      const response = await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ category, pageTopic, message, website: typeof trap === "string" ? trap : "" }) });
-      const result = await response.json().catch(() => null);
-      setStatus(response.ok && result?.status === "saved" ? "sent" : response.status === 429 ? "limited" : response.status === 503 ? "unavailable" : "failed");
-    } catch { setStatus("failed"); }
+  // The address holds the mode, so links, reloads and the switch always agree.
+  const params = useSearchParams();
+  const mode: Mode = params.get("mode") === "review" || params.has("review") ? "review" : "private";
+  const tabs = useRef<Record<Mode, HTMLButtonElement | null>>({ private: null, review: null });
+  const labels = { private: t.privateTab, review: t.reviewTab };
+  const intro = mode === "review" ? t.review : { heading: t.heading, accent: "Themiteus.", intro: t.intro, section: t.section };
+
+  function choose(next: Mode) {
+    if (next !== mode) window.history.replaceState(null, "", next === "review" ? "/feedback?mode=review" : "/feedback");
   }
-  return <main id="main" lang={language} className="feedback-page shell">
-    <div className="feedback-introduction"><p className="community-eyebrow">{t.eyebrow}</p><h1>{t.heading} <span>Themiteus.</span></h1><p className="feedback-intro">{t.intro}</p><div className="feedback-reasons">{t.sections.map(([title, body]) => <section key={title}><h2>{title}</h2><p>{body}</p></section>)}</div></div>
-    <section className="community-card feedback-panel" aria-labelledby="feedback-title">{status === "sent" ? <div role="status"><h2 id="feedback-title">{t.doneTitle}</h2><p>{t.done}</p><button className="community-button" type="button" onClick={() => { setMessage(""); setPageTopic(""); setStatus("ready"); }}>{t.again}</button></div> : <form className="feedback-form feedback-new-form" onSubmit={submit} noValidate><h2 id="feedback-title">{t.title}</h2>
-      <div className="feedback-field"><label htmlFor="feedback-category">{t.category}</label><div className="feedback-select"><select id="feedback-category" value={category} onChange={e => setCategory(e.target.value as Category)}>{categories.map(type => <option key={type} value={type}>{t.types[type]}</option>)}</select><ChevronDown size={16} aria-hidden="true" /></div></div>
-      <div className="feedback-field"><label htmlFor="feedback-page">{t.page} <span>({t.optional})</span></label><input id="feedback-page" maxLength={200} placeholder={t.pagePlaceholder} value={pageTopic} onChange={e => setPageTopic(e.target.value)} /></div>
-      <div className="feedback-field"><label htmlFor="feedback-text">{t.message}</label><textarea id="feedback-text" required maxLength={800} rows={7} placeholder={t.placeholder} value={message} aria-invalid={status === "invalid"} aria-describedby="feedback-count feedback-status" onChange={e => { setMessage(e.target.value); if (status === "invalid") setStatus("ready"); }} /><span className="feedback-counter" id="feedback-count">{message.length} / 800 {t.counter}</span></div>
-      <div className="feedback-trap" aria-hidden="true"><label htmlFor="feedback-website">Website</label><input id="feedback-website" name="website" tabIndex={-1} autoComplete="off" /></div>
-      <p className="feedback-error" id="feedback-status" role="alert">{status === "invalid" ? t.invalid : status === "limited" ? t.limited : status === "unavailable" ? t.unavailable : status === "failed" ? t.failed : ""}</p>
-      <button className="community-button" type="submit" disabled={status === "sending"}>{status === "sending" ? t.sending : t.send}</button><p className="feedback-privacy">{t.privacy} <Link className="community-link" href="/privacy">{t.privacyLink}</Link></p>
-    </form>}</section>
-  </main>;
+  function onKeyDown(event: KeyboardEvent) {
+    const next = event.key === "Home" ? "private" : event.key === "End" ? "review" : event.key === "ArrowLeft" || event.key === "ArrowRight" ? modes[1 - modes.indexOf(mode)] : null;
+    if (!next) return;
+    event.preventDefault();
+    choose(next);
+    tabs.current[next]?.focus();
+  }
+
+  // No exit animation: waiting for one can leave the heading invisible after quick switches.
+  return <MotionConfig reducedMotion="user" transition={{ duration: .2, ease: "easeOut" }}><main id="main" lang={language} className="feedback-page shell">
+    <div className="feedback-introduction"><AnimatePresence initial={false}><motion.div key={mode} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
+      <p className="community-eyebrow">{t.eyebrow}</p><h1>{intro.heading} <span>{intro.accent}</span></h1><p className="feedback-intro">{intro.intro}</p>
+      <div className="feedback-reasons"><section><h2>{intro.section[0]}</h2><p>{intro.section[1]}</p><Link className="community-link feedback-explore" href="/reviews">{t.explore}<ArrowUpRight size={14} aria-hidden="true" /></Link></section></div>
+    </motion.div></AnimatePresence></div>
+
+    <div className="community-card feedback-panel">
+      <div className="feedback-modes" role="tablist" aria-label={t.modes} onKeyDown={onKeyDown}>
+        {modes.map((item) => <button key={item} ref={(node) => { tabs.current[item] = node; }} type="button" role="tab" id={`feedback-tab-${item}`} aria-selected={mode === item} aria-controls={`feedback-panel-${item}`} tabIndex={mode === item ? 0 : -1} onClick={() => choose(item)}>
+          {mode === item && <motion.span className="feedback-modes-active" layoutId="feedback-mode" aria-hidden="true" />}<span>{labels[item]}</span>
+        </button>)}
+      </div>
+      {/* Both forms stay mounted, so switching never loses a draft. */}
+      {modes.map((item) => <motion.div key={item} role="tabpanel" id={`feedback-panel-${item}`} aria-labelledby={`feedback-tab-${item}`} hidden={mode !== item} initial={false} animate={mode === item ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }} transition={mode === item ? undefined : { duration: 0 }}>
+        {item === "review" ? <ReviewForm accepting={reviewsOpen} /> : <PrivateFeedbackForm />}
+      </motion.div>)}
+    </div>
+  </main></MotionConfig>;
 }

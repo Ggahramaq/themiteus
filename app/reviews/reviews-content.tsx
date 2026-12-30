@@ -1,43 +1,47 @@
 "use client";
 
 import Link from "next/link";
-import { Quote } from "lucide-react";
-import { Suspense } from "react";
-import FeedbackForm from "../feedback/feedback-form";
-import { educatorTestimonials } from "../educator-testimonials-data";
+import { useState } from "react";
 import { useLanguage } from "../i18n/language";
-import { studentReviews } from "./reviews-data";
+import { reviewExams, type PublicReview, type ReviewExam } from "../lib/reviews";
+import ReviewCard from "./review-card";
+import { reviewsCopy } from "./reviews-copy";
 
-const copy = {
-  en: { eyebrow: "Community", title: "Reviews", intro: "Honest words from the students and teachers who use Themiteus Prep.", emptyTitle: "No reviews published yet", emptyBody: "We only publish real reviews, with the author's permission. If Themiteus Prep has helped you, yours could be the first.", inviteTitle: "Used Themiteus Prep?", inviteBody: "Tell us what helped and what didn't. We only publish a review with your permission.", action: "Write a review" },
-  ru: { eyebrow: "Сообщество", title: "Отзывы", intro: "Честные мнения учеников и учителей, которые пользуются Themiteus Prep.", emptyTitle: "Опубликованных отзывов пока нет", emptyBody: "Мы публикуем только настоящие отзывы и только с согласия автора. Если Themiteus Prep вам помог, ваш отзыв может стать первым.", inviteTitle: "Пользовались Themiteus Prep?", inviteBody: "Расскажите, что помогло, а что нет. Мы публикуем отзывы только с вашего согласия.", action: "Написать отзыв" },
-  az: { eyebrow: "İcma", title: "Rəylər", intro: "Themiteus Prep-dən istifadə edən şagirdlərin və müəllimlərin səmimi fikirləri.", emptyTitle: "Hələ dərc olunmuş rəy yoxdur", emptyBody: "Yalnız həqiqi rəyləri və yalnız müəllifin razılığı ilə dərc edirik. Themiteus Prep sizə kömək edibsə, ilk rəy sizinki ola bilər.", inviteTitle: "Themiteus Prep-dən istifadə etmisiniz?", inviteBody: "Nəyin kömək etdiyini, nəyin etmədiyini yazın. Rəyi yalnız sizin razılığınızla dərc edirik.", action: "Rəy yazın" },
-} as const;
+const pageSize = 12;
+const writeReview = "/feedback?mode=review";
 
-export default function ReviewsContent({ reviewAvailable }: { reviewAvailable: boolean }) {
+export default function ReviewsContent({ reviews, failed }: { reviews: PublicReview[]; failed: boolean }) {
   const { language } = useLanguage();
-  const t = copy[language];
-  const reviews = [
-    ...studentReviews.filter((entry) => entry.status === "published" && entry.name.trim() && entry.review.en.trim())
-      .map((entry) => ({ name: entry.name, detail: entry.detail?.[language] || entry.detail?.en || "", text: entry.review[language] || entry.review.en })),
-    ...educatorTestimonials.filter((entry) => entry.status === "published" && entry.name.trim() && entry.testimonial.en.trim())
-      .map((entry) => ({ name: entry.name, detail: [entry.subject[language] || entry.subject.en, entry.role[language] || entry.role.en, entry.institution].filter(Boolean).join(" · "), text: entry.testimonial[language] || entry.testimonial.en })),
-  ];
+  const t = reviewsCopy[language];
+  const [exam, setExam] = useState<ReviewExam | "all">("all");
+  const [shown, setShown] = useState(pageSize);
+  const matching = exam === "all" ? reviews : reviews.filter((review) => review.exam === exam);
 
-  return <main id="main" className="community-page shell">
-    <header className="community-hero"><p className="community-eyebrow">{t.eyebrow}</p><h1>{t.title}</h1><p>{t.intro}</p></header>
-    {reviews.length > 0 && <div className="educator-testimonials-grid">
-      {reviews.map((review, index) => <article className="educator-testimonial-card" key={`${review.name}-${index}`}>
-        <Quote className="educator-testimonial-quote-icon" size={22} aria-hidden="true" />
-        <blockquote>{review.text}</blockquote>
-        <div className="educator-testimonial-person"><div><p className="educator-testimonial-name">{review.name}</p>{review.detail && <p className="educator-testimonial-role">{review.detail}</p>}</div></div>
-      </article>)}
-    </div>}
-    <section className="community-section community-card reviews-empty">
-      <h2>{reviews.length ? t.inviteTitle : t.emptyTitle}</h2>
-      <p>{reviews.length ? t.inviteBody : t.emptyBody}</p>
-      <Link className="community-button" href="#write-review">{t.action}</Link>
+  return <main id="main" lang={language} className="reviews-page shell">
+    <header className="reviews-hero">
+      <p className="community-eyebrow">{t.eyebrow}</p>
+      <h1>{t.title[0]}<span>{t.title[1]}</span>{t.title[2]}</h1>
+      <p>{t.intro}</p>
+      <Link className="community-button" href={writeReview}>{t.write}</Link>
+    </header>
+
+    <section className="reviews-community" aria-labelledby="reviews-community-title">
+      <h2 id="reviews-community-title">{t.community}</h2>
+      <p className="reviews-community-note">{t.communityNote}</p>
+
+      {reviews.length > 0 ? <>
+        <div className="reviews-filters" role="group" aria-label={t.filter}>
+          {(["all", ...reviewExams] as const).map((option) => <button key={option} type="button" aria-pressed={exam === option} onClick={() => { setExam(option); setShown(pageSize); }}>{option === "all" ? t.all : t.exams[option]}</button>)}
+        </div>
+        <p className="reviews-no-match" role="status">{matching.length === 0 ? t.noMatch : ""}</p>
+        {matching.length > 0 && <ul className="reviews-grid">
+          {matching.slice(0, shown).map((review, index) => <li key={`${review.publishedOn}-${index}-${review.message.slice(0, 24)}`}><ReviewCard review={review} /></li>)}
+        </ul>}
+        {matching.length > shown && <button className="reviews-more" type="button" onClick={() => setShown(shown + pageSize)}>{t.more}</button>}
+      </> : failed ? <p className="reviews-empty">{t.loadFailed}</p> : <div className="reviews-empty">
+        <h3>{t.emptyTitle}</h3><p>{t.emptyBody}</p>
+        <Link className="reviews-more" href={writeReview}>{t.emptyAction}</Link>
+      </div>}
     </section>
-    <section id="write-review">{reviewAvailable ? <Suspense fallback={null}><FeedbackForm reviewOnly /></Suspense> : <p>{language === "ru" ? "Форма отзывов временно недоступна." : language === "az" ? "Rəy forması müvəqqəti əlçatan deyil." : "The review form is temporarily unavailable."}</p>}</section>
   </main>;
 }

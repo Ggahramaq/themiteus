@@ -12,6 +12,7 @@ import ResourceStatisticsStrip from "./resource-statistics-strip";
 import ExamSelection from "./exam-selection";
 import ResourceShowcase from "./resource-showcase";
 import EducationalJourney from "./educational-journey";
+import HelpShape from "./help-shape";
 import EducatorTestimonials from "./educator-testimonials";
 import FrequentlyAskedQuestions from "./frequently-asked-questions";
 import FinalCallToAction from "./final-call-to-action";
@@ -78,6 +79,7 @@ export default function Home({ statistics }: { statistics: ResourceStatistics })
       <ExamSelection />
       <ResourceShowcase />
       <EducationalJourney />
+      <HelpShape />
       <EducatorTestimonials />
       <FrequentlyAskedQuestions />
       <FinalCallToAction />
